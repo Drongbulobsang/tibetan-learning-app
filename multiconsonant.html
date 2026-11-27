@@ -490,7 +490,7 @@
 
     </main>
 
-    <!-- RIGHT SIDEBAR (Complete with 30 Consonants & all modules) -->
+    <!-- RIGHT SIDEBAR WITH 4 SUFFIX SUBSECTIONS -->
     <aside class="w-full lg:w-64 flex-shrink-0 space-y-4">
       <div class="bg-gradient-to-b from-[#1b1435] via-[#20102b] to-[#2c0b0e] p-4 sm:p-5 rounded-[28px] border-[3px] border-amber-400 shadow-xl space-y-3">
         <h2 id="txt-modules-header" class="font-extrabold text-yellow-400 text-lg sm:text-xl tracking-wide pb-1 tibetan-font">ནང་དོན་གཞན་ཁག་ལ་གཟིགས།</h2>
@@ -528,10 +528,31 @@
             </div>
           </div>
 
-          <a href="suffixes.html" class="flex items-center gap-2.5 hover:text-yellow-300 transition tibetan-font tibetan-ui-scale">
-            <span class="bg-blue-600 text-white text-[10px] w-4 h-4 rounded-sm flex items-center justify-center font-black">➔</span>
-            <span id="txt-mod-suffix">རྗེས་འཇུག</span>
-          </a>
+          <!-- SUFFIXES (རྗེས་འཇུག) WITH 4 SUBSECTIONS -->
+          <div class="space-y-1.5 pt-1">
+            <a href="suffix_ten.html" class="flex items-center gap-2.5 hover:text-yellow-300 transition tibetan-font tibetan-ui-scale">
+              <span class="bg-blue-600 text-white text-[10px] w-4 h-4 rounded-sm flex items-center justify-center font-black">➔</span>
+              <span id="txt-mod-suffix">རྗེས་འཇུག</span>
+            </a>
+            <div class="pl-6 flex flex-col gap-1 text-yellow-200/90 text-sm">
+              <a href="suffix_ten.html" class="flex items-center gap-2 hover:text-white transition tibetan-font tibetan-ui-scale">
+                <span class="w-1.5 h-1.5 bg-yellow-200/80 rounded-sm"></span>
+                <span id="txt-submod-suffix-1">རྗེས་འཇུག་བཅུ།</span>
+              </a>
+              <a href="suffix_ga_to_ba.html" class="flex items-center gap-2 hover:text-white transition tibetan-font tibetan-ui-scale">
+                <span class="w-1.5 h-1.5 bg-yellow-200/80 rounded-sm"></span>
+                <span id="txt-submod-suffix-2">རྗེས་འཇུག་ག་ནས་བ་བར།</span>
+              </a>
+              <a href="suffix_ma_to_sa.html" class="flex items-center gap-2 hover:text-white transition tibetan-font tibetan-ui-scale">
+                <span class="w-1.5 h-1.5 bg-yellow-200/80 rounded-sm"></span>
+                <span id="txt-submod-suffix-3">རྗེས་འཇུག་མ་ནས་ས་བར།</span>
+              </a>
+              <a href="suffix_multi_vowel.html" class="flex items-center gap-2 hover:text-white transition tibetan-font tibetan-ui-scale">
+                <span class="w-1.5 h-1.5 bg-yellow-200/80 rounded-sm"></span>
+                <span id="txt-submod-suffix-4">རྗེས་འཇུག་དང་དབྱངས་ལྡན་མིང་ཚིག</span>
+              </a>
+            </div>
+          </div>
 
           <a href="subsuffixes.html" class="flex items-center gap-2.5 hover:text-yellow-300 transition tibetan-font tibetan-ui-scale">
             <span class="bg-blue-500 text-white text-[10px] w-4 h-4 rounded-sm flex items-center justify-center font-black">⮌</span>
@@ -648,6 +669,10 @@
         submodVowel2: "Single Consonant with Vowel",
         submodVowel3: "Multi Consonant with Vowel",
         modSuffix: "Suffixes (Rjes-jug)",
+        submodSuffix1: "Ten Suffixes",
+        submodSuffix2: "Suffix ག་ to བ་",
+        submodSuffix3: "Suffix མ་ to ས",
+        submodSuffix4: "Multi Consonant Suffix with Vowel",
         modSubsuffix: "Second Suffix (Yang-jug)",
         modPrefix: "Prefixes (Sngon-jug)",
         modSuper: "Three Superscripts",
@@ -744,6 +769,10 @@
         submodVowel2: "གསལ་བྱེད་རྐྱང་པ་དབྱངས་ལྡན།",
         submodVowel3: "གསལ་བྱེད་གཉིས་འདུས་དབྱངས་ལྡན།",
         modSuffix: "རྗེས་འཇུག",
+        submodSuffix1: "རྗེས་འཇུག་བཅུ།",
+        submodSuffix2: "རྗེས་འཇུག་ག་ནས་བ་བར།",
+        submodSuffix3: "རྗེས་འཇུག་མ་ནས་ས་བར།",
+        submodSuffix4: "རྗེས་འཇུག་དང་དབྱངས་ལྡན་མིང་ཚིག",
         modSubsuffix: "ཡང་འཇུག",
         modPrefix: "སྔོན་འཇུག",
         modSuper: "མགོ་ཅན་གསུམ།",
@@ -1082,6 +1111,10 @@
       document.getElementById('txt-submod-vowel-2').innerText = t.submodVowel2;
       document.getElementById('txt-submod-vowel-3').innerText = t.submodVowel3;
       document.getElementById('txt-mod-suffix').innerText = t.modSuffix;
+      if (document.getElementById('txt-submod-suffix-1')) document.getElementById('txt-submod-suffix-1').innerText = t.submodSuffix1;
+      if (document.getElementById('txt-submod-suffix-2')) document.getElementById('txt-submod-suffix-2').innerText = t.submodSuffix2;
+      if (document.getElementById('txt-submod-suffix-3')) document.getElementById('txt-submod-suffix-3').innerText = t.submodSuffix3;
+      if (document.getElementById('txt-submod-suffix-4')) document.getElementById('txt-submod-suffix-4').innerText = t.submodSuffix4;
       document.getElementById('txt-mod-subsuffix').innerText = t.modSubsuffix;
       document.getElementById('txt-mod-prefix').innerText = t.modPrefix;
       document.getElementById('txt-mod-super').innerText = t.modSuper;
