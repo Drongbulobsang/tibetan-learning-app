@@ -93,14 +93,8 @@
           <button id="nav-quiz" onclick="switchTab('quiz')" class="w-full px-4 py-3 rounded-2xl font-bold transition flex items-center gap-3 text-amber-100 hover:bg-white/10 tibetan-font tibetan-ui-scale">
             <span class="text-lg">🎯</span> <span id="txt-nav-quiz">དྲི་རྩད་ཁག་དང་པོ།</span>
           </button>
-          <button id="nav-dragdrop" onclick="switchTab('dragdrop')" class="w-full px-4 py-3 rounded-2xl font-bold transition flex items-center gap-3 text-amber-100 hover:bg-white/10 tibetan-font tibetan-ui-scale">
-            <span class="text-lg">🖼️</span> <span id="txt-nav-dragdrop">དྲི་རྩད་ཁག་གཉིས་པ།</span>
-          </button>
           <button id="nav-builder" onclick="switchTab('builder')" class="w-full px-4 py-3 rounded-2xl font-bold transition flex items-center gap-3 text-amber-100 hover:bg-white/10 tibetan-font tibetan-ui-scale">
             <span class="text-lg">🧱</span> <span id="txt-nav-builder">འགྲིག་པ་དེ་འདེམས།</span>
-          </button>
-          <button id="nav-memory" onclick="switchTab('memory')" class="w-full px-4 py-3 rounded-2xl font-bold transition flex items-center gap-3 text-amber-100 hover:bg-white/10 tibetan-font tibetan-ui-scale">
-            <span class="text-lg">🃏</span> <span id="txt-nav-memory">དྲན་ཤེས་སྦྱོང་བརྡར།</span>
           </button>
           <button id="nav-drawing" onclick="switchTab('drawing')" class="w-full px-4 py-3 rounded-2xl font-bold transition flex items-center gap-3 text-amber-100 hover:bg-white/10 tibetan-font tibetan-ui-scale">
             <span class="text-lg">🎨</span> <span id="txt-nav-drawing">ཡིག་གཟུགས་སྦྱོང་།</span>
@@ -141,7 +135,7 @@
         <div id="vocab-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 sm:gap-4"></div>
       </section>
 
-      <!-- VIEW 2: FLASHCARDS -->
+      <!-- VIEW 2: FLASHCARDS (NO IMAGES) -->
       <section id="view-flashcards" class="hidden flex flex-col items-center justify-center py-2 space-y-6">
         <div class="text-center space-y-1">
           <h2 id="txt-flash-title" class="text-3xl font-bold text-amber-900 tibetan-font tibetan-ui-scale">བྱང་བུ།</h2>
@@ -157,8 +151,7 @@
           </div>
 
           <div onclick="speakCurrentFlashcard()" class="cursor-pointer flex flex-col items-center justify-center my-auto w-full flex-1 transition hover:scale-105">
-            <span id="flash-character" class="tibetan-font text-8xl font-bold text-red-900 drop-shadow-md select-none leading-none">ག་</span>
-            <img id="flash-img" src="" alt="Suffix Image" class="hidden h-32 object-contain mt-3 rounded-lg border border-amber-200 shadow-inner">
+            <span id="flash-character" class="tibetan-font text-9xl font-bold text-red-900 drop-shadow-md select-none leading-none">ག་</span>
           </div>
 
           <div class="w-full pt-2">
@@ -220,95 +213,39 @@
         </div>
       </section>
 
-      <!-- VIEW 4: DRAG & DROP QUIZ -->
-      <section id="view-dragdrop" class="hidden flex flex-col items-center justify-center py-2 space-y-6 max-w-3xl mx-auto">
-        <div id="dd-active-card" class="w-full bg-white border-2 border-amber-200 rounded-3xl p-6 shadow-md text-center space-y-6">
-          <div class="flex justify-between items-center border-b pb-3">
-            <div class="flex items-center gap-2">
-              <span class="text-2xl">🖼️</span>
-              <span id="txt-dd-header" class="font-bold text-slate-800 text-xl tibetan-font tibetan-ui-scale">དྲི་རྩད་ཁག་གཉིས་པ།</span>
-            </div>
-            <div class="flex items-center gap-2">
-              <span id="dd-progress-badge" class="bg-amber-100 text-amber-900 font-bold px-3 py-1 rounded-full border border-amber-200 tibetan-font tibetan-ui-scale">Question 1 / 10</span>
-              <div class="bg-yellow-100 text-yellow-900 font-bold px-3 py-1 rounded-full border border-yellow-300">
-                <span id="txt-dd-score-lbl" class="tibetan-font tibetan-ui-scale">ཐོབ་སྐར།</span> <span id="dd-score" class="font-extrabold text-red-900">0</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="flex justify-between items-center bg-amber-50 px-4 py-2 rounded-2xl border border-amber-200 font-semibold text-amber-900">
-            <span id="txt-dd-instruction" class="tibetan-font tibetan-ui-scale">རི་མོ་དང་མིང་ཚིག་མཐུན་སྦྱོར་བྱོས།</span>
-            <span><span id="txt-dd-chances-lbl" class="tibetan-font tibetan-ui-scale">གོ་སྐབས།</span> <span id="dd-chances" class="font-extrabold text-red-700">2</span> / 2</span>
-          </div>
-
-          <div class="flex flex-col items-center justify-center py-2 min-h-[140px]">
-            <div id="dd-image-container" draggable="true" ondragstart="handleDragStart(event)" onclick="handleImageClick(event)" class="bg-amber-100/80 border-2 border-dashed border-amber-400 p-3 rounded-2xl cursor-grab active:cursor-grabbing hover:scale-105 transition shadow-sm max-w-[180px] flex flex-col items-center justify-center">
-              <img id="dd-target-img" src="" alt="Target Illustration" class="h-28 sm:h-32 object-contain pointer-events-none rounded-lg">
-              <span id="txt-dd-drag-hint" class="text-amber-800 font-bold mt-1 tibetan-font tibetan-ui-scale" style="font-size: 0.8rem;">↕</span>
-            </div>
-          </div>
-
-          <div id="dd-targets-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 pt-2"></div>
-        </div>
-
-        <div id="dd-completed-card" class="hidden w-full bg-white border-4 border-yellow-400 rounded-3xl p-8 shadow-xl text-center space-y-6">
-          <div class="text-6xl animate-bounce">🏆</div>
-          <h2 id="txt-dd-completed-title" class="text-3xl font-extrabold text-amber-900 tibetan-font tibetan-ui-scale">རྟེན་འབྲེལ་ཞུ།</h2>
-          <p id="txt-dd-completed-desc" class="text-slate-600 font-medium tibetan-font tibetan-ui-scale">དྲི་རྩད་ལ་མཉམ་ཞུགས་གནང་བ་ཐུགས་རྗེ་ཞུ།</p>
-          <div class="bg-amber-50 p-4 rounded-2xl border border-amber-200 max-w-xs mx-auto space-y-2">
-            <div id="txt-dd-final-lbl" class="font-bold text-amber-800 uppercase tracking-wider tibetan-font tibetan-ui-scale" style="font-size: 0.85rem;">མཐའ་མའི་ཐོབ་སྐར།</div>
-            <div id="dd-final-score" class="text-4xl font-black text-red-900">0 / 100</div>
-          </div>
-          <button onclick="restartDragDropQuiz()" class="px-8 py-3.5 bg-gradient-to-r from-amber-500 to-yellow-400 text-white rounded-2xl font-bold shadow-lg text-lg transition card-bounce inline-flex items-center gap-2 tibetan-font tibetan-ui-scale">
-            🔄 <span id="txt-dd-play-again">ཡང་བསྐྱར་དྲི་རྩད་སྦྱོངས།</span>
-          </button>
-        </div>
-      </section>
-
-      <!-- VIEW 5: TILE BUILDER -->
+      <!-- VIEW 4: TILE BUILDER (LIMIT 6 + STOP AUDIO ON CORRECT CHOICE) -->
       <section id="view-builder" class="hidden space-y-6 max-w-2xl mx-auto">
-        <div class="bg-white border-2 border-amber-200 rounded-3xl p-6 shadow-md text-center space-y-5">
+        <div id="builder-active-card" class="bg-white border-2 border-amber-200 rounded-3xl p-6 shadow-md text-center space-y-5">
           <div class="flex justify-between items-center border-b pb-3">
             <h2 id="txt-builder-title" class="font-bold text-slate-800 text-xl tibetan-font tibetan-ui-scale flex items-center gap-2">🧱 འགྲིག་པ་དེ་འདེམས།</h2>
-            <span class="bg-amber-100 text-amber-900 font-bold px-3 py-1 rounded-full tibetan-font">
-              <span id="txt-score-lbl">Score:</span> <span id="builder-score">0</span>
-            </span>
-          </div>
-          <p id="txt-builder-desc" class="text-slate-600 tibetan-font tibetan-ui-scale">སྒྲ་ལ་ཉན་ནས་ཡི་གེ་འདེམས།</p>
-          <button onclick="playBuilderTargetAudio()" class="w-20 h-20 bg-gradient-to-tr from-amber-500 to-yellow-400 text-white rounded-full shadow-lg mx-auto flex items-center justify-center text-3xl card-bounce ring-4 ring-amber-100">🔊</button>
-          <div id="builder-target-slots" class="flex justify-center gap-2 min-h-[60px] p-3 bg-amber-50 rounded-2xl border-2 border-dashed border-amber-300"></div>
-          <div id="builder-tiles-pool" class="flex flex-wrap justify-center gap-2 pt-2"></div>
-        </div>
-      </section>
-
-      <!-- VIEW 6: MEMORY MATCH -->
-      <section id="view-memory" class="hidden flex flex-col items-center justify-center py-2 space-y-6 max-w-3xl mx-auto">
-        <div id="mem-active-card" class="w-full bg-white border-2 border-amber-200 rounded-3xl p-6 shadow-md text-center space-y-5">
-          <div class="flex justify-between items-center border-b pb-3">
             <div class="flex items-center gap-2">
-              <span class="text-2xl">🃏</span>
-              <span id="txt-mem-header" class="font-bold text-slate-800 text-xl tibetan-font tibetan-ui-scale">དྲན་ཤེས་སྦྱོང་བརྡར།</span>
-            </div>
-            <div class="flex items-center gap-2">
-              <span class="bg-amber-100 text-amber-900 font-bold px-3 py-1 rounded-full border border-amber-200 tibetan-font tibetan-ui-scale">
-                <span id="txt-mem-pairs-lbl">ལྷག་མ།:</span> <span id="mem-pairs-left">6</span>
+              <span id="builder-progress-badge" class="bg-amber-100 text-amber-900 font-bold px-3 py-1 rounded-full border border-amber-200 tibetan-font tibetan-ui-scale">1 / 6</span>
+              <span class="bg-yellow-100 text-yellow-900 font-bold px-3 py-1 rounded-full border border-yellow-300 tibetan-font">
+                <span id="txt-score-lbl">Score:</span> <span id="builder-score" class="font-extrabold text-red-900">0</span>
               </span>
             </div>
           </div>
-          <p id="txt-mem-desc" class="text-slate-600 tibetan-font tibetan-ui-scale">ཡི་གེ་དང་རི་མོ་མཐུན་སྒྲིག་བྱོས།</p>
-          <div id="memory-grid" class="grid grid-cols-3 sm:grid-cols-4 gap-3 pt-2"></div>
+          <p id="txt-builder-desc" class="text-slate-600 tibetan-font tibetan-ui-scale">སྒྲ་ལ་ཉན་ནས་ཡི་གེ་འདེམས།</p>
+          <button id="builder-audio-btn" onclick="playBuilderTargetAudio()" class="w-20 h-20 bg-gradient-to-tr from-amber-500 to-yellow-400 text-white rounded-full shadow-lg mx-auto flex items-center justify-center text-3xl card-bounce ring-4 ring-amber-100">🔊</button>
+          <div id="builder-target-slots" class="flex justify-center gap-2 min-h-[60px] p-3 bg-amber-50 rounded-2xl border-2 border-dashed border-amber-300"></div>
+          <div id="builder-tiles-pool" class="flex flex-wrap justify-center gap-2 pt-2"></div>
         </div>
 
-        <div id="mem-completed-card" class="hidden w-full bg-white border-4 border-yellow-400 rounded-3xl p-8 shadow-xl text-center space-y-6">
-          <div class="text-6xl animate-bounce">🎉</div>
-          <h2 id="txt-mem-completed-title" class="text-3xl font-extrabold text-amber-900 tibetan-font tibetan-ui-scale">རྟེན་འབྲེལ་ཞུ།</h2>
-          <button onclick="restartMemoryGame()" class="px-8 py-3.5 bg-gradient-to-r from-amber-500 to-yellow-400 text-white rounded-2xl font-bold shadow-lg text-lg transition card-bounce inline-flex items-center gap-2 tibetan-font tibetan-ui-scale">
-            🔄 <span id="txt-mem-play-again">ཡང་བསྐྱར་སྦྱོངས།</span>
+        <div id="builder-completed-card" class="hidden w-full bg-white border-4 border-yellow-400 rounded-3xl p-8 shadow-xl text-center space-y-6">
+          <div class="text-6xl animate-bounce">🏆</div>
+          <h2 id="txt-builder-completed-title" class="text-3xl font-extrabold text-amber-900 tibetan-font tibetan-ui-scale">རྟེན་འབྲེལ་ཞུ།</h2>
+          <p id="txt-builder-completed-desc" class="text-slate-600 font-medium tibetan-font tibetan-ui-scale">སྦྱོང་ཚན་ལེགས་འགྲུབ་བྱུང་སོང་།</p>
+          <div class="bg-amber-50 p-4 rounded-2xl border border-amber-200 max-w-xs mx-auto space-y-2">
+            <div id="txt-builder-final-lbl" class="font-bold text-amber-800 uppercase tracking-wider tibetan-font tibetan-ui-scale" style="font-size: 0.85rem;">མཐའ་མའི་ཐོབ་སྐར།</div>
+            <div id="builder-final-score" class="text-4xl font-black text-red-900">0 / 60</div>
+          </div>
+          <button onclick="restartBuilderGame()" class="px-8 py-3.5 bg-gradient-to-r from-amber-500 to-yellow-400 text-white rounded-2xl font-bold shadow-lg text-lg transition card-bounce inline-flex items-center gap-2 tibetan-font tibetan-ui-scale">
+            🔄 <span id="txt-builder-play-again">ཡང་བསྐྱར་སྦྱོངས།</span>
           </button>
         </div>
       </section>
 
-      <!-- VIEW 7: CANVAS -->
+      <!-- VIEW 5: CANVAS -->
       <section id="view-drawing" class="hidden space-y-4 max-w-3xl mx-auto">
         <div class="bg-white border-2 border-amber-200 rounded-3xl p-4 sm:p-6 shadow-md space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b pb-3">
@@ -446,9 +383,7 @@
         navGrid: "Ten Suffixes",
         navFlashcards: "Flashcards",
         navQuiz: "Ear Quiz",
-        navDragdrop: "Drag & Drop Quiz",
         navBuilder: "Word Builder",
-        navMemory: "Memory Match",
         navDrawing: "Magic Pen",
         pageTitle: "Ten Suffixes",
         pageSubtitle: "Practice the ten Tibetan suffixes: ག་ ང་ ད་ ན་ བ་ མ་ འ་ ར་ ལ་ ས།",
@@ -465,23 +400,12 @@
         quizCompletedDesc: "Awesome job with the Ten Suffixes!",
         quizFinalLbl: "Final Score",
         quizPlayAgain: "Play Again",
-        ddHeader: "Matching Quiz (Drag & Drop)",
-        ddScoreLbl: "Score:",
-        ddInstruction: "Drag the illustration onto the matching suffix!",
-        ddChancesLbl: "Chances left:",
-        ddDragHint: "↕️ Drag or Tap to select",
-        ddDropHere: "Drop here",
-        ddCompletedTitle: "Matching Quiz Completed!",
-        ddCompletedDesc: "Awesome job matching illustrations to suffixes!",
-        ddFinalLbl: "Final Score",
-        ddPlayAgain: "Play Again",
         builderTitle: "Word Construction",
         builderDesc: "Listen to the audio and select the matching suffix!",
-        memHeader: "Memory Match Game",
-        memPairsLbl: "Pairs Left:",
-        memDesc: "Flip cards to match Tibetan suffixes with their illustrations!",
-        memCompletedTitle: "Fantastic Job Matching!",
-        memPlayAgain: "Play Again",
+        builderCompletedTitle: "Builder Completed!",
+        builderCompletedDesc: "Great job completing all 6 rounds!",
+        builderFinalLbl: "Final Score",
+        builderPlayAgain: "Play Again",
         scoreLbl: "Score:",
         quizQuestionLbl: "Question",
         drawHeader: "Magic Pen Canvas",
@@ -532,9 +456,7 @@
         navGrid: "རྗེས་འཇུག་བཅུ།",
         navFlashcards: "བྱང་བུ།",
         navQuiz: "དྲི་རྩད་ཁག་དང་པོ།",
-        navDragdrop: "མཐུན་སྦྱོར་བྱོས།",
         navBuilder: "འགྲིག་པ་དེ་འདེམས།",
-        navMemory: "དྲན་ཤེས་སྦྱོང་བརྡར།",
         navDrawing: "ཡིག་གཟུགས་སྦྱོང་།",
         pageTitle: "རྗེས་འཇུག་བཅུ།",
         pageSubtitle: "ག་ང་ད་ན་བ་མ་འ་ར་ལ་ས།",
@@ -551,23 +473,12 @@
         quizCompletedDesc: "སྦྱོང་ཚན་མཇུག་གྲུབ་སོང་།",
         quizFinalLbl: "མཐའ་མའི་ཐོབ་སྐར།",
         quizPlayAgain: "ཡང་བསྐྱར་དྲི་རྩད་སྦྱོངས།",
-        ddHeader: "མཐུན་སྦྱོར་བྱོས།",
-        ddScoreLbl: "ཐོབ་སྐར།",
-        ddInstruction: "རི་མོ་དང་མིང་ཚིག་མཐུན་སྦྱོར་བྱོས།",
-        ddChancesLbl: "གོ་སྐབས།",
-        ddDragHint: "↕",
-        ddDropHere: "འདིར་འཇོག་པ།",
-        ddCompletedTitle: "རྟེན་འབྲེལ་ཞུ།",
-        ddCompletedDesc: "དྲི་རྩད་ལ་མཉམ་ཞུགས་གནང་བ་ཐུགས་རྗེ་ཞུ།",
-        ddFinalLbl: "མཐའ་མའི་ཐོབ་སྐར།",
-        ddPlayAgain: "ཡང་བསྐྱར་དྲི་རྩད་སྦྱོངས།",
         builderTitle: "འགྲིག་པ་དེ་འདེམས།",
         builderDesc: "སྒྲ་ལ་ཉན་ནས་ཡི་གེ་འདེམས།",
-        memHeader: "དྲན་ཤེས་སྦྱོང་བརྡར།",
-        memPairsLbl: "ལྷག་མ།",
-        memDesc: "ཡི་གེ་དང་རི་མོ་མཐུན་སྒྲིག་བྱོས།",
-        memCompletedTitle: "རྟེན་འབྲེལ་ཞུ།",
-        memPlayAgain: "ཡང་བསྐྱར་སྦྱོངས།",
+        builderCompletedTitle: "རྟེན་འབྲེལ་ཞུ།",
+        builderCompletedDesc: "སྦྱོང་ཚན་མཇུག་གྲུབ་སོང་།",
+        builderFinalLbl: "མཐའ་མའི་ཐོབ་སྐར།",
+        builderPlayAgain: "ཡང་བསྐྱར་སྦྱོངས།",
         scoreLbl: "ཐོབ་སྐར།",
         quizQuestionLbl: "དྲི་བ།",
         drawHeader: "ཡིག་གཟུགས་སྦྱོང་དེབ།",
@@ -627,26 +538,64 @@
     let starCount = 0, currentFlashIndex = 0, currentDrawingIndex = 0;
     let quizTarget = null, quizScore = 0, quizCurrentQ = 0, quizChances = 2, quizAnswered = false, quizRemainingPool = [];
     const quizTotalQ = 10;
-    let ddTarget = null, ddScore = 0, ddCurrentQuestion = 0, ddChancesLeft = 2, ddAnswered = false, ddSelectedMobile = false, ddRemainingPool = [];
-    const ddTotalQuestions = 10;
-    let builderScore = 0, builderTarget = null, builderSelected = [];
-    let memoryCards = [], flippedCards = [], matchedPairsCount = 0;
+
+    // Word Builder state (limit 6 rounds)
+    const builderTotalRounds = 6;
+    let builderScore = 0, builderCurrentRound = 0, builderTarget = null, builderSelected = [], builderRoundSolved = false;
+    let builderRemainingPool = [];
+
     let audioCtx = null;
+    let activeAudioElement = null;
+    let activeSynthOsc = null;
+    let activeSynthGain = null;
 
     function initAudio() {
       if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
       if (audioCtx.state === 'suspended') audioCtx.resume();
     }
-    function playItemSound(item) {
+
+    function stopCurrentAudio() {
+      if (activeAudioElement) {
+        try {
+          activeAudioElement.pause();
+          activeAudioElement.currentTime = 0;
+        } catch (e) {}
+        activeAudioElement = null;
+      }
+      if (activeSynthOsc) {
+        try {
+          activeSynthOsc.stop();
+          activeSynthOsc.disconnect();
+        } catch (e) {}
+        activeSynthOsc = null;
+      }
+      if (activeSynthGain) {
+        try {
+          activeSynthGain.disconnect();
+        } catch (e) {}
+        activeSynthGain = null;
+      }
+    }
+
+    function playItemSound(item, awardStar = true) {
+      stopCurrentAudio();
       initAudio();
       if (item.audio) {
         const a = new Audio(item.audio);
-        a.play().catch(() => playSynthFallback(item.char));
+        activeAudioElement = a;
+        a.onended = () => {
+          if (activeAudioElement === a) activeAudioElement = null;
+        };
+        a.play().catch(() => {
+          if (activeAudioElement === a) activeAudioElement = null;
+          playSynthFallback(item.char);
+        });
       } else {
         playSynthFallback(item.char);
       }
-      addStars(1);
+      if (awardStar) addStars(1);
     }
+
     function playSynthFallback(text) {
       try {
         const osc = audioCtx.createOscillator();
@@ -656,10 +605,21 @@
         osc.frequency.setValueAtTime(300 + (code % 380), audioCtx.currentTime);
         gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
         gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.5);
-        osc.connect(gain); gain.connect(audioCtx.destination);
-        osc.start(); osc.stop(audioCtx.currentTime + 0.5);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        activeSynthOsc = osc;
+        activeSynthGain = gain;
+        osc.onended = () => {
+          if (activeSynthOsc === osc) {
+            activeSynthOsc = null;
+            activeSynthGain = null;
+          }
+        };
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.5);
       } catch (e) {}
     }
+
     function addStars(n) { starCount += n; document.getElementById('star-count').innerText = starCount; }
     function mascotSpeak(msg) { const el = document.getElementById('mascot-speech'); if (el) el.innerText = msg; }
     function toggleLanguage() { currentLang = (currentLang === 'en') ? 'bo' : 'en'; localStorage.setItem('tibetan_lang', currentLang); updateLanguageUI(); }
@@ -670,21 +630,18 @@
       const map = {
         'txt-app-brand': t.bodYig, 'txt-app-title': t.appTitle, 'txt-app-subtitle': t.appSubtitle,
         'mascot-speech': t.mascotDefaultSpeech, 'txt-nav-header': t.navHeader, 'txt-nav-grid': t.navGrid,
-        'txt-nav-flashcards': t.navFlashcards, 'txt-nav-quiz': t.navQuiz, 'txt-nav-dragdrop': t.navDragdrop,
-        'txt-nav-builder': t.navBuilder, 'txt-nav-memory': t.navMemory, 'txt-nav-drawing': t.navDrawing,
+        'txt-nav-flashcards': t.navFlashcards, 'txt-nav-quiz': t.navQuiz,
+        'txt-nav-builder': t.navBuilder, 'txt-nav-drawing': t.navDrawing,
         'txt-page-title': t.pageTitle, 'txt-page-subtitle': t.pageSubtitle, 'txt-flash-title': t.flashTitle,
         'txt-flash-desc': t.flashDesc, 'txt-flash-practice': t.flashPractice, 'txt-btn-prev': t.btnPrev,
         'txt-btn-next': t.btnNext, 'txt-quiz-header': t.quizHeader, 'txt-quiz-score-lbl': t.quizScoreLbl,
         'txt-quiz-instruction': t.quizInstruction, 'txt-quiz-chances-lbl': t.quizChancesLbl,
         'txt-quiz-completed-title': t.quizCompletedTitle, 'txt-quiz-completed-desc': t.quizCompletedDesc,
         'txt-quiz-final-lbl': t.quizFinalLbl, 'txt-quiz-play-again': t.quizPlayAgain,
-        'txt-dd-header': t.ddHeader, 'txt-dd-score-lbl': t.ddScoreLbl, 'txt-dd-instruction': t.ddInstruction,
-        'txt-dd-chances-lbl': t.ddChancesLbl, 'txt-dd-drag-hint': t.ddDragHint,
-        'txt-dd-completed-title': t.ddCompletedTitle, 'txt-dd-completed-desc': t.ddCompletedDesc,
-        'txt-dd-final-lbl': t.ddFinalLbl, 'txt-dd-play-again': t.ddPlayAgain,
-        'txt-builder-title': t.builderTitle, 'txt-builder-desc': t.builderDesc, 'txt-score-lbl': t.scoreLbl,
-        'txt-mem-header': t.memHeader, 'txt-mem-pairs-lbl': t.memPairsLbl, 'txt-mem-desc': t.memDesc,
-        'txt-mem-completed-title': t.memCompletedTitle, 'txt-mem-play-again': t.memPlayAgain,
+        'txt-builder-title': t.builderTitle, 'txt-builder-desc': t.builderDesc,
+        'txt-builder-completed-title': t.builderCompletedTitle, 'txt-builder-completed-desc': t.builderCompletedDesc,
+        'txt-builder-final-lbl': t.builderFinalLbl, 'txt-builder-play-again': t.builderPlayAgain,
+        'txt-score-lbl': t.scoreLbl,
         'txt-draw-header': t.drawHeader, 'txt-draw-subtitle': t.drawSubtitle, 'txt-draw-prev': t.drawPrev,
         'txt-draw-next': t.drawNext, 'txt-tools-lbl': t.toolsLbl, 'txt-pen': t.pen, 'txt-marker': t.marker,
         'txt-glow': t.glow, 'txt-eraser': t.eraser, 'txt-colors-lbl': t.colorsLbl, 'txt-size-lbl': t.sizeLbl,
@@ -702,6 +659,9 @@
       };
       Object.entries(map).forEach(([id, val]) => { const el = document.getElementById(id); if (el) el.innerText = val; });
       document.getElementById('lang-btn-text').innerText = currentLang === 'en' ? 'བོད་ཡིག' : 'English';
+      if (builderCurrentRound > 0 && builderCurrentRound <= builderTotalRounds) {
+        document.getElementById('builder-progress-badge').innerText = `${builderCurrentRound} / ${builderTotalRounds}`;
+      }
     }
 
     function renderGrid() {
@@ -723,7 +683,8 @@
     }
 
     function switchTab(tab) {
-      ['grid', 'flashcards', 'quiz', 'dragdrop', 'builder', 'memory', 'drawing'].forEach(v => {
+      stopCurrentAudio();
+      ['grid', 'flashcards', 'quiz', 'builder', 'drawing'].forEach(v => {
         const el = document.getElementById(`view-${v}`);
         if (el) el.classList.add('hidden');
         const btn = document.getElementById(`nav-${v}`);
@@ -735,22 +696,50 @@
       if (activeBtn) activeBtn.className = "w-full px-4 py-3 rounded-2xl font-bold transition flex items-center gap-3 bg-yellow-400 text-red-950 shadow tibetan-font tibetan-ui-scale";
       if (tab === 'flashcards') updateFlashcard();
       if (tab === 'quiz') restartQuiz();
-      if (tab === 'dragdrop') restartDragDropQuiz();
-      if (tab === 'builder') startBuilderRound();
-      if (tab === 'memory') restartMemoryGame();
+      if (tab === 'builder') restartBuilderGame();
       if (tab === 'drawing') setupCanvas();
     }
 
+    // WORD BUILDER (LIMIT 6 + PLAY AUDIO FIRST + STOP AUDIO AFTER CHOOSING CORRECT ANSWER)
+    function restartBuilderGame() {
+      stopCurrentAudio();
+      builderScore = 0;
+      builderCurrentRound = 0;
+      builderRemainingPool = [...SINGLE_ITEMS].sort(() => Math.random() - 0.5);
+      document.getElementById('builder-score').innerText = '0';
+      document.getElementById('builder-active-card').classList.remove('hidden');
+      document.getElementById('builder-completed-card').classList.add('hidden');
+      startBuilderRound();
+    }
+
     function startBuilderRound() {
-      builderTarget = SINGLE_ITEMS[Math.floor(Math.random() * SINGLE_ITEMS.length)];
+      stopCurrentAudio();
+      if (builderCurrentRound >= builderTotalRounds) {
+        document.getElementById('builder-active-card').classList.add('hidden');
+        document.getElementById('builder-completed-card').classList.remove('hidden');
+        document.getElementById('builder-final-score').innerText = `${builderScore} / ${builderTotalRounds * 10}`;
+        try { confetti({ particleCount: 90, spread: 75, origin: { y: 0.6 } }); } catch (e) {}
+        return;
+      }
+
+      builderCurrentRound++;
+      builderRoundSolved = false;
       builderSelected = [];
+      document.getElementById('builder-progress-badge').innerText = `${builderCurrentRound} / ${builderTotalRounds}`;
+
+      if (builderRemainingPool.length === 0) {
+        builderRemainingPool = [...SINGLE_ITEMS].sort(() => Math.random() - 0.5);
+      }
+      builderTarget = builderRemainingPool.pop();
       renderBuilderSlots();
+
       const tiles = [builderTarget];
-      while (tiles.length < 4) {
+      while (tiles.length < 4 && tiles.length < SINGLE_ITEMS.length) {
         const rand = SINGLE_ITEMS[Math.floor(Math.random() * SINGLE_ITEMS.length)];
         if (!tiles.some(t => t.id === rand.id)) tiles.push(rand);
       }
       tiles.sort(() => Math.random() - 0.5);
+
       const pool = document.getElementById('builder-tiles-pool');
       if (!pool) return;
       pool.innerHTML = '';
@@ -761,41 +750,61 @@
         btn.onclick = () => handleBuilderTileClick(t, btn);
         pool.appendChild(btn);
       });
+
+      // Play target audio first when the round begins
       playBuilderTargetAudio();
     }
-    function playBuilderTargetAudio() { if (builderTarget) playItemSound(builderTarget); }
+
+    function playBuilderTargetAudio() {
+      if (builderTarget) playItemSound(builderTarget, false);
+    }
+
     function renderBuilderSlots() {
       const slots = document.getElementById('builder-target-slots');
       if (!slots) return;
       slots.innerHTML = builderSelected.map(ch => `<span class="w-16 h-16 bg-white border-2 border-amber-400 rounded-2xl flex items-center justify-center font-extrabold text-4xl text-red-900 shadow-sm tibetan-font">${ch}</span>`).join('');
     }
+
     function handleBuilderTileClick(item, btnElem) {
-      playItemSound(item);
-      builderSelected.push(item.char);
-      renderBuilderSlots();
-      if (builderSelected.join('') === builderTarget.char) {
-        builderScore += 10; addStars(10);
+      if (builderRoundSolved || builderCurrentRound > builderTotalRounds) return;
+
+      if (item.id === builderTarget.id) {
+        builderRoundSolved = true;
+        // Stop playing audio immediately after choosing the correct answer
+        stopCurrentAudio();
+        builderSelected = [item.char];
+        renderBuilderSlots();
+        builderScore += 10;
+        addStars(10);
         document.getElementById('builder-score').innerText = builderScore;
         btnElem.classList.add('bg-emerald-100', 'border-emerald-500');
+        document.querySelectorAll('#builder-tiles-pool button').forEach(b => { b.disabled = true; });
+        try { confetti({ particleCount: 40, spread: 50, origin: { y: 0.7 } }); } catch (e) {}
         setTimeout(() => startBuilderRound(), 1000);
       } else {
-        setTimeout(() => { builderSelected = []; renderBuilderSlots(); }, 800);
+        btnElem.classList.add('bg-red-100', 'border-red-400');
+        setTimeout(() => {
+          btnElem.classList.remove('bg-red-100', 'border-red-400');
+          builderSelected = [];
+          renderBuilderSlots();
+        }, 700);
       }
     }
 
+    // FLASHCARDS (NO IMAGES)
     function updateFlashcard() {
       const item = SINGLE_ITEMS[currentFlashIndex];
       document.getElementById('flash-badge').innerText = `${currentFlashIndex + 1} / ${SINGLE_ITEMS.length}`;
       document.getElementById('flash-character').innerText = item.char;
-      const img = document.getElementById('flash-img');
-      if (item.img) { img.src = item.img; img.classList.remove('hidden'); } else { img.classList.add('hidden'); }
     }
     function speakCurrentFlashcard() { playItemSound(SINGLE_ITEMS[currentFlashIndex]); }
     function nextFlashcard() { currentFlashIndex = (currentFlashIndex + 1) % SINGLE_ITEMS.length; updateFlashcard(); speakCurrentFlashcard(); }
     function prevFlashcard() { currentFlashIndex = (currentFlashIndex - 1 + SINGLE_ITEMS.length) % SINGLE_ITEMS.length; updateFlashcard(); speakCurrentFlashcard(); }
     function jumpToDrawingFromFlashcard() { currentDrawingIndex = currentFlashIndex; switchTab('drawing'); }
 
+    // EAR QUIZ
     function restartQuiz() {
+      stopCurrentAudio();
       quizScore = 0; quizCurrentQ = 0;
       quizRemainingPool = [...SINGLE_ITEMS].sort(() => Math.random() - 0.5);
       document.getElementById('quiz-score').innerText = '0';
@@ -805,6 +814,7 @@
     }
     function nextQuizQuestion() {
       if (quizCurrentQ >= quizTotalQ || quizRemainingPool.length === 0) {
+        stopCurrentAudio();
         document.getElementById('quiz-active-card').classList.add('hidden');
         document.getElementById('quiz-completed-card').classList.remove('hidden');
         document.getElementById('quiz-final-score').innerText = `${quizScore} / ${quizTotalQ * 5}`;
@@ -834,11 +844,12 @@
       });
       playQuizTargetAudio();
     }
-    function playQuizTargetAudio() { if (quizTarget) playItemSound(quizTarget); }
+    function playQuizTargetAudio() { if (quizTarget) playItemSound(quizTarget, false); }
     function handleQuizAnswer(selected, btnElem) {
       if (quizAnswered) return;
       if (selected.id === quizTarget.id) {
         quizAnswered = true;
+        stopCurrentAudio();
         btnElem.classList.add('bg-emerald-100', 'border-emerald-500');
         quizScore += 5; addStars(5);
         document.getElementById('quiz-score').innerText = quizScore;
@@ -852,142 +863,7 @@
       }
     }
 
-    function restartDragDropQuiz() {
-      ddScore = 0; ddCurrentQuestion = 0;
-      ddRemainingPool = [...SINGLE_ITEMS].sort(() => Math.random() - 0.5);
-      document.getElementById('dd-score').innerText = '0';
-      document.getElementById('dd-active-card').classList.remove('hidden');
-      document.getElementById('dd-completed-card').classList.add('hidden');
-      nextDragDropQuestion();
-    }
-    function nextDragDropQuestion() {
-      if (ddCurrentQuestion >= ddTotalQuestions || ddRemainingPool.length === 0) {
-        document.getElementById('dd-active-card').classList.add('hidden');
-        document.getElementById('dd-completed-card').classList.remove('hidden');
-        document.getElementById('dd-final-score').innerText = `${ddScore} / ${ddTotalQuestions * 10}`;
-        try { confetti({ particleCount: 120, spread: 80, origin: { y: 0.6 } }); } catch (e) {}
-        return;
-      }
-      ddCurrentQuestion++; ddChancesLeft = 2; ddAnswered = false; ddSelectedMobile = false;
-      const t = TRANSLATIONS[currentLang];
-      document.getElementById('dd-progress-badge').innerText = `${t.quizQuestionLbl || 'Question'} ${ddCurrentQuestion} / ${ddTotalQuestions}`;
-      document.getElementById('dd-chances').innerText = ddChancesLeft;
-      ddTarget = ddRemainingPool.pop();
-      document.getElementById('dd-target-img').src = ddTarget.img;
-      const choices = [ddTarget];
-      while (choices.length < 4 && choices.length < SINGLE_ITEMS.length) {
-        const rand = SINGLE_ITEMS[Math.floor(Math.random() * SINGLE_ITEMS.length)];
-        if (!choices.some(item => item.id === rand.id)) choices.push(rand);
-      }
-      choices.sort(() => Math.random() - 0.5);
-      const grid = document.getElementById('dd-targets-grid');
-      grid.innerHTML = '';
-      choices.forEach(item => {
-        const dropBox = document.createElement('div');
-        dropBox.className = "bg-white border-4 border-dashed border-amber-200 hover:border-amber-400 p-4 sm:p-6 rounded-3xl shadow-sm text-center flex flex-col items-center justify-center min-h-[140px] transition cursor-pointer";
-        dropBox.dataset.id = item.id;
-        dropBox.ondragover = (e) => handleDragOver(e, dropBox);
-        dropBox.ondragleave = () => handleDragLeave(dropBox);
-        dropBox.ondrop = (e) => handleDrop(e, item, dropBox);
-        dropBox.onclick = () => handleTargetTap(item, dropBox);
-        dropBox.innerHTML = `<span class="tibetan-font text-5xl sm:text-6xl font-bold text-red-900 select-none leading-none pointer-events-none">${item.char}</span><span class="text-amber-800/60 font-bold mt-2 pointer-events-none tibetan-font tibetan-ui-scale drop-here-text" style="font-size: 0.85rem;">${t.ddDropHere || 'Drop here'}</span>`;
-        grid.appendChild(dropBox);
-      });
-      document.getElementById('dd-image-container').classList.remove('ring-4', 'ring-amber-400', 'bg-yellow-200');
-    }
-    function handleImageClick() {
-      if (ddAnswered) return;
-      ddSelectedMobile = !ddSelectedMobile;
-      const container = document.getElementById('dd-image-container');
-      container.classList.toggle('ring-4', ddSelectedMobile);
-      container.classList.toggle('ring-amber-400', ddSelectedMobile);
-      container.classList.toggle('bg-yellow-200', ddSelectedMobile);
-    }
-    function handleTargetTap(item, dropBox) { if (ddSelectedMobile && !ddAnswered) evaluateDDAnswer(item, dropBox); }
-    function handleDragStart(e) { if (!ddAnswered) e.dataTransfer.setData("text/plain", ddTarget.id); }
-    function handleDragOver(e, el) { e.preventDefault(); if (!ddAnswered) el.classList.add('border-amber-500', 'bg-amber-50'); }
-    function handleDragLeave(el) { el.classList.remove('border-amber-500', 'bg-amber-50'); }
-    function handleDrop(e, item, dropBox) { e.preventDefault(); handleDragLeave(dropBox); if (!ddAnswered) evaluateDDAnswer(item, dropBox); }
-    function evaluateDDAnswer(selectedItem, dropBox) {
-      if (selectedItem.id === ddTarget.id) {
-        ddAnswered = true;
-        dropBox.classList.remove('border-dashed', 'border-amber-200', 'border-amber-400');
-        dropBox.classList.add('bg-emerald-100', 'border-emerald-500', 'border-solid');
-        ddScore += (ddChancesLeft === 2) ? 10 : 5;
-        addStars((ddChancesLeft === 2) ? 5 : 2);
-        document.getElementById('dd-score').innerText = ddScore;
-        try { confetti({ particleCount: 50, spread: 60, origin: { y: 0.7 } }); } catch (e) {}
-        setTimeout(() => nextDragDropQuestion(), 1100);
-      } else {
-        ddChancesLeft--;
-        document.getElementById('dd-chances').innerText = ddChancesLeft;
-        dropBox.classList.add('bg-red-100', 'border-red-400');
-        if (ddChancesLeft <= 0) { ddAnswered = true; setTimeout(() => nextDragDropQuestion(), 1400); }
-      }
-      ddSelectedMobile = false;
-      const container = document.getElementById('dd-image-container');
-      if (container) container.classList.remove('ring-4', 'ring-amber-400', 'bg-yellow-200');
-    }
-
-    function restartMemoryGame() {
-      matchedPairsCount = 0; flippedCards = [];
-      document.getElementById('mem-active-card').classList.remove('hidden');
-      document.getElementById('mem-completed-card').classList.add('hidden');
-      const selectedVocab = [...SINGLE_ITEMS].sort(() => Math.random() - 0.5).slice(0, 6);
-      memoryCards = [];
-      selectedVocab.forEach(item => {
-        memoryCards.push({ id: item.id, type: 'char', content: item.char, matchId: item.id });
-        memoryCards.push({ id: item.id, type: 'img', content: item.img, matchId: item.id });
-      });
-      memoryCards.sort(() => Math.random() - 0.5);
-      renderMemoryGrid();
-      document.getElementById('mem-pairs-left').innerText = selectedVocab.length;
-    }
-    function renderMemoryGrid() {
-      const grid = document.getElementById('memory-grid');
-      grid.innerHTML = '';
-      memoryCards.forEach((card, index) => {
-        const btn = document.createElement('button');
-        btn.className = "aspect-square bg-amber-100 hover:bg-amber-200 border-2 border-amber-300 rounded-2xl shadow-sm flex items-center justify-center text-xl font-bold transition card-bounce";
-        btn.onclick = () => flipMemoryCard(index, btn);
-        btn.innerText = "❓";
-        grid.appendChild(btn);
-      });
-    }
-    function flipMemoryCard(index, btnElem) {
-      const card = memoryCards[index];
-      if (flippedCards.length >= 2 || btnElem.classList.contains('matched') || btnElem.classList.contains('flipped')) return;
-      btnElem.classList.add('flipped', 'bg-white');
-      btnElem.innerHTML = (card.type === 'char')
-        ? `<span class="tibetan-font text-3xl font-bold text-red-900">${card.content}</span>`
-        : `<img src="${card.content}" class="h-16 object-contain" onerror="this.style.display='none'">`;
-      flippedCards.push({ index, card, elem: btnElem });
-      if (flippedCards.length === 2) {
-        const [first, second] = flippedCards;
-        if (first.card.matchId === second.card.matchId && first.index !== second.index) {
-          first.elem.classList.add('matched', 'bg-emerald-100', 'border-emerald-500');
-          second.elem.classList.add('matched', 'bg-emerald-100', 'border-emerald-500');
-          flippedCards = []; matchedPairsCount++;
-          const remaining = 6 - matchedPairsCount;
-          document.getElementById('mem-pairs-left').innerText = remaining;
-          if (remaining === 0) {
-            addStars(5);
-            try { confetti({ particleCount: 100, spread: 80, origin: { y: 0.6 } }); } catch (e) {}
-            setTimeout(() => {
-              document.getElementById('mem-active-card').classList.add('hidden');
-              document.getElementById('mem-completed-card').classList.remove('hidden');
-            }, 800);
-          }
-        } else {
-          setTimeout(() => {
-            first.elem.classList.remove('flipped', 'bg-white'); first.elem.innerHTML = "❓";
-            second.elem.classList.remove('flipped', 'bg-white'); second.elem.innerHTML = "❓";
-            flippedCards = [];
-          }, 900);
-        }
-      }
-    }
-
+    // WRITING CANVAS
     let canvas, ctx, isDrawing = false, penColor = '#ef4444', penTool = 'pen';
     function setupCanvas() {
       canvas = document.getElementById('practice-canvas');
