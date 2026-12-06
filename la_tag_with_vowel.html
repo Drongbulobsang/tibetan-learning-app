@@ -1,0 +1,1848 @@
+<!DOCTYPE html>
+<html lang="bo">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>9️⃣ ལ་བཏགས་ཞབས་ཀྱུ། - འབྲོང་བུ་ཚང་།</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Jomolhari&display=swap" rel="stylesheet">
+  
+  <!-- Canvas Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <style>
+    body {
+      font-family: 'Fredoka', 'Jomolhari', 'Noto Sans Tibetan', cursive, sans-serif;
+      font-size: 1.1rem;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .tibetan-font {
+      font-family: 'Jomolhari', 'Noto Sans Tibetan', serif !important;
+    }
+    html[lang="bo"] .tibetan-ui-scale {
+      font-size: 1.35rem !important;
+      line-height: 1.5 !important;
+    }
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #fef3c7;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #f59e0b;
+      border-radius: 5px;
+    }
+    .card-bounce {
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s;
+    }
+    .card-bounce:hover {
+      transform: translateY(-4px) scale(1.03);
+    }
+    .card-bounce:active {
+      transform: translateY(2px) scale(0.97);
+    }
+    @keyframes gentle-float {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-8px) rotate(2deg); }
+    }
+    .mascot-float {
+      animation: gentle-float 4s ease-in-out infinite;
+    }
+
+    .cursor-pen {
+      cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="%23d97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>') 0 22, crosshair !important;
+    }
+    .cursor-eraser {
+      cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="%23ef4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 21-4.3-4.3a1 1 0 0 1 0-1.4l12-12a1 1 0 0 1 1.4 0l4.3 4.3a1 1 0 0 1 0 1.4l-12 12a1 1 0 0 1-1.4 0Z"/><path d="M22 21H7"/><path d="m5 11 4.5 4.5"/></svg>') 0 22, pointer !important;
+    }
+  
+    /* ---- Grid layout (letter / vocabulary cards) ---- */
+    #vocab-grid {
+      display: grid !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+      width: 100%;
+      max-width: 100%;
+    }
+    @media (min-width: 640px) {
+      #vocab-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1rem;
+      }
+    }
+    @media (min-width: 768px) {
+      #vocab-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+    #vocab-grid > div {
+      background: #fff;
+      border: 2px solid #fde68a;
+      border-radius: 1rem;
+      padding: 0.75rem;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+      text-align: center;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 120px;
+      max-width: 100%;
+      overflow: hidden;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s, border-color 0.2s;
+    }
+    #vocab-grid > div:hover {
+      border-color: #facc15;
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 6px 14px rgba(245, 158, 11, 0.12);
+    }
+    /* Tibetan letter size in grid cards — reduced */
+    #vocab-grid .grid-char,
+    #vocab-grid > div > span.tibetan-font,
+    #vocab-grid > div span.tibetan-font {
+      font-size: 2.75rem !important; /* ~28px */
+      line-height: 1.25 !important;
+      font-weight: 800;
+      color: #7f1d1d;
+      margin-bottom: 0.5rem;
+    }
+    @media (min-width: 640px) {
+      #vocab-grid > div {
+        min-height: 140px;
+      }
+      #vocab-grid .grid-char,
+      #vocab-grid > div > span.tibetan-font,
+      #vocab-grid > div span.tibetan-font {
+        font-size: 2.75rem !important; /* ~44px */
+      }
+    }
+    #vocab-grid > div button {
+      width: 100%;
+      padding: 0.35rem 0.5rem;
+      background: #fef3c7;
+      color: #78350f;
+      border-radius: 0.75rem;
+      font-weight: 700;
+      font-size: 0.85rem;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.25rem;
+    }
+    #vocab-grid > div button:hover {
+      background: #fde68a;
+    }
+    #quiz-options-grid,
+    #dd-targets-grid,
+    #memory-grid {
+      display: grid !important;
+      gap: 0.75rem;
+      width: 100%;
+    }
+
+
+
+    /* Grid letter size — site-wide */
+    #grid-container .grid-char,
+    #vocab-grid .grid-char,
+    #view-grid .grid-char {
+      font-size: 2.25rem !important; /* ~36px */
+      line-height: 1.25 !important;
+    }
+    @media (min-width: 640px) {
+      #grid-container .grid-char,
+      #vocab-grid .grid-char,
+      #view-grid .grid-char {
+        font-size: 2.75rem !important; /* ~44px */
+      }
+    }
+    /* Sound / pen icons in the grid — match flashcard icon size */
+    #grid-container button,
+    #vocab-grid > div button {
+      font-size: 1.05rem !important;
+      line-height: 1 !important;
+    }
+
+</style>
+</head>
+<body class="bg-amber-50 min-h-screen text-slate-800 flex flex-col justify-between selection:bg-amber-200">
+
+  <!-- Header -->
+  <header class="bg-gradient-to-r from-red-950 via-amber-800 to-indigo-950 text-white shadow-lg sticky top-0 z-30 border-b-4 border-yellow-400">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      
+      <div class="flex items-center gap-3">
+        <div class="bg-yellow-400 p-1.5 sm:p-2 rounded-2xl shadow-inner border-2 border-amber-200 mascot-float cursor-pointer hover:scale-110 transition flex items-center justify-center overflow-hidden" onclick="mascotSpeak(currentLang === 'en' ? 'Tashi Delek! Let us practice multi-consonant vowels!' : 'བཀྲ་ཤིས་བདེ་ལེགས། ང་ཚོས་མཉམ་དུ་དབྱངས་གསལ་སྦྱོར་ཚུལ་ལ་སློབ་སྦྱོང་བྱེད།')">
+          <img src="https://www.thiings.co/_next/image?url=https%3A%2F%2Flftz25oez4aqbxpq.public.blob.vercel-storage.com%2Fimage-uHE2qFgGOBjfxqkBOE1fZZinsngoYs.png&w=1000&q=75" alt="Yak Icon" class="h-9 w-9 sm:h-11 sm:w-11 object-contain drop-shadow-sm">
+        </div>
+        <div>
+          <h1 class="font-bold tracking-wide flex items-center gap-2">
+            <a href="index.html" id="txt-app-brand" class="tibetan-font text-yellow-300 text-2xl sm:text-4xl hover:underline">འབྲོང་བུ་ཚང་།</a>
+            <span id="txt-app-title" class="tibetan-font tibetan-ui-scale hidden sm:inline">བོད་ཀྱི་སྐད་དང་ཡི་གེ་སྦྱོང་དེབ།</span>
+          </h1>
+          <p id="txt-app-subtitle" class="text-amber-200 tibetan-font tibetan-ui-scale">ལ་བཏགས་ཞབས་ཀྱུ།</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button id="lang-toggle-btn" onclick="toggleLanguage()" class="bg-yellow-400 hover:bg-yellow-300 text-red-950 font-extrabold px-3.5 py-1.5 rounded-full border-2 border-amber-200 shadow-sm transition flex items-center gap-1.5 tibetan-font">
+          🌐 <span id="lang-btn-text">English</span>
+        </button>
+
+        <div class="flex items-center gap-2 bg-yellow-400/20 px-3.5 py-1.5 rounded-full border border-yellow-400/40">
+          <span class="text-xl animate-bounce">⭐</span>
+          <span id="star-count" class="font-bold text-yellow-300">0</span>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Main Grid -->
+  <div class="max-w-7xl mx-auto w-full px-4 py-6 flex-1 flex flex-col lg:flex-row gap-6">
+
+    <!-- LEFT NAV -->
+    <aside class="w-full lg:w-64 flex-shrink-0 space-y-4">
+      <div class="bg-gradient-to-b from-red-950 to-indigo-950 p-3 sm:p-4 rounded-3xl border-2 border-yellow-400 shadow-lg space-y-2">
+        <h2 id="txt-nav-header" class="font-bold text-yellow-300 uppercase tracking-wider px-2 py-1 tibetan-font tibetan-ui-scale" style="font-size: 0.85rem;">དཀར་ཆག</h2>
+        <nav class="flex flex-col gap-1.5">
+          <button id="nav-grid" onclick="switchTab('grid')" class="w-full px-4 py-3 rounded-2xl font-bold transition flex items-center gap-3 bg-yellow-400 text-red-950 shadow tibetan-font tibetan-ui-scale">
+            <span class="text-lg">📚</span> <span id="txt-nav-grid">མིང་ཚིག</span>
+          </button>
+          <button id="nav-flashcards" onclick="switchTab('flashcards')" class="w-full px-4 py-3 rounded-2xl font-bold transition flex items-center gap-3 text-amber-100 hover:bg-white/10 tibetan-font tibetan-ui-scale">
+            <span class="text-lg">🎴</span> <span id="txt-nav-flashcards">བྱང་བུ།</span>
+          </button>
+          <button id="nav-quiz" onclick="switchTab('quiz')" class="w-full px-4 py-3 rounded-2xl font-bold transition flex items-center gap-3 text-amber-100 hover:bg-white/10 tibetan-font tibetan-ui-scale">
+            <span class="text-lg">🎯</span> <span id="txt-nav-quiz">དྲི་རྩད་ཁག་དང་པོ།</span>
+          </button>
+          <button id="nav-dragdrop" onclick="switchTab('dragdrop')" class="w-full px-4 py-3 rounded-2xl font-bold transition flex items-center gap-3 text-amber-100 hover:bg-white/10 tibetan-font tibetan-ui-scale">
+            <span class="text-lg">🖼️</span> <span id="txt-nav-dragdrop">དྲི་རྩད་ཁག་གཉིས་པ།</span>
+          </button>
+          <button id="nav-builder" onclick="switchTab('builder')" class="w-full px-4 py-3 rounded-2xl font-bold transition flex items-center gap-3 text-amber-100 hover:bg-white/10 tibetan-font tibetan-ui-scale">
+            <span class="text-lg">🧱</span> <span id="txt-nav-builder">འགྲིག་པ་དེ་འདེམས།</span>
+          </button>
+          <button id="nav-memory" onclick="switchTab('memory')" class="w-full px-4 py-3 rounded-2xl font-bold transition flex items-center gap-3 text-amber-100 hover:bg-white/10 tibetan-font tibetan-ui-scale">
+            <span class="text-lg">🃏</span> <span id="txt-nav-memory">དྲན་ཤེས་སྦྱོང་བརྡར།</span>
+          </button>
+          <button id="nav-drawing" onclick="switchTab('drawing')" class="w-full px-4 py-3 rounded-2xl font-bold transition flex items-center gap-3 text-amber-100 hover:bg-white/10 tibetan-font tibetan-ui-scale">
+            <span class="text-lg">🎨</span> <span id="txt-nav-drawing">ཡིག་གཟུགས་སྦྱོང་།</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="bg-gradient-to-r lg:bg-gradient-to-b from-amber-100 via-orange-100 to-amber-50 border-2 border-amber-300 rounded-3xl p-4 shadow-sm flex lg:flex-col items-center text-left lg:text-center gap-3">
+        <div class="bg-amber-400 p-2.5 rounded-2xl shadow-inner border border-amber-300 flex-shrink-0">
+          <img src="https://www.thiings.co/_next/image?url=https%3A%2F%2Flftz25oez4aqbxpq.public.blob.vercel-storage.com%2Fimage-uHE2qFgGOBjfxqkBOE1fZZinsngoYs.png&w=1000&q=75" alt="Yak Icon" class="h-12 w-12 object-contain drop-shadow-sm">
+        </div>
+        <div class="flex-1 space-y-1">
+          <p id="mascot-speech" class="text-slate-700 font-medium leading-snug tibetan-font tibetan-ui-scale">
+            9️⃣ ལ་བཏགས་ཞབས་ཀྱུ།
+          </p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- CONTENT -->
+    <main class="flex-1 w-full">
+
+      <!-- VIEW 1: VOCAB GRID -->
+      <section id="view-grid" class="space-y-6">
+        <div class="bg-white p-4 sm:p-5 rounded-3xl border-2 border-amber-200 shadow-md space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <h2 id="txt-page-title" class="text-2xl sm:text-3xl font-extrabold text-amber-900 tibetan-font tibetan-ui-scale flex items-center gap-2">
+              <span>9️⃣</span> ལ་བཏགས་ཞབས་ཀྱུ།
+            </h2>
+          </div>
+          <p id="txt-page-subtitle" class="text-slate-600 tibetan-font tibetan-ui-scale">
+            དབྱངས་གསལ་གཉིས་འདུས་ཀྱི་མིང་ཚིག
+          </p>
+        </div>
+
+        <div id="vocab-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 sm:gap-4"></div>
+      </section>
+
+      <!-- VIEW 2: FLASHCARDS -->
+      <section id="view-flashcards" class="hidden flex flex-col items-center justify-center py-2 space-y-6">
+        <div class="text-center space-y-1">
+          <h2 id="txt-flash-title" class="text-3xl font-bold text-amber-900 tibetan-font tibetan-ui-scale">བྱང་བུ།</h2>
+          <p id="txt-flash-desc" class="text-slate-600 tibetan-font tibetan-ui-scale">ཡི་གེའི་སྟེང་བསྣུན་ནས་སྒྲ་ལ་ཉོན།</p>
+        </div>
+
+        <div class="w-full max-w-xs sm:max-w-sm aspect-[4/5] bg-white border-4 border-amber-300 rounded-3xl shadow-xl flex flex-col items-center justify-between p-6 relative card-bounce">
+          <div class="w-full flex justify-between items-center text-amber-800 font-bold">
+            <span id="flash-badge" class="bg-amber-100 px-3 py-1 rounded-full">1 / 5</span>
+            <button onclick="speakCurrentFlashcard()" class="p-2 bg-amber-100 rounded-full hover:bg-amber-200 text-amber-900 shadow-sm tibetan-font">
+              🔊 <span>སྒྲ།</span>
+            </button>
+          </div>
+
+          <div onclick="speakCurrentFlashcard()" class="cursor-pointer flex flex-col items-center justify-center my-auto w-full flex-1 transition hover:scale-105">
+            <span id="flash-character" class="tibetan-font text-6xl font-bold text-red-900 drop-shadow-md select-none leading-none">ཙི་ཙི།</span>
+            <img id="flash-img" src="" alt="Vocabulary Illustration" class="hidden h-32 object-contain mt-3 rounded-lg border border-amber-200 shadow-inner">
+          </div>
+
+          <div class="w-full pt-2">
+            <button onclick="jumpToDrawingFromFlashcard()" class="w-full bg-amber-500 hover:bg-amber-600 text-white py-3 rounded-2xl font-bold shadow flex items-center justify-center gap-1.5 transition tibetan-font tibetan-ui-scale">
+              ✏️ <span id="txt-flash-practice">ཡིག་གཟུགས་སྦྱོང་།</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-4">
+          <button onclick="prevFlashcard()" class="px-5 py-2.5 bg-amber-200 hover:bg-amber-300 text-amber-950 font-bold rounded-2xl shadow transition flex items-center gap-1 tibetan-font tibetan-ui-scale">
+            ◀ <span id="txt-btn-prev">སྔོན་མ།</span>
+          </button>
+          <button onclick="nextFlashcard()" class="px-5 py-2.5 bg-amber-500 hover:bg-amber-600 text-white font-bold rounded-2xl shadow transition flex items-center gap-1 tibetan-font tibetan-ui-scale">
+            <span id="txt-btn-next">རྗེས་མ།</span> ▶
+          </button>
+        </div>
+      </section>
+
+      <!-- VIEW 3: EAR QUIZ (With Images Added) -->
+      <section id="view-quiz" class="hidden flex flex-col items-center justify-center py-2 space-y-6 max-w-2xl mx-auto">
+        <div id="quiz-active-card" class="w-full bg-white border-2 border-amber-200 rounded-3xl p-6 shadow-md text-center space-y-5">
+          <div class="flex justify-between items-center border-b pb-3">
+            <div class="flex items-center gap-2">
+              <span class="text-2xl">🎯</span>
+              <span id="txt-quiz-header" class="font-bold text-slate-800 text-xl tibetan-font tibetan-ui-scale">དྲི་རྩད་ཁག་དང་པོ།</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="quiz-progress-badge" class="bg-amber-100 text-amber-900 font-bold px-3 py-1 rounded-full border border-amber-200 tibetan-font tibetan-ui-scale">
+                Question 1 / 5
+              </span>
+              <div class="bg-yellow-100 text-yellow-900 font-bold px-3 py-1 rounded-full border border-yellow-300">
+                <span id="txt-quiz-score-lbl" class="tibetan-font tibetan-ui-scale">ཐོབ་སྐར།</span> <span id="quiz-score" class="font-extrabold text-red-900">0</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex justify-between items-center bg-amber-50 px-4 py-2 rounded-2xl border border-amber-200 font-semibold text-amber-900">
+            <span id="txt-quiz-instruction" class="tibetan-font tibetan-ui-scale">སྒྲ་ལ་ཉན་ནས་ཡི་གེ་འགྲིག་པ་དེ་འདེམས།</span>
+            <span><span id="txt-quiz-chances-lbl" class="tibetan-font tibetan-ui-scale">གོ་སྐབས།</span> <span id="quiz-chances" class="font-extrabold text-red-700">2</span> / 2</span>
+          </div>
+
+          <button id="quiz-audio-btn" onclick="playQuizTargetAudio()" class="w-24 h-24 bg-gradient-to-tr from-amber-500 to-yellow-400 hover:from-amber-600 hover:to-yellow-500 text-white rounded-full shadow-lg mx-auto flex items-center justify-center text-4xl card-bounce border-4 border-white ring-4 ring-amber-200">
+            🔊
+          </button>
+
+          <div id="quiz-options-grid" class="grid grid-cols-2 gap-3 sm:gap-4 pt-2"></div>
+        </div>
+
+        <div id="quiz-completed-card" class="hidden w-full bg-white border-4 border-yellow-400 rounded-3xl p-8 shadow-xl text-center space-y-6">
+          <div class="text-6xl animate-bounce">🏆</div>
+          <h2 id="txt-quiz-completed-title" class="text-3xl font-extrabold text-amber-900 tibetan-font tibetan-ui-scale">རྟེན་འབྲེལ་ཞུ།</h2>
+          <p id="txt-quiz-completed-desc" class="text-slate-600 font-medium tibetan-font tibetan-ui-scale">སྦྱོང་ཚན་ལེགས་འགྲུབ་བྱུང་སོང་།</p>
+          <div class="bg-amber-50 p-4 rounded-2xl border border-amber-200 max-w-xs mx-auto space-y-2">
+            <div id="txt-quiz-final-lbl" class="font-bold text-amber-800 uppercase tracking-wider tibetan-font tibetan-ui-scale" style="font-size: 0.85rem;">མཐའ་མའི་ཐོབ་སྐར།</div>
+            <div id="quiz-final-score" class="text-4xl font-black text-red-900">0 / 50</div>
+          </div>
+          <button onclick="restartQuiz()" class="px-8 py-3.5 bg-gradient-to-r from-amber-500 to-yellow-400 text-white rounded-2xl font-bold shadow-lg text-lg transition card-bounce inline-flex items-center gap-2 tibetan-font tibetan-ui-scale">
+            🔄 <span id="txt-quiz-play-again">ཡང་བསྐྱར་དྲི་རྩད་སྦྱོངས།</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- VIEW 4: DRAG & DROP QUIZ (Added) -->
+      <section id="view-dragdrop" class="hidden flex flex-col items-center justify-center py-2 space-y-6 max-w-3xl mx-auto">
+        <div id="dd-active-card" class="w-full bg-white border-2 border-amber-200 rounded-3xl p-6 shadow-md text-center space-y-6">
+          <div class="flex justify-between items-center border-b pb-3">
+            <div class="flex items-center gap-2">
+              <span class="text-2xl">🖼️</span>
+              <span id="txt-dd-header" class="font-bold text-slate-800 text-xl tibetan-font tibetan-ui-scale">དྲི་རྩད་ཁག་གཉིས་པ།</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="dd-progress-badge" class="bg-amber-100 text-amber-900 font-bold px-3 py-1 rounded-full border border-amber-200 tibetan-font tibetan-ui-scale">
+                Question 1 / 5
+              </span>
+              <div class="bg-yellow-100 text-yellow-900 font-bold px-3 py-1 rounded-full border border-yellow-300">
+                <span id="txt-dd-score-lbl" class="tibetan-font tibetan-ui-scale">ཐོབ་སྐར།</span> <span id="dd-score" class="font-extrabold text-red-900">0</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex justify-between items-center bg-amber-50 px-4 py-2 rounded-2xl border border-amber-200 font-semibold text-amber-900">
+            <span id="txt-dd-instruction" class="tibetan-font tibetan-ui-scale">རི་མོ་དང་མིང་ཚིག་མཐུན་སྦྱོར་བྱོས།</span>
+            <span><span id="txt-dd-chances-lbl" class="tibetan-font tibetan-ui-scale">གོ་སྐབས།</span> <span id="dd-chances" class="font-extrabold text-red-700">2</span> / 2</span>
+          </div>
+
+          <div class="flex flex-col items-center justify-center py-2 min-h-[140px]">
+            <div id="dd-image-container" 
+                 draggable="true" 
+                 ondragstart="handleDragStart(event)" 
+                 onclick="handleImageClick(event)"
+                 class="bg-amber-100/80 border-2 border-dashed border-amber-400 p-3 rounded-2xl cursor-grab active:cursor-grabbing hover:scale-105 transition shadow-sm max-w-[180px] flex flex-col items-center justify-center">
+              <img id="dd-target-img" src="" alt="Target Illustration" class="h-28 sm:h-32 object-contain pointer-events-none rounded-lg">
+              <span id="txt-dd-drag-hint" class="text-amber-800 font-bold mt-1 tibetan-font tibetan-ui-scale" style="font-size: 0.8rem;">↕</span>
+            </div>
+          </div>
+
+          <div id="dd-targets-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 pt-2"></div>
+        </div>
+
+        <div id="dd-completed-card" class="hidden w-full bg-white border-4 border-yellow-400 rounded-3xl p-8 shadow-xl text-center space-y-6">
+          <div class="text-6xl animate-bounce">🏆</div>
+          <h2 id="txt-dd-completed-title" class="text-3xl font-extrabold text-amber-900 tibetan-font tibetan-ui-scale">རྟེན་འབྲེལ་ཞུ།</h2>
+          <p id="txt-dd-completed-desc" class="text-slate-600 font-medium tibetan-font tibetan-ui-scale">དྲི་རྩད་ལ་མཉམ་ཞུགས་གནང་བ་ཐུགས་རྗེ་ཞུ།</p>
+          <div class="bg-amber-50 p-4 rounded-2xl border border-amber-200 max-w-xs mx-auto space-y-2">
+            <div id="txt-dd-final-lbl" class="font-bold text-amber-800 uppercase tracking-wider tibetan-font tibetan-ui-scale" style="font-size: 0.85rem;">མཐའ་མའི་ཐོབ་སྐར།</div>
+            <div id="dd-final-score" class="text-4xl font-black text-red-900">0 / 100</div>
+          </div>
+          <button onclick="restartDragDropQuiz()" class="px-8 py-3.5 bg-gradient-to-r from-amber-500 to-yellow-400 text-white rounded-2xl font-bold shadow-lg text-lg transition card-bounce inline-flex items-center gap-2 tibetan-font tibetan-ui-scale">
+            🔄 <span id="txt-dd-play-again">ཡང་བསྐྱར་དྲི་རྩད་སྦྱོངས།</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- VIEW 5: TILE BUILDER -->
+      <section id="view-builder" class="hidden space-y-6 max-w-2xl mx-auto">
+        <div class="bg-white border-2 border-amber-200 rounded-3xl p-6 shadow-md text-center space-y-5">
+          <div class="flex justify-between items-center border-b pb-3">
+            <h2 id="txt-builder-title" class="font-bold text-slate-800 text-xl tibetan-font tibetan-ui-scale flex items-center gap-2">
+              🧱 འགྲིག་པ་དེ་འདེམས།
+            </h2>
+            <span class="bg-amber-100 text-amber-900 font-bold px-3 py-1 rounded-full tibetan-font">
+              <span id="txt-score-lbl">Score:</span> <span id="builder-score">0</span>
+            </span>
+          </div>
+          <p id="txt-builder-desc" class="text-slate-600 tibetan-font tibetan-ui-scale">སྒྲ་ལ་ཉན་ནས་ཡི་གེ་འདེམས།</p>
+
+          <button onclick="playBuilderTargetAudio()" class="w-20 h-20 bg-gradient-to-tr from-amber-500 to-yellow-400 text-white rounded-full shadow-lg mx-auto flex items-center justify-center text-3xl card-bounce ring-4 ring-amber-100">
+            🔊
+          </button>
+
+          <div id="builder-target-slots" class="flex justify-center gap-2 min-h-[60px] p-3 bg-amber-50 rounded-2xl border-2 border-dashed border-amber-300"></div>
+          <div id="builder-tiles-pool" class="flex flex-wrap justify-center gap-2 pt-2"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 6: MEMORY MATCH (Added) -->
+      <section id="view-memory" class="hidden flex flex-col items-center justify-center py-2 space-y-6 max-w-3xl mx-auto">
+        <div id="mem-active-card" class="w-full bg-white border-2 border-amber-200 rounded-3xl p-6 shadow-md text-center space-y-5">
+          <div class="flex justify-between items-center border-b pb-3">
+            <div class="flex items-center gap-2">
+              <span class="text-2xl">🃏</span>
+              <span id="txt-mem-header" class="font-bold text-slate-800 text-xl tibetan-font tibetan-ui-scale">དྲན་ཤེས་སྦྱོང་བརྡར།</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="bg-amber-100 text-amber-900 font-bold px-3 py-1 rounded-full border border-amber-200 tibetan-font tibetan-ui-scale">
+                <span id="txt-mem-pairs-lbl">ལྷག་མ།:</span> <span id="mem-pairs-left">6</span>
+              </span>
+            </div>
+          </div>
+          <p id="txt-mem-desc" class="text-slate-600 tibetan-font tibetan-ui-scale">ཡི་གེ་དང་རི་མོ་མཐུན་སྒྲིག་བྱོས།</p>
+          <div id="memory-grid" class="grid grid-cols-3 sm:grid-cols-4 gap-3 pt-2"></div>
+        </div>
+
+        <div id="mem-completed-card" class="hidden w-full bg-white border-4 border-yellow-400 rounded-3xl p-8 shadow-xl text-center space-y-6">
+          <div class="text-6xl animate-bounce">🎉</div>
+          <h2 id="txt-mem-completed-title" class="text-3xl font-extrabold text-amber-900 tibetan-font tibetan-ui-scale">རྟེན་འབྲེལ་ཞུ།</h2>
+          <button onclick="restartMemoryGame()" class="px-8 py-3.5 bg-gradient-to-r from-amber-500 to-yellow-400 text-white rounded-2xl font-bold shadow-lg text-lg transition card-bounce inline-flex items-center gap-2 tibetan-font tibetan-ui-scale">
+            🔄 <span id="txt-mem-play-again">ཡང་བསྐྱར་དྲི་རྩད་སྦྱོངས།</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- VIEW 7: CANVAS -->
+      <section id="view-drawing" class="hidden space-y-4 max-w-3xl mx-auto">
+        <div class="bg-white border-2 border-amber-200 rounded-3xl p-4 sm:p-6 shadow-md space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b pb-3">
+            <div>
+              <h2 id="txt-draw-header" class="text-xl font-bold text-slate-800 flex items-center gap-2 tibetan-font tibetan-ui-scale">
+                🎨 ཡིག་གཟུགས་སྦྱོང་དེབ།
+              </h2>
+              <p id="txt-draw-subtitle" class="text-slate-500 tibetan-font tibetan-ui-scale">ང་ཚོས་མཉམ་དུ་ཡིག་གཟུགས་སྦྱོང་བརྡར་བྱེད།</p>
+            </div>
+            <div class="flex items-center gap-2 bg-amber-50 px-3 py-1.5 rounded-2xl border border-amber-200">
+              <button onclick="cycleCanvasChar(-1)" class="px-3 py-1.5 bg-amber-200 text-amber-950 font-bold rounded-xl hover:bg-amber-300 transition tibetan-font tibetan-ui-scale">◀ <span id="txt-draw-prev">སྔོན་མ།</span></button>
+              <span id="drawing-char-display" class="tibetan-font text-4xl font-extrabold text-red-900 px-4">ཙི་ཙི།</span>
+              <button onclick="cycleCanvasChar(1)" class="px-3 py-1.5 bg-amber-200 text-amber-950 font-bold rounded-xl hover:bg-amber-300 transition tibetan-font tibetan-ui-scale"><span id="txt-draw-next">རྗེས་མ།</span> ▶</button>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 bg-amber-50 p-3.5 rounded-2xl border border-amber-200">
+            <div class="flex items-center gap-1.5">
+              <span id="txt-tools-lbl" class="font-bold text-slate-700 mr-1 tibetan-font tibetan-ui-scale">སྨྱུག་སྒམ།</span>
+              <button id="tool-pen" onclick="setPenTool('pen')" class="px-3 py-1.5 rounded-xl font-bold bg-amber-500 text-white shadow-md transition flex items-center gap-1 tibetan-font tibetan-ui-scale" style="font-size: 0.9rem;">✏️ <span id="txt-pen">སྨྱུག་གུ</span></button>
+              <button id="tool-marker" onclick="setPenTool('marker')" class="px-3 py-1.5 rounded-xl font-bold bg-white text-slate-700 hover:bg-amber-100 transition flex items-center gap-1 border border-amber-200 tibetan-font tibetan-ui-scale" style="font-size: 0.9rem;">🖍️ <span id="txt-marker">ཚོན་སྨྱུག</span></button>
+              <button id="tool-glow" onclick="setPenTool('glow')" class="px-3 py-1.5 rounded-xl font-bold bg-white text-slate-700 hover:bg-amber-100 transition flex items-center gap-1 border border-amber-200 tibetan-font tibetan-ui-scale" style="font-size: 0.9rem;">✨ <span id="txt-glow">འོད་སྨྱུག</span></button>
+              <button id="tool-eraser" onclick="setPenTool('eraser')" class="px-3 py-1.5 rounded-xl font-bold bg-white text-slate-700 hover:bg-amber-100 transition flex items-center gap-1 border border-amber-200 tibetan-font tibetan-ui-scale" style="font-size: 0.9rem;">🧹 <span id="txt-eraser">སུབ་བྱེད།</span></button>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <span id="txt-colors-lbl" class="font-bold text-slate-700 tibetan-font tibetan-ui-scale">ཚོན་མདོག</span>
+              <button onclick="setPenColor('#ef4444')" class="w-7 h-7 rounded-full bg-red-500 border-2 border-white shadow ring-2 ring-red-400"></button>
+              <button onclick="setPenColor('#3b82f6')" class="w-7 h-7 rounded-full bg-blue-500 border-2 border-white shadow ring-2 ring-blue-400"></button>
+              <button onclick="setPenColor('#10b981')" class="w-7 h-7 rounded-full bg-emerald-500 border-2 border-white shadow ring-2 ring-emerald-400"></button>
+              <button onclick="setPenColor('#8b5cf6')" class="w-7 h-7 rounded-full bg-purple-500 border-2 border-white shadow ring-2 ring-purple-400"></button>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <span id="txt-size-lbl" class="font-bold text-slate-700 tibetan-font tibetan-ui-scale">ཆེ་ཆུང་།</span>
+              <input id="pen-size" type="range" min="4" max="30" value="12" class="w-20 accent-amber-500 cursor-pointer">
+              
+            <div class="flex items-center gap-2 bg-white/80 border border-amber-200 rounded-xl px-2 py-1">
+              <span class="text-xs font-bold text-slate-600 tibetan-font">ཡིག་གཟུགས།</span>
+              <button type="button" onclick="changeGuideFontSize(-20)" class="w-8 h-8 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-lg leading-none">−</button>
+              <span id="guide-font-size-label" class="text-xs font-bold text-slate-700 w-12 text-center">180px</span>
+              <button type="button" onclick="changeGuideFontSize(20)" class="w-8 h-8 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-lg leading-none">+</button>
+            </div>
+<button onclick="clearCanvas()" class="ml-2 px-3.5 py-1.5 bg-red-100 text-red-800 hover:bg-red-200 rounded-xl font-bold transition flex items-center gap-1 tibetan-font tibetan-ui-scale" style="font-size: 0.9rem;">🗑️ <span id="txt-clear">ཚང་མ་སུབ།</span></button>
+            </div>
+          </div>
+
+          <div class="relative w-full aspect-square max-w-lg mx-auto bg-amber-50/50 rounded-3xl border-4 border-dashed border-amber-300 overflow-hidden shadow-inner flex items-center justify-center">
+            <span id="canvas-guide-text" class="tibetan-font text-[140px] font-extrabold text-amber-200/80 select-none pointer-events-none absolute inset-0 flex items-center justify-center leading-none text-center transform -translate-y-4">
+              ཙི་ཙི།
+            </span>
+            <canvas id="practice-canvas" class="w-full h-full relative z-10 cursor-pen touch-none"></canvas>
+          </div>
+
+          <div class="flex justify-between items-center text-slate-500 pt-2 tibetan-font tibetan-ui-scale" style="font-size: 0.9rem;">
+            <span id="txt-canvas-tip">སྨྱུག་གུ་བདམས་ནས་ཡིག་གཟུགས་སྦྱོང་།</span>
+            <button onclick="playCanvasAudio()" class="px-4 py-2 bg-yellow-400 text-red-950 rounded-xl font-bold hover:bg-yellow-500 shadow transition flex items-center gap-1 tibetan-font tibetan-ui-scale">
+              🔊 <span id="txt-canvas-sound">སྒྲ་ལ་ཉོན།</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- RIGHT SIDEBAR -->
+    <aside class="w-full lg:w-64 flex-shrink-0 space-y-4">
+      <div class="bg-gradient-to-b from-[#1b1435] via-[#20102b] to-[#2c0b0e] p-4 sm:p-5 rounded-[28px] border-[3px] border-amber-400 shadow-xl space-y-3">
+        <h2 id="txt-modules-header" class="font-extrabold text-yellow-400 text-lg sm:text-xl tracking-wide pb-1 tibetan-font">ནང་དོན་གཞན་ཁག་ལ་གཟིགས།</h2>
+        <nav class="flex flex-col gap-2.5 text-yellow-100 font-bold">
+          
+          <a onclick="return toggleNavGroup(event, this)" href="index.html" class="nav-group-toggle flex items-center gap-2.5 hover:text-yellow-300 transition tibetan-font tibetan-ui-scale"><span class="nav-chevron text-[10px] opacity-80">▶</span>
+            <span class="text-yellow-400 text-xs">◆</span>
+            <span id="txt-mod-main" class="leading-tight">གསལ་བྱེད་སུམ་ཅུ།</span>
+          </a>
+
+          <!-- CONSONANTS MAIN SECTION WITH THREE SUBSECTIONS -->
+          <div class="space-y-1.5 pt-1 nav-group" data-nav-group="sec-consonants">
+            <a onclick="return toggleNavGroup(event, this)" href="index.html" class="nav-group-toggle flex items-center gap-2.5 hover:text-yellow-300 transition tibetan-font tibetan-ui-scale">
+              <span class="nav-chevron text-[10px] opacity-80">▶</span>
+              <span class="text-orange-500 text-xs">◆</span>
+              <span id="txt-mod-consonants">གསལ་བྱེད།</span>
+            </a>
+            <div class="pl-6 flex flex-col gap-1 text-yellow-200/90 text-sm nav-group-children hidden">
+              <a href="index.html" class="flex items-center gap-2 hover:text-white transition tibetan-font tibetan-ui-scale">
+                <span class="w-1.5 h-1.5 bg-yellow-200/80 rounded-sm"></span>
+                <span id="txt-submod-consonant-30">གསལ་བྱེད་སུམ་ཅུ།</span>
+              </a>
+              <a href="multiconsonant_a.html" class="flex items-center gap-2 hover:text-white transition tibetan-font tibetan-ui-scale">
+                <span class="w-1.5 h-1.5 bg-yellow-200/80 rounded-sm"></span>
+                <span id="txt-submod-multi-a">གསལ་བྱེད་གཉིས་ལྡན་གྱི་མིང་ཚིག ༼ཀ༽</span>
+              </a>
+              <a href="multiconsonant_b.html" class="flex items-center gap-2 hover:text-white transition tibetan-font tibetan-ui-scale">
+                <span class="w-1.5 h-1.5 bg-yellow-200/80 rounded-sm"></span>
+                <span id="txt-submod-multi-b">གསལ་བྱེད་གཉིས་ལྡན་གྱི་མིང་ཚིག ༼ཁ༽</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- FOUR VOWELS (དབྱངས་བཞི།) WITH SUBSECTIONS -->
+          <div class="space-y-1.5 pt-1 nav-group" data-nav-group="sec-1">
+            <a onclick="return toggleNavGroup(event, this)" href="vowel_reading_practice.html" class="nav-group-toggle flex items-center gap-2.5 hover:text-yellow-300 transition tibetan-font tibetan-ui-scale"><span class="nav-chevron text-[10px] opacity-80">▶</span>
+              <span class="text-blue-500 text-xs">◆</span>
+              <span id="txt-mod-vowels-root">དབྱངས་བཞི།</span>
+            </a>
+            <div class="pl-6 flex flex-col gap-1 text-yellow-200/90 text-sm nav-group-children hidden">
+              <a href="vowel_reading_practice.html" class="flex items-center gap-2 hover:text-white transition tibetan-font tibetan-ui-scale">
+                <span class="w-1.5 h-1.5 bg-yellow-200/80 rounded-sm"></span>
+                <span id="txt-submod-vowel-1">དབྱངས་བཞིའི་ཀློག་སྟངས།</span>
+              </a>
+              <a href="single_consonant_with_vowel.html" class="flex items-center gap-2 hover:text-white transition tibetan-font tibetan-ui-scale">
+                <span class="w-1.5 h-1.5 bg-yellow-200/80 rounded-sm"></span>
+                <span id="txt-submod-vowel-2">གསལ་བྱེད་རྐྱང་པ་དབྱངས་ལྡན།</span>
+              </a>
+              <a href="multi_consonant_with_vowel_a.html" class="flex items-center gap-2 hover:text-white transition tibetan-font tibetan-ui-scale">
+                <span class="w-1.5 h-1.5 bg-yellow-200/80 rounded-sm"></span>
+                <span id="txt-submod-vowel-3a">གསལ་བྱེད་གཉིས་འདུས་དབྱངས་ལྡན། ༼ཀ༽</span>
+              </a>
+              <a href="multi_consonant_with_vowel_b.html" class="flex items-center gap-2 hover:text-white transition tibetan-font tibetan-ui-scale">
+                <span class="w-1.5 h-1.5 bg-yellow-200/80 rounded-sm"></span>
+                <span id="txt-submod-vowel-3b">གསལ་བྱེད་གཉིས་འདུས་དབྱངས་ལྡན། ༼ཁ༽</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- SUFFIXES (རྗེས་འཇུག) WITH 4 SUBSECTIONS -->
+          <div class="space-y-1.5 pt-1 nav-group" data-nav-group="sec-2">
+            <a onclick="return toggleNavGroup(event, this)" href="suffix_ten.html" class="nav-group-toggle flex items-center gap-2.5 hover:text-yellow-300 transition tibetan-font tibetan-ui-scale"><span class="nav-chevron text-[10px] opacity-80">▶</span>
+              <span class="bg-blue-600 text-white text-[10px] w-4 h-4 rounded-sm flex items-center justify-center font-black">➔</span>
+              <span id="txt-mod-suffix">རྗེས་འཇུག</span>
+            </a>
+            <div class="pl-6 flex flex-col gap-1 text-yellow-200/90 text-sm nav-group-children hidden">
+              <a href="suffix_ten.html" class="flex items-center gap-2 hover:text-white transition tibetan-font tibetan-ui-scale">
+                <span class="w-1.5 h-1.5 bg-yellow-200/80 rounded-sm"></span>
+                <span id="txt-submod-suffix-1">རྗེས་འཇུག་བཅུ།</span>
+              </a>
+              <a href="suffix_ga_to_ba.html" class="flex items-center gap-2 hover:text-white transition tibetan-font tibetan-ui-scale">
+                <span class="w-1.5 h-1.5 bg-yellow-200/80 rounded-sm"></span>
+                <span id="txt-submod-suffix-2">རྗེས་འཇུག་ག་ནས་བ་བར།</span>
+              </a>
+              <a href="suffix_ma_to_sa.html" class="flex items-center gap-2 hover:text-white transition tibetan-font tibetan-ui-scale">
+                <span class="w-1.5 h-1.5 bg-yellow-200/80 rounded-sm"></span>
+                <span id="txt-submod-suffix-3">རྗེས་འཇུག་མ་ནས་ས་བར།</span>
+              </a>
+              <a href="suffix_multi_vowel.html" class="flex items-center gap-2 hover:text-white transition tibetan-font tibetan-ui-scale">
+                <span class="w-1.5 h-1.5 bg-yellow-200/80 rounded-sm"></span>
+                <span id="txt-submod-suffix-4">རྗེས་འཇུག་དང་དབྱངས་ལྡན་མིང་ཚིག</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="space-y-1.5 pt-1 nav-group" data-nav-group="sec-3">
+            <a onclick="return toggleNavGroup(event, this)" href="two_second_suffix.html" class="nav-group-toggle flex items-center gap-2.5 hover:text-yellow-300 transition tibetan-font tibetan-ui-scale"><span class="nav-chevron text-[10px] opacity-80">▶</span>
+              <span class="bg-blue-500 text-white text-[10px] w-4 h-4 rounded-sm flex items-center justify-center font-black">⮌</span>
+              <span id="txt-mod-subsuffix">ཡང་འཇུག</span>
+            </a>
+            <div class="pl-6 flex flex-col gap-1 text-yellow-200/90 text-sm nav-group-children hidden">
+              <a href="two_second_suffix.html" class="flex items-center gap-2 hover:text-white transition tibetan-font tibetan-ui-scale">
+                <span class="w-1.5 h-1.5 bg-yellow-200/80 rounded-sm"></span>
+                <span id="txt-submod-subsuffix-1">ཡང་འཇུག་གཉིས།</span>
+              </a>
+              <a href="second_suffix_with_vowel.html" class="flex items-center gap-2 hover:text-white transition tibetan-font tibetan-ui-scale">
+                <span class="w-1.5 h-1.5 bg-yellow-200/80 rounded-sm"></span>
+                <span id="txt-submod-subsuffix-2">ཡང་འཇུག་དབྱངས་ལྡན།</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="space-y-1.5 pt-1 nav-group" data-nav-group="sec-4">
+            <a onclick="return toggleNavGroup(event, this)" href="five_prefixes.html" class="nav-group-toggle flex items-center gap-2.5 text-yellow-300 font-extrabold hover:text-yellow-200 transition tibetan-font tibetan-ui-scale"><span class="nav-chevron text-[10px] opacity-80">▶</span>
+              <span class="bg-blue-500 text-white text-[10px] w-4 h-4 rounded-sm flex items-center justify-center font-black">▶</span>
+              <span id="txt-mod-prefix">སྔོན་འཇུག</span>
+            </a>
+            <div class="pl-6 flex flex-col gap-1 text-yellow-200/90 text-sm nav-group-children hidden">
+              <a href="five_prefixes.html" class="flex items-center gap-2 hover:text-white transition tibetan-font tibetan-ui-scale">
+                <span class="w-1.5 h-1.5 bg-yellow-200/80 rounded-sm"></span>
+                <span id="txt-submod-prefix-1">སྔོན་འཇུག་ལྔ།</span>
+              </a>
+              <a href="prefix_with_vowel.html" class="flex items-center gap-2 hover:text-white transition tibetan-font tibetan-ui-scale">
+                <span class="w-1.5 h-1.5 bg-yellow-200/80 rounded-sm"></span>
+                <span id="txt-submod-prefix-2">སྔོན་འཇུག་དབྱངས་ལྡན།</span>
+              </a>
+              <a href="horizontal_affixes.html" class="flex items-center gap-2 text-yellow-300 font-bold transition tibetan-font tibetan-ui-scale">
+                <span class="w-1.5 h-1.5 bg-yellow-300 rounded-sm"></span>
+                <span id="txt-submod-prefix-3">ལ་བཏགས་ཞབས་ཀྱུ།</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- SUBSCRIPTS (འདོགས་ཅན་བཞི།) -->
+          <div class="space-y-1.5 pt-1 nav-group" data-nav-group="sec-6">
+            <a onclick="return toggleNavGroup(event, this)" href="subscript.html" class="nav-group-toggle flex items-center gap-2.5 hover:text-yellow-300 transition tibetan-font tibetan-ui-scale"><span class="nav-chevron text-[10px] opacity-80">▶</span>
+              <span class="text-pink-500 text-xs">▼</span>
+              <span id="txt-mod-subscript">འདོགས་ཅན་བཞི།</span>
+            </a>
+            <div class="pl-6 flex flex-col gap-1 text-yellow-200/90 text-sm nav-group-children hidden">
+              <div class="space-y-1">
+                <a href="seven_ya_tags.html" class="flex items-center gap-2 hover:text-white transition tibetan-font tibetan-ui-scale">
+                  <span class="w-1.5 h-1.5 bg-yellow-200/80 rounded-sm"></span>
+                  <span id="txt-submod-sub-ya">ཡ་བཏགས།</span>
+                </a>
+                <div class="pl-4 flex flex-col gap-1 text-yellow-200/80 text-sm">
+                  <a href="seven_ya_tags.html" class="flex items-center gap-2 hover:text-white transition tibetan-font tibetan-ui-scale">
+                    <span class="w-1 h-1 bg-yellow-200/70 rounded-sm"></span>
+                    <span id="txt-submod-ya-1">ཡ་བཏགས་བདུན།</span>
+                  </a>
+<a href="ya_tag_with_vowel.html" class="flex items-center gap-2 text-yellow-300 font-bold hover:text-white transition tibetan-font tibetan-ui-scale">
+                    <span class="w-1 h-1 bg-yellow-300 rounded-sm"></span>
+                    <span id="txt-submod-ya-3">ཡ་བཏགས་ཞབས་ཀྱུ།</span>
+                  </a>
+                </div>
+              </div>
+              <div class="space-y-1">
+                <a href="fourteen_ra_tags.html" class="flex items-center gap-2 hover:text-white transition tibetan-font tibetan-ui-scale">
+                  <span class="w-1.5 h-1.5 bg-yellow-200/80 rounded-sm"></span>
+                  <span id="txt-submod-sub-ra">ར་བཏགས།</span>
+                </a>
+                <div class="pl-4 flex flex-col gap-1 text-yellow-200/80 text-sm">
+                  <a href="fourteen_ra_tags.html" class="flex items-center gap-2 hover:text-white transition tibetan-font tibetan-ui-scale">
+                    <span class="w-1 h-1 bg-yellow-200/70 rounded-sm"></span>
+                    <span id="txt-submod-ra-1">ར་བཏགས་བཅུ་བཞི།</span>
+                  </a>
+                  <a href="ra_tag_vocabulary_a.html" class="flex items-center gap-2 hover:text-white transition tibetan-font tibetan-ui-scale">
+                    <span class="w-1 h-1 bg-yellow-200/70 rounded-sm"></span>
+                    <span id="txt-submod-ra-2">ར་བཏགས་མིང་ཚིག ༼ཀ༽</span>
+                  </a>
+                  <a href="ra_tag_vocabulary_b.html" class="flex items-center gap-2 hover:text-white transition tibetan-font tibetan-ui-scale">
+                    <span class="w-1 h-1 bg-yellow-200/70 rounded-sm"></span>
+                    <span id="txt-submod-ra-3">ར་བཏགས་མིང་ཚིག ༼ཁ༽</span>
+                  </a>
+                  <a href="ra_tag_vocabulary_c.html" class="flex items-center gap-2 hover:text-white transition tibetan-font tibetan-ui-scale">
+                    <span class="w-1 h-1 bg-yellow-200/70 rounded-sm"></span>
+                    <span id="txt-submod-ra-4">ར་བཏགས་མིང་ཚིག ༼ག༽</span>
+                  </a>
+                </div>
+              </div>
+              <div class="space-y-1">
+                <a href="six_la_tags.html" class="flex items-center gap-2 hover:text-white transition tibetan-font tibetan-ui-scale">
+                  <span class="w-1.5 h-1.5 bg-yellow-200/80 rounded-sm"></span>
+                  <span id="txt-submod-sub-la">ལ་བཏགས།</span>
+                </a>
+                <div class="pl-4 flex flex-col gap-1 text-yellow-200/80 text-sm">
+                  <a href="six_la_tags.html" class="flex items-center gap-2 hover:text-white transition tibetan-font tibetan-ui-scale">
+                    <span class="w-1 h-1 bg-yellow-200/70 rounded-sm"></span>
+                    <span id="txt-submod-la-1">ལ་བཏགས་དྲུག</span>
+                  </a>
+<a href="la_tag_with_vowel.html" class="flex items-center gap-2 text-yellow-300 font-bold hover:text-white transition tibetan-font tibetan-ui-scale">
+                    <span class="w-1 h-1 bg-yellow-300 rounded-sm"></span>
+                    <span id="txt-submod-la-3">ལ་བཏགས་ཞབས་ཀྱུ།</span>
+                  </a>
+                </div>
+              </div>
+              <div class="space-y-1">
+                <a href="twelve_wa_tags.html" class="flex items-center gap-2 hover:text-white transition tibetan-font tibetan-ui-scale">
+                  <span class="w-1.5 h-1.5 bg-yellow-200/80 rounded-sm"></span>
+                  <span id="txt-submod-sub-wa">ཝ་ཟུར།</span>
+                </a>
+                <div class="pl-4 flex flex-col gap-1 text-yellow-200/80 text-sm">
+                  <a href="twelve_wa_tags.html" class="flex items-center gap-2 hover:text-white transition tibetan-font tibetan-ui-scale">
+                    <span class="w-1 h-1 bg-yellow-200/70 rounded-sm"></span>
+                    <span id="txt-submod-wa-1">ཝ་ཟུར་བཅུ་གཉིས།</span>
+                  </a>
+                  <a href="wa_tag_vocabulary.html" class="flex items-center gap-2 hover:text-white transition tibetan-font tibetan-ui-scale">
+                    <span class="w-1 h-1 bg-yellow-200/70 rounded-sm"></span>
+                    <span id="txt-submod-wa-2">ཝ་ཟུར་མིང་ཚིག</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SUPERSCRIPTS (མགོ་ཅན་གསུམ།) -->
+          <div class="space-y-1.5 pt-1 nav-group" data-nav-group="sec-5">
+            <a onclick="return toggleNavGroup(event, this)" href="superscript.html" class="nav-group-toggle flex items-center gap-2.5 hover:text-yellow-300 transition tibetan-font tibetan-ui-scale"><span class="nav-chevron text-[10px] opacity-80">▶</span>
+              <span class="text-pink-500 text-xs">▲</span>
+              <span id="txt-mod-superscript">མགོ་ཅན་གསུམ།</span>
+            </a>
+            <div class="pl-6 flex flex-col gap-1 text-yellow-200/90 text-sm nav-group-children hidden">
+              <a href="superscript.html?tab=ra" class="flex items-center gap-2 hover:text-white transition tibetan-font tibetan-ui-scale">
+                <span class="w-1.5 h-1.5 bg-yellow-200/80 rounded-sm"></span>
+                <span id="txt-submod-super-ra">ར་མགོ།</span>
+              </a>
+              <a href="superscript.html?tab=la" class="flex items-center gap-2 hover:text-white transition tibetan-font tibetan-ui-scale">
+                <span class="w-1.5 h-1.5 bg-yellow-200/80 rounded-sm"></span>
+                <span id="txt-submod-super-la">ལ་མགོ།</span>
+              </a>
+              <a href="superscript.html?tab=sa" class="flex items-center gap-2 hover:text-white transition tibetan-font tibetan-ui-scale">
+                <span class="w-1.5 h-1.5 bg-yellow-200/80 rounded-sm"></span>
+                <span id="txt-submod-super-sa">ས་མགོ།</span>
+              </a>
+            </div>
+          </div>
+
+        </nav>
+      </div>
+    </aside>
+
+  </div>
+
+  <footer id="txt-footer" class="bg-amber-100 border-t border-amber-200 text-center p-4 text-amber-900 font-medium tibetan-font tibetan-ui-scale">
+    འབྲོང་བུ་ཚང་། 9️⃣ ལ་བཏགས་ཞབས་ཀྱུ།
+  </footer>
+
+  <script>
+    let currentLang = localStorage.getItem('tibetan_lang') || 'bo';
+
+    const TRANSLATIONS = {
+      en: {
+        bodYig: "Drongbu Tsang",
+        appTitle: "Tibetan Learning Tool",
+        appSubtitle: "La-tag with Vowel",
+        mascotDefaultSpeech: "9️⃣ Practice la-tag with vowel vocabulary!",
+        navHeader: "Navigation Menu",
+        navGrid: "Vocabulary",
+        navFlashcards: "Flashcards",
+        navQuiz: "Ear Quiz",
+        navDragdrop: "Drag & Drop Quiz",
+        navBuilder: "Word Builder",
+        navMemory: "Memory Match",
+        navDrawing: "Magic Pen",
+        pageTitle: "9️⃣ La-tag with Vowel",
+        pageSubtitle: "Practice la-tag with vowel vocabulary.",
+        flashTitle: "Flashcards Explorer",
+        flashDesc: "Tap the card to listen!",
+        flashPractice: "Practice Writing",
+        btnPrev: "Previous",
+        btnNext: "Next",
+        quizHeader: "Ear Training Quiz",
+        quizScoreLbl: "Score:",
+        quizInstruction: "Listen and choose the matching word!",
+        quizChancesLbl: "Chances left:",
+        quizCompletedTitle: "Quiz Completed!",
+        quizCompletedDesc: "Awesome job with multi-consonant vowel vocabulary!",
+        quizFinalLbl: "Final Score",
+        quizPlayAgain: "Play Again",
+        ddHeader: "Matching Quiz (Drag & Drop)",
+        ddScoreLbl: "Score:",
+        ddInstruction: "Drag the illustration onto the matching vocabulary item!",
+        ddChancesLbl: "Chances left:",
+        ddDragHint: "↕️ Drag or Tap to select",
+        ddDropHere: "Drop here",
+        ddCompletedTitle: "Matching Quiz Completed!",
+        ddCompletedDesc: "Awesome job matching illustrations to vocabulary!",
+        ddFinalLbl: "Final Score",
+        ddPlayAgain: "Play Again",
+        builderTitle: "Word Construction",
+        builderDesc: "Listen to the audio and assemble the correct word!",
+        memHeader: "Memory Match Game",
+        memPairsLbl: "Pairs Left:",
+        memDesc: "Flip cards to match Tibetan words with their illustrations!",
+        memCompletedTitle: "Fantastic Job Matching!",
+        memPlayAgain: "Play Again",
+        scoreLbl: "Score:",
+        quizQuestionLbl: "Question",
+        drawHeader: "Magic Pen Canvas",
+        drawSubtitle: "Trace la-tag with vowel words",
+        drawPrev: "Prev",
+        drawNext: "Next",
+        toolsLbl: "Tools:",
+        pen: "Pen",
+        marker: "Marker",
+        glow: "Glow Pen",
+        eraser: "Eraser",
+        colorsLbl: "Colors:",
+        sizeLbl: "Size:",
+        clear: "Clear All",
+        canvasTip: "Trace directly over guide text!",
+        canvasSound: "Play Sound",
+        footer: "Drongbu Tsang - La-tag with Vowel",
+        modulesHeader: "Navigation Modules",
+        modMain: "30 Consonants",
+        modConsonants: "Consonants",
+        submodConsonant30: "30 Consonants",
+        submodMultiA: "Multi Consonant Vocab (A)",
+        submodMultiB: "Multi Consonant Vocab (B)",
+        modVowelsRoot: "Four Vowels",
+        submodVowel1: "Vowel Reading Practice",
+        submodVowel2: "Single Consonant with Vowel",
+        submodVowel3: "Multi Consonant with Vowel ༼ཀ༽",
+        submodVowel3a: "Multi Consonant with Vowel ༼ཀ༽",
+        submodVowel3b: "Multi Consonant with Vowel ༼ཁ༽",
+        modSuffix: "Suffixes (Rjes-jug)",
+        submodSuffix1: "Ten Suffixes",
+        submodSuffix2: "Suffix ག་ to བ་",
+        submodSuffix3: "Suffix མ་ to ས",
+        submodSuffix4: "Multi Consonant Suffix with Vowel",
+        modSubsuffix: "Second Suffix (Yang-jug)",
+        submodSubsuffix1: "Two Second Suffixes",
+        submodSubsuffix2: "Second Suffix with Vowel",
+        modPrefix: "Prefixes (Sngon-jug)",
+        submodPrefix1: "Five Prefixes",
+        submodPrefix2: "Prefix with Vowel",
+        submodPrefix3: "La-tag with Vowel",
+        modSuperscript: "Three Superscripts",
+        submodSuperRa: "Ra-mgo",
+        submodSuperLa: "La-mgo",
+        submodSuperSa: "Sa-mgo",
+        modSubscript: "Four Subscripts",
+        submodWa1: "Twelve Wa-tags",
+        submodWa2: "Wa-tag Vocabulary",
+        submodSubYa: "Ya-tags",
+        submodYa1: "Seven Ya-tags",
+        submodYa2: "La-tag with Vowel",
+        submodYa3: "La-tag with Vowel",
+        submodSubRa: "Ra-tags",
+        submodRa1: "Fourteen Ra-tags",
+        submodRa2: "Ra-tag Vocabulary ༼ཀ༽",
+        submodRa3: "Ra-tag Vocabulary ༼ཁ༽",
+        submodRa4: "Ra-tag Vocabulary ༼ག༽",
+        submodSubLa: "La-tags",
+        submodLa1: "Six La-tags",
+        submodLa2: "La-tag Vocabulary",
+        submodLa3: "La-tag with Vowel",
+        submodSubWa: "Wa-zur"
+      },
+      bo: {
+        bodYig: "འབྲོང་བུ་ཚང་།",
+        appTitle: "བོད་ཀྱི་སྐད་དང་ཡི་གེ་སྦྱོང་དེབ།",
+        appSubtitle: "ལ་བཏགས་ཞབས་ཀྱུ།",
+        mascotDefaultSpeech: "3️⃣ ང་ཚོས་མཉམ་དུ་དབྱངས་གསལ་སྦྱོར་ཚུལ་ལ་སློབ་སྦྱོང་བྱེད།",
+        navHeader: "དཀར་ཆག",
+        navGrid: "མིང་ཚིག",
+        navFlashcards: "བྱང་བུ།",
+        navQuiz: "དྲི་རྩད་ཁག་དང་པོ།",
+        navDragdrop: "མཐུན་སྦྱོར་བྱོས།",
+        navBuilder: "འགྲིག་པ་དེ་འདེམས།",
+        navMemory: "དྲན་ཤེས་སྦྱོང་བརྡར།",
+        navDrawing: "ཡིག་གཟུགས་སྦྱོང་།",
+        pageTitle: "9️⃣ ལ་བཏགས་ཞབས་ཀྱུ།",
+        pageSubtitle: "ལ་བཏགས་ཞབས་ཀྱུ།་མིང་ཚིག་སྦྱོང་བརྡར།",
+        flashTitle: "བྱང་བུ།",
+        flashDesc: "ཡི་གེའི་སྟེང་བསྣུན་ནས་སྒྲ་ལ་ཉོན།",
+        flashPractice: "ཡིག་གཟུགས་སྦྱོང་།",
+        btnPrev: "སྔོན་མ།",
+        btnNext: "རྗེས་མ།",
+        quizHeader: "དྲི་རྩད་ཁག་དང་པོ།",
+        quizScoreLbl: "ཐོབ་སྐར།",
+        quizInstruction: "སྒྲ་ལ་ཉན་ནས་ཡི་གེ་འགྲིག་པ་དེ་འདེམས།",
+        quizChancesLbl: "གོ་སྐབས།",
+        quizCompletedTitle: "རྟེན་འབྲེལ་ཞུ།",
+        quizCompletedDesc: "སྦྱོང་ཚན་མཇུག་གྲུབ་སོང་།",
+        quizFinalLbl: "མཐའ་མའི་ཐོབ་སྐར།",
+        quizPlayAgain: "ཡང་བསྐྱར་དྲི་རྩད་སྦྱོངས།",
+        ddHeader: "མཐུན་སྦྱོར་བྱོས།",
+        ddScoreLbl: "ཐོབ་སྐར།",
+        ddInstruction: "རི་མོ་དང་མིང་ཚིག་མཐུན་སྦྱོར་བྱོས།",
+        ddChancesLbl: "གོ་སྐབས།",
+        ddDragHint: "↕",
+        ddDropHere: "འདིར་འཇོག་པ།",
+        ddCompletedTitle: "རྟེན་འབྲེལ་ཞུ།",
+        ddCompletedDesc: "དྲི་རྩད་ལ་མཉམ་ཞུགས་གནང་བ་ཐུགས་རྗེ་ཞུ།",
+        ddFinalLbl: "མཐའ་མའི་ཐོབ་སྐར།",
+        ddPlayAgain: "ཡང་བསྐྱར་དྲི་རྩད་སྦྱོངས།",
+        builderTitle: "འགྲིག་པ་དེ་འདེམས།",
+        builderDesc: "སྒྲ་ལ་ཉན་ནས་ཡི་གེ་འདེམས།",
+        memHeader: "དྲན་ཤེས་སྦྱོང་བརྡར།",
+        memPairsLbl: "ལྷག་མ།",
+        memDesc: "ཡི་གེ་དང་རི་མོ་མཐུན་སྒྲིག་བྱོས།",
+        memCompletedTitle: "རྟེན་འབྲེལ་ཞུ།",
+        memPlayAgain: "ཡང་བསྐྱར་དྲི་རྩད་སྦྱོངས།",
+        scoreLbl: "ཐོབ་སྐར།",
+        quizQuestionLbl: "དྲི་བ།",
+        drawHeader: "ཡིག་གཟུགས་སྦྱོང་དེབ།",
+        drawSubtitle: "ང་ཚོས་མཉམ་དུ་ཡིག་གཟུགས་སྦྱོང་བརྡར་བྱེད།",
+        drawPrev: "སྔོན་མ།",
+        drawNext: "རྗེས་མ།",
+        toolsLbl: "སྨྱུག་སྒམ།",
+        pen: "སྨྱུག་གུ",
+        marker: "ཚོན་སྨྱུག",
+        glow: "འོད་སྨྱུག",
+        eraser: "སུབ་བྱེད།",
+        colorsLbl: "ཚོན་མདོག",
+        sizeLbl: "ཆེ་ཆུང་།",
+        clear: "ཚང་མ་སུབ།",
+        canvasTip: "སྨྱུག་གུ་བདམས་ནས་ཡིག་གཟུགས་སྦྱོང་།",
+        canvasSound: "སྒྲ་ལ་ཉོན།",
+        footer: "འབྲོང་བུ་ཚང་། 9️⃣ ལ་བཏགས་ཞབས་ཀྱུ།",
+        modulesHeader: "ནང་དོན་གཞན་ཁག་ལ་གཟིགས།",
+        modMain: "གསལ་བྱེད་སུམ་ཅུ།",
+        modConsonants: "གསལ་བྱེད།",
+        submodConsonant30: "གསལ་བྱེད་སུམ་ཅུ།",
+        submodMultiA: "གསལ་བྱེད་གཉིས་ལྡན་གྱི་མིང་ཚིག ༼ཀ༽",
+        submodMultiB: "གསལ་བྱེད་གཉིས་ལྡན་གྱི་མིང་ཚིག ༼ཁ༽",
+        modVowelsRoot: "དབྱངས་བཞི།",
+        submodVowel1: "དབྱངས་བཞིའི་ཀློག་སྟངས།",
+        submodVowel2: "གསལ་བྱེད་རྐྱང་པ་དབྱངས་ལྡན།",
+        submodVowel3: "གསལ་བྱེད་གཉིས་འདུས་དབྱངས་ལྡན།",
+        submodVowel3a: "གསལ་བྱེད་གཉིས་འདུས་དབྱངས་ལྡན། ༼ཀ༽",
+        submodVowel3b: "གསལ་བྱེད་གཉིས་འདུས་དབྱངས་ལྡན། ༼ཁ༽",
+        modSuffix: "རྗེས་འཇུག",
+        submodSuffix1: "རྗེས་འཇུག་བཅུ།",
+        submodSuffix2: "རྗེས་འཇུག་ག་ནས་བ་བར།",
+        submodSuffix3: "རྗེས་འཇུག་མ་ནས་ས་བར།",
+        submodSuffix4: "རྗེས་འཇུག་དང་དབྱངས་ལྡན་མིང་ཚིག",
+        modSubsuffix: "ཡང་འཇུག",
+        submodSubsuffix1: "ཡང་འཇུག་གཉིས།",
+        submodSubsuffix2: "ཡང་འཇུག་དབྱངས་ལྡན།",
+        modPrefix: "སྔོན་འཇུག",
+        submodPrefix1: "སྔོན་འཇུག་ལྔ།",
+        submodPrefix2: "སྔོན་འཇུག་དབྱངས་ལྡན།",
+        submodPrefix3: "ལ་བཏགས་ཞབས་ཀྱུ།",
+        modSuperscript: "མགོ་ཅན་གསུམ།",
+        submodSuperRa: "ར་མགོ།",
+        submodSuperLa: "ལ་མགོ།",
+        submodSuperSa: "ས་མགོ།",
+        modSubscript: "འདོགས་ཅན་བཞི།",
+        submodWa1: "ཝ་ཟུར་བཅུ་གཉིས།",
+        submodWa2: "ཝ་ཟུར་མིང་ཚིག",
+        submodSubYa: "ཡ་བཏགས།",
+        submodYa1: "ཡ་བཏགས་བདུན།",
+        submodYa2: "ལ་བཏགས་ཞབས་ཀྱུ།",
+        submodYa3: "ལ་བཏགས་ཞབས་ཀྱུ།",
+        submodSubRa: "ར་བཏགས།",
+        submodRa1: "ར་བཏགས་བཅུ་བཞི།",
+        submodRa2: "ར་བཏགས་མིང་ཚིག ༼ཀ༽",
+        submodRa3: "ར་བཏགས་མིང་ཚིག ༼ཁ༽",
+        submodRa4: "ར་བཏགས་མིང་ཚིག ༼ག༽",
+        submodSubLa: "ལ་བཏགས།",
+        submodLa1: "ལ་བཏགས་དྲུག",
+        submodLa2: "ལ་བཏགས་མིང་ཚིག",
+        submodLa3: "ལ་བཏགས་ཞབས་ཀྱུ།",
+        submodSubWa: "ཝ་ཟུར།"
+      }
+    };
+
+    /* Material 3 Items */
+    const MULTI_ITEMS = [
+      { id: 1, char: "ཀླུང་ཆུ།", img: "images/21_la_tag_with_vowel/klung_chu.jpg", audio: "audio/21_la_tag_with_vowel/klung_chu.mp3" },
+      { id: 2, char: "གླུ་མ།", img: "images/21_la_tag_with_vowel/glu_ma.jpg", audio: "audio/21_la_tag_with_vowel/glu_ma.mp3" },
+      { id: 3, char: "བླུགས་པ།", img: "images/21_la_tag_with_vowel/blugs_pa.jpg", audio: "audio/21_la_tag_with_vowel/blugs_pa.mp3" },
+      { id: 4, char: "ཟླུམ་གཟུགས།", img: "images/21_la_tag_with_vowel/zlum_gzugs.jpg", audio: "audio/21_la_tag_with_vowel/zlum_gzugs.mp3" },
+      { id: 5, char: "རླུང་གཡབ།", img: "images/21_la_tag_with_vowel/rlung_gyab.jpg", audio: "audio/21_la_tag_with_vowel/rlung_gyab.mp3" }
+    ];
+
+    let starCount = 0;
+    let currentFlashIndex = 0;
+    let currentDrawingIndex = 0;
+    
+    // Quiz state
+    let quizTarget = null;
+    let quizScore = 0;
+    let quizCurrentQ = 0;
+    const quizTotalQ = 10;
+    let quizChances = 2;
+    let quizAnswered = false;
+    let quizRemainingPool = [];
+
+    // Drag & Drop Quiz state
+    let ddTarget = null;
+    let ddScore = 0;
+    let ddCurrentQuestion = 0;
+    const ddTotalQuestions = 10;
+    let ddChancesLeft = 2;
+    let ddAnswered = false;
+    let ddSelectedMobile = false;
+    let ddRemainingPool = [];
+
+    // Builder state
+    let builderScore = 0;
+    let builderTarget = null;
+    let builderSelected = [];
+
+    // Memory Match state
+    let memoryCards = [];
+    let flippedCards = [];
+    let matchedPairsCount = 0;
+
+    let audioCtx = null;
+    function initAudio() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+    }
+    function playItemSound(item) {
+      initAudio();
+      if (item.audio) {
+        const a = new Audio(item.audio);
+        a.play().catch(() => playSynthFallback(item.char));
+      } else {
+        playSynthFallback(item.char);
+      }
+      addStars(1);
+    }
+    function playSynthFallback(text) {
+      try {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        let code = text.charCodeAt(0) || 100;
+        osc.frequency.setValueAtTime(310 + (code % 390), audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.5);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.5);
+      } catch(e){}
+    }
+
+    function addStars(n) {
+      starCount += n;
+      setText('star-count', starCount)
+    }
+
+    function mascotSpeak(msg) {
+      const el = document.getElementById('mascot-speech');
+      if (el) el.innerText = msg;
+    }
+
+    function toggleLanguage() {
+      currentLang = (currentLang === 'en') ? 'bo' : 'en';
+      localStorage.setItem('tibetan_lang', currentLang);
+      updateLanguageUI();
+    }
+
+    
+    function setText(id, value) {
+      const el = document.getElementById(id);
+      if (el && value !== undefined && value !== null) el.innerText = value;
+    }
+
+    function updateLanguageUI() {
+      const t = TRANSLATIONS[currentLang];
+      document.documentElement.lang = currentLang;
+
+      setText('txt-app-brand', t.bodYig)
+      setText('txt-app-title', t.appTitle)
+      setText('txt-app-subtitle', t.appSubtitle)
+      setText('mascot-speech', t.mascotDefaultSpeech)
+      setText('txt-nav-header', t.navHeader)
+      setText('txt-nav-grid', t.navGrid)
+      setText('txt-nav-flashcards', t.navFlashcards)
+      setText('txt-nav-quiz', t.navQuiz)
+      if (document.getElementById('txt-nav-dragdrop')) setText('txt-nav-dragdrop', t.navDragdrop)
+      if (document.getElementById('txt-nav-builder')) setText('txt-nav-builder', t.navBuilder)
+      if (document.getElementById('txt-nav-memory')) setText('txt-nav-memory', t.navMemory)
+      if (document.getElementById('txt-nav-drawing')) setText('txt-nav-drawing', t.navDrawing)
+
+      setText('txt-page-title', t.pageTitle)
+      setText('txt-page-subtitle', t.pageSubtitle)
+
+      setText('txt-flash-title', t.flashTitle)
+      setText('txt-flash-desc', t.flashDesc)
+      setText('txt-flash-practice', t.flashPractice)
+      setText('txt-btn-prev', t.btnPrev)
+      setText('txt-btn-next', t.btnNext)
+
+      setText('txt-quiz-header', t.quizHeader)
+      setText('txt-quiz-score-lbl', t.quizScoreLbl)
+      setText('txt-quiz-instruction', t.quizInstruction)
+      setText('txt-quiz-chances-lbl', t.quizChancesLbl)
+      setText('txt-quiz-completed-title', t.quizCompletedTitle)
+      setText('txt-quiz-completed-desc', t.quizCompletedDesc)
+      setText('txt-quiz-final-lbl', t.quizFinalLbl)
+      setText('txt-quiz-play-again', t.quizPlayAgain)
+
+      if (document.getElementById('txt-dd-header')) setText('txt-dd-header', t.ddHeader)
+      if (document.getElementById('txt-dd-score-lbl')) setText('txt-dd-score-lbl', t.ddScoreLbl)
+      if (document.getElementById('txt-dd-instruction')) setText('txt-dd-instruction', t.ddInstruction)
+      if (document.getElementById('txt-dd-chances-lbl')) setText('txt-dd-chances-lbl', t.ddChancesLbl)
+      if (document.getElementById('txt-dd-drag-hint')) setText('txt-dd-drag-hint', t.ddDragHint)
+      if (document.getElementById('txt-dd-completed-title')) setText('txt-dd-completed-title', t.ddCompletedTitle)
+      if (document.getElementById('txt-dd-completed-desc')) setText('txt-dd-completed-desc', t.ddCompletedDesc)
+      if (document.getElementById('txt-dd-final-lbl')) setText('txt-dd-final-lbl', t.ddFinalLbl)
+      if (document.getElementById('txt-dd-play-again')) setText('txt-dd-play-again', t.ddPlayAgain)
+
+      if (document.getElementById('txt-builder-title')) setText('txt-builder-title', t.builderTitle)
+      if (document.getElementById('txt-builder-desc')) setText('txt-builder-desc', t.builderDesc)
+      if (document.getElementById('txt-score-lbl')) setText('txt-score-lbl', t.scoreLbl)
+
+      if (document.getElementById('txt-mem-header')) setText('txt-mem-header', t.memHeader)
+      if (document.getElementById('txt-mem-pairs-lbl')) setText('txt-mem-pairs-lbl', t.memPairsLbl)
+      if (document.getElementById('txt-mem-desc')) setText('txt-mem-desc', t.memDesc)
+      if (document.getElementById('txt-mem-completed-title')) setText('txt-mem-completed-title', t.memCompletedTitle)
+      if (document.getElementById('txt-mem-play-again')) setText('txt-mem-play-again', t.memPlayAgain)
+
+      setText('txt-draw-header', t.drawHeader)
+      setText('txt-draw-subtitle', t.drawSubtitle)
+      setText('txt-draw-prev', t.drawPrev)
+      setText('txt-draw-next', t.drawNext)
+      setText('txt-tools-lbl', t.toolsLbl)
+      setText('txt-pen', t.pen)
+      setText('txt-marker', t.marker)
+      setText('txt-glow', t.glow)
+      setText('txt-eraser', t.eraser)
+      setText('txt-colors-lbl', t.colorsLbl)
+      setText('txt-size-lbl', t.sizeLbl)
+      setText('txt-clear', t.clear)
+      setText('txt-canvas-tip', t.canvasTip)
+      setText('txt-canvas-sound', t.canvasSound)
+
+      setText('txt-footer', t.footer)
+      setText('txt-modules-header', t.modulesHeader)
+      setText('txt-mod-main', t.modMain)
+      setText('txt-mod-consonants', t.modConsonants)
+      setText('txt-submod-consonant-30', t.submodConsonant30)
+      setText('txt-submod-multi-a', t.submodMultiA)
+      setText('txt-submod-multi-b', t.submodMultiB)
+      setText('txt-mod-vowels-root', t.modVowelsRoot)
+      setText('txt-submod-vowel-1', t.submodVowel1)
+      setText('txt-submod-vowel-2', t.submodVowel2)
+      if (document.getElementById('txt-submod-vowel-3a')) setText('txt-submod-vowel-3a', t.submodVowel3a || t.submodVowel3)
+      if (document.getElementById('txt-submod-vowel-3b')) setText('txt-submod-vowel-3b', t.submodVowel3b || t.submodVowel3)
+      if (document.getElementById('txt-submod-vowel-3')) setText('txt-submod-vowel-3', t.submodVowel3)
+      setText('txt-mod-suffix', t.modSuffix)
+      if (document.getElementById('txt-submod-suffix-1')) setText('txt-submod-suffix-1', t.submodSuffix1)
+      if (document.getElementById('txt-submod-suffix-2')) setText('txt-submod-suffix-2', t.submodSuffix2)
+      if (document.getElementById('txt-submod-suffix-3')) setText('txt-submod-suffix-3', t.submodSuffix3)
+      if (document.getElementById('txt-submod-suffix-4')) setText('txt-submod-suffix-4', t.submodSuffix4)
+      setText('txt-mod-subsuffix', t.modSubsuffix)
+      if (document.getElementById('txt-submod-subsuffix-1')) setText('txt-submod-subsuffix-1', t.submodSubsuffix1 || 'Two Second Suffixes')
+      if (document.getElementById('txt-submod-subsuffix-2')) setText('txt-submod-subsuffix-2', t.submodSubsuffix2 || 'Second Suffix with Vowel')
+      setText('txt-mod-prefix', t.modPrefix)
+      if (document.getElementById('txt-submod-prefix-1')) setText('txt-submod-prefix-1', t.submodPrefix1 || 'Five Prefixes')
+      if (document.getElementById('txt-submod-prefix-2')) setText('txt-submod-prefix-2', t.submodPrefix2 || 'Prefix with Vowel')
+      if (document.getElementById('txt-submod-prefix-3')) setText('txt-submod-prefix-3', t.submodPrefix3 || 'La-tag with Vowel')
+      setText('txt-mod-superscript', t.modSuperscript)
+      setText('txt-submod-super-ra', t.submodSuperRa)
+      setText('txt-submod-super-la', t.submodSuperLa)
+      setText('txt-submod-super-sa', t.submodSuperSa)
+      setText('txt-mod-subscript', t.modSubscript)
+      setText('txt-submod-sub-ya', t.submodSubYa)
+      if (document.getElementById('txt-submod-ya-1')) setText('txt-submod-ya-1', t.submodYa1 || 'Seven Ya-tags')
+      if (document.getElementById('txt-submod-ya-2')) setText('txt-submod-ya-2', t.submodYa2 || 'La-tag with Vowel')
+      if (document.getElementById('txt-submod-ya-3')) setText('txt-submod-ya-3', t.submodYa3 || 'La-tag with Vowel')
+      setText('txt-submod-sub-ra', t.submodSubRa)
+      if (document.getElementById('txt-submod-ra-1')) setText('txt-submod-ra-1', t.submodRa1 || 'Fourteen Ra-tags')
+      if (document.getElementById('txt-submod-ra-2')) setText('txt-submod-ra-2', t.submodRa2 || 'Ra-tag Vocabulary ༼ཀ༽')
+      if (document.getElementById('txt-submod-ra-3')) setText('txt-submod-ra-3', t.submodRa3 || 'Ra-tag Vocabulary ༼ཁ༽')
+      if (document.getElementById('txt-submod-ra-4')) setText('txt-submod-ra-4', t.submodRa4 || 'Ra-tag Vocabulary ༼ག༽')
+      setText('txt-submod-sub-la', t.submodSubLa)
+      if (document.getElementById('txt-submod-la-1')) setText('txt-submod-la-1', t.submodLa1 || 'Six La-tags')
+      if (document.getElementById('txt-submod-la-2')) setText('txt-submod-la-2', t.submodLa2 || 'La-tag Vocabulary')
+      if (document.getElementById('txt-submod-la-3')) setText('txt-submod-la-3', t.submodLa3 || 'La-tag with Vowel')
+      setText('txt-submod-sub-wa', t.submodSubWa)
+      if (document.getElementById('txt-submod-wa-1')) setText('txt-submod-wa-1', t.submodWa1 || 'Twelve Wa-tags')
+      if (document.getElementById('txt-submod-wa-2')) setText('txt-submod-wa-2', t.submodWa2 || 'Wa-tag Vocabulary')
+
+      setText('lang-btn-text', currentLang === 'en' ? 'བོད་ཡིག' : 'English');
+    }
+
+    function renderGrid() {
+      const grid = document.getElementById('vocab-grid');
+      if (!grid) return;
+      grid.innerHTML = '';
+      MULTI_ITEMS.forEach(item => {
+        const card = document.createElement('div');
+        card.className = "bg-white border-2 border-amber-200 hover:border-yellow-400 rounded-2xl p-4 shadow-sm card-bounce text-center cursor-pointer flex flex-col items-center justify-between min-h-[150px]";
+        card.onclick = () => playItemSound(item);
+        
+        card.innerHTML = `
+          <div class="flex flex-col items-center justify-center my-auto">
+            <span class="tibetan-font grid-char font-extrabold text-slate-800">${item.char}</span>
+            <img src="${item.img}" alt="${item.char}" onerror="this.style.display='none'" class="h-20 object-contain mt-2 rounded-lg border border-amber-100 shadow-inner">
+          </div>
+          <button class="w-full py-1.5 bg-amber-100 hover:bg-amber-200 text-amber-900 rounded-xl font-bold text-xs tibetan-font mt-2">🔊</button>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function switchTab(tab) {
+      ['grid', 'flashcards', 'quiz', 'dragdrop', 'builder', 'memory', 'drawing'].forEach(v => {
+        const el = document.getElementById(`view-${v}`);
+        if (el) el.classList.add('hidden');
+        const btn = document.getElementById(`nav-${v}`);
+        if (btn) btn.className = "w-full px-4 py-3 rounded-2xl font-bold transition flex items-center gap-3 text-amber-100 hover:bg-white/10 tibetan-font tibetan-ui-scale";
+      });
+
+      const activeView = document.getElementById(`view-${tab}`);
+      if (activeView) activeView.classList.remove('hidden');
+
+      const activeBtn = document.getElementById(`nav-${tab}`);
+      if (activeBtn) activeBtn.className = "w-full px-4 py-3 rounded-2xl font-bold transition flex items-center gap-3 bg-yellow-400 text-red-950 shadow tibetan-font tibetan-ui-scale";
+
+      if (tab === 'flashcards') updateFlashcard();
+      if (tab === 'quiz') restartQuiz();
+      if (tab === 'dragdrop') restartDragDropQuiz();
+      if (tab === 'builder') startBuilderRound();
+      if (tab === 'memory') restartMemoryGame();
+      if (tab === 'drawing') setupCanvas();
+    }
+
+    function startBuilderRound() {
+      builderTarget = MULTI_ITEMS[Math.floor(Math.random() * MULTI_ITEMS.length)];
+      builderSelected = [];
+      renderBuilderSlots();
+
+      const tiles = [builderTarget];
+      while (tiles.length < 4) {
+        const rand = MULTI_ITEMS[Math.floor(Math.random() * MULTI_ITEMS.length)];
+        if (!tiles.some(t => t.id === rand.id)) tiles.push(rand);
+      }
+      tiles.sort(() => Math.random() - 0.5);
+
+      const pool = document.getElementById('builder-tiles-pool');
+      if (!pool) return;
+      pool.innerHTML = '';
+      tiles.forEach(t => {
+        const btn = document.createElement('button');
+        btn.className = "px-5 py-3 bg-white border-2 border-amber-300 hover:border-amber-500 rounded-2xl font-extrabold tibetan-font text-3xl shadow-sm card-bounce";
+        btn.innerText = t.char;
+        btn.onclick = () => handleBuilderTileClick(t, btn);
+        pool.appendChild(btn);
+      });
+
+      playBuilderTargetAudio();
+    }
+
+    function playBuilderTargetAudio() {
+      if (builderTarget) playItemSound(builderTarget);
+    }
+
+    function renderBuilderSlots() {
+      const slots = document.getElementById('builder-target-slots');
+      if (!slots) return;
+      slots.innerHTML = builderSelected.map(ch => `
+        <span class="w-24 h-16 bg-white border-2 border-amber-400 rounded-2xl flex items-center justify-center font-extrabold text-3xl text-red-900 shadow-sm tibetan-font">${ch}</span>
+      `).join('');
+    }
+
+    function handleBuilderTileClick(item, btnElem) {
+      playItemSound(item);
+      builderSelected.push(item.char);
+      renderBuilderSlots();
+
+      if (builderSelected.join('') === builderTarget.char) {
+        builderScore += 10;
+        addStars(10);
+        if (document.getElementById('builder-score')) setText('builder-score', builderScore)
+        btnElem.classList.add('bg-emerald-100', 'border-emerald-500');
+        setTimeout(() => startBuilderRound(), 1000);
+      } else {
+        setTimeout(() => {
+          builderSelected = [];
+          renderBuilderSlots();
+        }, 800);
+      }
+    }
+
+    function updateFlashcard() {
+      const item = MULTI_ITEMS[currentFlashIndex];
+      setText('flash-badge', `${currentFlashIndex + 1} / ${MULTI_ITEMS.length}`)
+      setText('flash-character', item.char)
+      
+      const img = document.getElementById('flash-img');
+      if (item.img) {
+        img.src = item.img;
+        img.classList.remove('hidden');
+      } else {
+        img.classList.add('hidden');
+      }
+    }
+
+    function speakCurrentFlashcard() {
+      playItemSound(MULTI_ITEMS[currentFlashIndex]);
+    }
+
+    function nextFlashcard() {
+      currentFlashIndex = (currentFlashIndex + 1) % MULTI_ITEMS.length;
+      updateFlashcard();
+      speakCurrentFlashcard();
+    }
+
+    function prevFlashcard() {
+      currentFlashIndex = (currentFlashIndex - 1 + MULTI_ITEMS.length) % MULTI_ITEMS.length;
+      updateFlashcard();
+      speakCurrentFlashcard();
+    }
+
+    function jumpToDrawingFromFlashcard() {
+      currentDrawingIndex = currentFlashIndex;
+      switchTab('drawing');
+    }
+
+    // Ear Quiz
+    function restartQuiz() {
+      quizScore = 0;
+      quizCurrentQ = 0;
+      quizRemainingPool = [...MULTI_ITEMS].sort(() => Math.random() - 0.5);
+      setText('quiz-score', '0')
+      document.getElementById('quiz-active-card').classList.remove('hidden');
+      document.getElementById('quiz-completed-card').classList.add('hidden');
+      nextQuizQuestion();
+    }
+
+    function nextQuizQuestion() {
+      if (quizCurrentQ >= quizTotalQ || quizRemainingPool.length === 0) {
+        document.getElementById('quiz-active-card').classList.add('hidden');
+        document.getElementById('quiz-completed-card').classList.remove('hidden');
+        setText('quiz-final-score', `${quizScore} / ${quizTotalQ * 5}`)
+        try { confetti({ particleCount: 80, spread: 70, origin: { y: 0.6 } }); } catch(e){}
+        return;
+      }
+
+      quizCurrentQ++;
+      quizChances = 2;
+      quizAnswered = false;
+
+      const t = TRANSLATIONS[currentLang];
+      setText('quiz-progress-badge', `${t.quizQuestionLbl || 'Question'} ${quizCurrentQ} / ${quizTotalQ}`)
+      setText('quiz-chances', quizChances)
+
+      quizTarget = quizRemainingPool.pop();
+
+      const choices = [quizTarget];
+      while (choices.length < 4 && choices.length < MULTI_ITEMS.length) {
+        const rand = MULTI_ITEMS[Math.floor(Math.random() * MULTI_ITEMS.length)];
+        if (!choices.some(c => c.id === rand.id)) choices.push(rand);
+      }
+      choices.sort(() => Math.random() - 0.5);
+
+      const grid = document.getElementById('quiz-options-grid');
+      grid.innerHTML = '';
+      choices.forEach(item => {
+        const btn = document.createElement('button');
+        btn.className = "bg-white border-2 border-amber-200 hover:border-amber-400 p-4 sm:p-6 rounded-2xl shadow-sm text-center card-bounce transition flex flex-col items-center justify-center gap-2 min-h-[140px]";
+        btn.onclick = () => handleQuizAnswer(item, btn);
+
+        const imgHtml = item.img ? `<img src="${item.img}" class="h-16 sm:h-20 object-contain" onerror="this.style.display='none'">` : '';
+
+        btn.innerHTML = `
+          <div class="flex-1 flex flex-col items-center justify-center my-auto">
+            <span class="tibetan-font text-3xl sm:text-4xl font-bold text-slate-800 select-none leading-none">${item.char}</span>
+            ${imgHtml}
+          </div>
+        `;
+        grid.appendChild(btn);
+      });
+
+      playQuizTargetAudio();
+    }
+
+    function playQuizTargetAudio() {
+      if (quizTarget) playItemSound(quizTarget);
+    }
+
+    function handleQuizAnswer(selected, btnElem) {
+      if (quizAnswered) return;
+      if (selected.id === quizTarget.id) {
+        quizAnswered = true;
+        btnElem.classList.add('bg-emerald-100', 'border-emerald-500');
+        quizScore += 5;
+        addStars(5);
+        setText('quiz-score', quizScore)
+        try { confetti({ particleCount: 40, spread: 50, origin: { y: 0.7 } }); } catch(e) {}
+        setTimeout(() => nextQuizQuestion(), 1000);
+      } else {
+        quizChances--;
+        setText('quiz-chances', quizChances)
+        btnElem.classList.add('bg-red-100', 'border-red-400');
+        if (quizChances <= 0) {
+          quizAnswered = true;
+          setTimeout(() => nextQuizQuestion(), 1200);
+        }
+      }
+    }
+
+    // Drag & Drop Quiz
+    function restartDragDropQuiz() {
+      ddScore = 0;
+      ddCurrentQuestion = 0;
+      ddRemainingPool = [...MULTI_ITEMS].sort(() => Math.random() - 0.5);
+      setText('dd-score', '0')
+      document.getElementById('dd-active-card').classList.remove('hidden');
+      document.getElementById('dd-completed-card').classList.add('hidden');
+      nextDragDropQuestion();
+    }
+
+    function nextDragDropQuestion() {
+      if (ddCurrentQuestion >= ddTotalQuestions || ddRemainingPool.length === 0) {
+        document.getElementById('dd-active-card').classList.add('hidden');
+        document.getElementById('dd-completed-card').classList.remove('hidden');
+        setText('dd-final-score', `${ddScore} / ${ddTotalQuestions * 10}`)
+        try { confetti({ particleCount: 120, spread: 80, origin: { y: 0.6 } }); } catch(e) {}
+        return;
+      }
+
+      ddCurrentQuestion++;
+      ddChancesLeft = 2;
+      ddAnswered = false;
+      ddSelectedMobile = false;
+
+      const t = TRANSLATIONS[currentLang];
+      setText('dd-progress-badge', `${t.quizQuestionLbl || 'Question'} ${ddCurrentQuestion} / ${ddTotalQuestions}`)
+      setText('dd-chances', ddChancesLeft)
+
+      ddTarget = ddRemainingPool.pop();
+      document.getElementById('dd-target-img').src = ddTarget.img;
+
+      const choices = [ddTarget];
+      while (choices.length < 4 && choices.length < MULTI_ITEMS.length) {
+        const rand = MULTI_ITEMS[Math.floor(Math.random() * MULTI_ITEMS.length)];
+        if (!choices.some(item => item.id === rand.id)) {
+          choices.push(rand);
+        }
+      }
+
+      choices.sort(() => Math.random() - 0.5);
+
+      const grid = document.getElementById('dd-targets-grid');
+      grid.innerHTML = '';
+
+      choices.forEach(item => {
+        const dropBox = document.createElement('div');
+        dropBox.className = "bg-white border-4 border-dashed border-amber-200 hover:border-amber-400 p-4 sm:p-6 rounded-3xl shadow-sm text-center flex flex-col items-center justify-center min-h-[140px] transition cursor-pointer";
+        dropBox.dataset.id = item.id;
+
+        dropBox.ondragover = (e) => handleDragOver(e, dropBox);
+        dropBox.ondragleave = () => handleDragLeave(dropBox);
+        dropBox.ondrop = (e) => handleDrop(e, item, dropBox);
+        dropBox.onclick = () => handleTargetTap(item, dropBox);
+
+        dropBox.innerHTML = `
+          <span class="tibetan-font text-4xl sm:text-5xl font-bold text-red-900 select-none leading-none pointer-events-none">${item.char}</span>
+          <span class="text-amber-800/60 font-bold mt-2 pointer-events-none tibetan-font tibetan-ui-scale drop-here-text" style="font-size: 0.85rem;">${t.ddDropHere || 'Drop here'}</span>
+        `;
+        grid.appendChild(dropBox);
+      });
+
+      const container = document.getElementById('dd-image-container');
+      container.classList.remove('ring-4', 'ring-amber-400', 'bg-yellow-200');
+    }
+
+    function handleImageClick(e) {
+      if (ddAnswered) return;
+      ddSelectedMobile = !ddSelectedMobile;
+      const container = document.getElementById('dd-image-container');
+      if (ddSelectedMobile) {
+        container.classList.add('ring-4', 'ring-amber-400', 'bg-yellow-200');
+      } else {
+        container.classList.remove('ring-4', 'ring-amber-400', 'bg-yellow-200');
+      }
+    }
+
+    function handleTargetTap(item, dropBox) {
+      if (ddSelectedMobile && !ddAnswered) {
+        evaluateDDAnswer(item, dropBox);
+      }
+    }
+
+    function handleDragStart(e) {
+      if (ddAnswered) return;
+      e.dataTransfer.setData("text/plain", ddTarget.id);
+    }
+
+    function handleDragOver(e, element) {
+      e.preventDefault();
+      if (!ddAnswered) {
+        element.classList.add('border-amber-500', 'bg-amber-50');
+      }
+    }
+
+    function handleDragLeave(element) {
+      element.classList.remove('border-amber-500', 'bg-amber-50');
+    }
+
+    function handleDrop(e, item, dropBox) {
+      e.preventDefault();
+      handleDragLeave(dropBox);
+      if (ddAnswered) return;
+      evaluateDDAnswer(item, dropBox);
+    }
+
+    function evaluateDDAnswer(selectedItem, dropBox) {
+      if (selectedItem.id === ddTarget.id) {
+        ddAnswered = true;
+        dropBox.classList.remove('border-dashed', 'border-amber-200', 'border-amber-400');
+        dropBox.classList.add('bg-emerald-100', 'border-emerald-500', 'border-solid');
+        
+        let earnedPoints = (ddChancesLeft === 2) ? 10 : 5;
+        let earnedStars = (ddChancesLeft === 2) ? 5 : 2;
+        
+        ddScore += earnedPoints;
+        addStars(earnedStars);
+        setText('dd-score', ddScore)
+
+        try { confetti({ particleCount: 50, spread: 60, origin: { y: 0.7 } }); } catch(e) {}
+
+        setTimeout(() => {
+          nextDragDropQuestion();
+        }, 1100);
+
+      } else {
+        ddChancesLeft--;
+        setText('dd-chances', ddChancesLeft)
+        dropBox.classList.add('bg-red-100', 'border-red-400');
+
+        if (ddChancesLeft <= 0) {
+          ddAnswered = true;
+          setTimeout(() => {
+            nextDragDropQuestion();
+          }, 1400);
+        }
+      }
+
+      ddSelectedMobile = false;
+      const container = document.getElementById('dd-image-container');
+      if (container) container.classList.remove('ring-4', 'ring-amber-400', 'bg-yellow-200');
+    }
+
+    // Memory Match Game
+    function restartMemoryGame() {
+      matchedPairsCount = 0;
+      flippedCards = [];
+      document.getElementById('mem-active-card').classList.remove('hidden');
+      document.getElementById('mem-completed-card').classList.add('hidden');
+
+      const selectedVocab = [...MULTI_ITEMS].sort(() => Math.random() - 0.5).slice(0, 6);
+      memoryCards = [];
+
+      selectedVocab.forEach(item => {
+        memoryCards.push({ id: item.id, type: 'char', content: item.char, matchId: item.id });
+        memoryCards.push({ id: item.id, type: 'img', content: item.img, matchId: item.id });
+      });
+
+      memoryCards.sort(() => Math.random() - 0.5);
+      renderMemoryGrid();
+      setText('mem-pairs-left', selectedVocab.length)
+    }
+
+    function renderMemoryGrid() {
+      const grid = document.getElementById('memory-grid');
+      grid.innerHTML = '';
+
+      memoryCards.forEach((card, index) => {
+        const btn = document.createElement('button');
+        btn.className = "aspect-square bg-amber-100 hover:bg-amber-200 border-2 border-amber-300 rounded-2xl shadow-sm flex items-center justify-center text-xl font-bold transition card-bounce";
+        btn.dataset.index = index;
+        btn.onclick = () => flipMemoryCard(index, btn);
+        btn.innerText = "❓";
+        grid.appendChild(btn);
+      });
+    }
+
+    function flipMemoryCard(index, btnElem) {
+      const card = memoryCards[index];
+      if (flippedCards.length >= 2 || btnElem.classList.contains('matched') || btnElem.classList.contains('flipped')) return;
+
+      btnElem.classList.add('flipped', 'bg-white');
+      if (card.type === 'char') {
+        btnElem.innerHTML = `<span class="tibetan-font text-3xl font-bold text-red-900">${card.content}</span>`;
+      } else {
+        btnElem.innerHTML = `<img src="${card.content}" class="h-16 object-contain" onerror="this.style.display='none'">`;
+      }
+
+      flippedCards.push({ index, card, elem: btnElem });
+
+      if (flippedCards.length === 2) {
+        const [first, second] = flippedCards;
+        if (first.card.matchId === second.card.matchId && first.index !== second.index) {
+          first.elem.classList.add('matched', 'bg-emerald-100', 'border-emerald-500');
+          second.elem.classList.add('matched', 'bg-emerald-100', 'border-emerald-500');
+          flippedCards = [];
+          matchedPairsCount++;
+          const remaining = 6 - matchedPairsCount;
+          setText('mem-pairs-left', remaining)
+
+          if (remaining === 0) {
+            addStars(5);
+            try { confetti({ particleCount: 100, spread: 80, origin: { y: 0.6 } }); } catch(e){}
+            setTimeout(() => {
+              document.getElementById('mem-active-card').classList.add('hidden');
+              document.getElementById('mem-completed-card').classList.remove('hidden');
+            }, 800);
+          }
+        } else {
+          setTimeout(() => {
+            first.elem.classList.remove('flipped', 'bg-white');
+            first.elem.innerHTML = "❓";
+            second.elem.classList.remove('flipped', 'bg-white');
+            second.elem.innerHTML = "❓";
+            flippedCards = [];
+          }, 900);
+        }
+      }
+    }
+
+    // Canvas Drawing
+    let canvas, ctx;
+    let isDrawing = false;
+    let penColor = '#ef4444';
+    let penTool = 'pen';
+
+    
+    let guideFontSizePx = 180;
+    function changeGuideFontSize(delta) {
+      guideFontSizePx = Math.max(60, Math.min(320, guideFontSizePx + delta));
+      const guide = document.getElementById('canvas-guide-text');
+      const label = document.getElementById('guide-font-size-label');
+      if (guide) {
+        guide.style.fontSize = guideFontSizePx + 'px';
+      }
+      if (label) label.innerText = guideFontSizePx + 'px';
+    }
+
+    function setupCanvas() {
+      canvas = document.getElementById('practice-canvas');
+      if (!canvas) return;
+
+      const rect = canvas.getBoundingClientRect();
+      canvas.width = rect.width || 400;
+      canvas.height = rect.height || 400;
+
+      ctx = canvas.getContext('2d');
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
+      updateCanvasGuide();
+
+      canvas.onmousedown = startDrawing;
+      canvas.onmousemove = draw;
+      canvas.onmouseup = stopDrawing;
+      canvas.onmouseleave = stopDrawing;
+
+      canvas.ontouchstart = (e) => {
+        e.preventDefault();
+        const touch = e.touches[0];
+        startDrawing({ clientX: touch.clientX, clientY: touch.clientY });
+      };
+      canvas.ontouchmove = (e) => {
+        e.preventDefault();
+        const touch = e.touches[0];
+        draw({ clientX: touch.clientX, clientY: touch.clientY });
+      };
+      canvas.ontouchend = stopDrawing;
+    }
+
+    function updateCanvasGuide() {
+      const char = MULTI_ITEMS[currentDrawingIndex].char;
+      setText('drawing-char-display', char)
+      setText('canvas-guide-text', char)
+    }
+
+    function cycleCanvasChar(dir) {
+      currentDrawingIndex = (currentDrawingIndex + dir + MULTI_ITEMS.length) % MULTI_ITEMS.length;
+      updateCanvasGuide();
+      clearCanvas();
+      playCanvasAudio();
+    }
+
+    function setPenTool(tool) {
+      penTool = tool;
+      ['pen', 'marker', 'glow', 'eraser'].forEach(t => {
+        const btn = document.getElementById(`tool-${t}`);
+        if (btn) {
+          btn.className = (t === tool) 
+            ? "px-3 py-1.5 rounded-xl font-bold bg-amber-500 text-white shadow-md transition flex items-center gap-1 tibetan-font tibetan-ui-scale"
+            : "px-3 py-1.5 rounded-xl font-bold bg-white text-slate-700 hover:bg-amber-100 transition flex items-center gap-1 border border-amber-200 tibetan-font tibetan-ui-scale";
+        }
+      });
+      if (canvas) canvas.className = (penTool === 'eraser') ? "w-full h-full relative z-10 cursor-eraser touch-none" : "w-full h-full relative z-10 cursor-pen touch-none";
+    }
+
+    function setPenColor(color) {
+      penColor = color;
+      if (penTool === 'eraser') setPenTool('pen');
+    }
+
+    function getCanvasCoordinates(e) {
+      const rect = canvas.getBoundingClientRect();
+      return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+    }
+
+    function startDrawing(e) {
+      isDrawing = true;
+      const coords = getCanvasCoordinates(e);
+      ctx.beginPath();
+      ctx.moveTo(coords.x, coords.y);
+    }
+
+    function draw(e) {
+      if (!isDrawing) return;
+      const coords = getCanvasCoordinates(e);
+      const size = parseFloat(document.getElementById('pen-size').value);
+
+      ctx.strokeStyle = penColor;
+      ctx.shadowColor = penColor;
+
+      if (penTool === 'eraser') {
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.lineWidth = size * 2.5;
+        ctx.shadowBlur = 0;
+      } else if (penTool === 'marker') {
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.lineWidth = size * 1.8;
+        ctx.globalAlpha = 0.55;
+        ctx.shadowBlur = 0;
+      } else if (penTool === 'glow') {
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.lineWidth = size;
+        ctx.globalAlpha = 1.0;
+        ctx.shadowBlur = 16;
+      } else {
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.lineWidth = size;
+        ctx.globalAlpha = 1.0;
+        ctx.shadowBlur = 0;
+      }
+
+      ctx.lineTo(coords.x, coords.y);
+      ctx.stroke();
+    }
+
+    function stopDrawing() {
+      if (isDrawing) {
+        isDrawing = false;
+        ctx.closePath();
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.globalAlpha = 1.0;
+        ctx.shadowBlur = 0;
+      }
+    }
+
+    function clearCanvas() {
+      if (ctx && canvas) ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+
+    function playCanvasAudio() {
+      playItemSound(MULTI_ITEMS[currentDrawingIndex]);
+    }
+
+    window.onload = function() {
+      updateLanguageUI();
+      renderGrid();
+    };
+  
+    /* ---- Expandable right-side navigation ---- */
+    function toggleNavGroup(e, btn) {
+      try {
+        const group = btn.closest('.nav-group');
+        if (!group) return true; // allow navigation
+        const kids = group.querySelector(':scope > .nav-group-children');
+        if (!kids) return true; // no children -> navigate
+        // Has children: toggle expand/collapse, do not navigate
+        e.preventDefault();
+        e.stopPropagation();
+        const willOpen = kids.classList.contains('hidden');
+        kids.classList.toggle('hidden', !willOpen);
+        const chevron = btn.querySelector('.nav-chevron');
+        if (chevron) chevron.textContent = willOpen ? '▼' : '▶';
+        try {
+          const id = group.getAttribute('data-nav-group');
+          if (id) sessionStorage.setItem('nav-open-' + id, willOpen ? '1' : '0');
+        } catch (err) {}
+        return false;
+      } catch (err) {
+        return true;
+      }
+    }
+    function initNavGroups() {
+      try {
+        const path = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+        document.querySelectorAll('.nav-group').forEach(group => {
+          const kids = group.querySelector(':scope > .nav-group-children');
+          if (!kids) return;
+          const links = kids.querySelectorAll('a[href]');
+          let current = false;
+          links.forEach(a => {
+            const href = (a.getAttribute('href') || '').split('?')[0].toLowerCase();
+            if (href && (path === href || (path === '' && href === 'index.html'))) current = true;
+          });
+          // also if parent href matches
+          const parentA = group.querySelector(':scope > a.nav-group-toggle, :scope > .nav-group-toggle');
+          if (parentA) {
+            const ph = (parentA.getAttribute('href') || '').split('?')[0].toLowerCase();
+            if (ph && path === ph) current = true;
+          }
+          let open = current;
+          const id = group.getAttribute('data-nav-group');
+          if (!current && id) {
+            try {
+              const saved = sessionStorage.getItem('nav-open-' + id);
+              if (saved === '1') open = true;
+            } catch (err) {}
+          }
+          kids.classList.toggle('hidden', !open);
+          const chevron = parentA && parentA.querySelector('.nav-chevron');
+          if (chevron) chevron.textContent = open ? '▼' : '▶';
+        });
+      } catch (err) {
+        console.warn('initNavGroups', err);
+      }
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initNavGroups);
+    } else {
+      initNavGroups();
+    }
+
+</script>
+</body>
+</html>

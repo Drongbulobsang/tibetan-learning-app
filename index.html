@@ -87,7 +87,118 @@
       animation: apple-fall 0.9s ease-in forwards;
       pointer-events: none;
     }
-  </style>
+  
+    /* ---- Grid layout (letter / vocabulary cards) ---- */
+    #vocab-grid {
+      display: grid !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+      width: 100%;
+      max-width: 100%;
+    }
+    @media (min-width: 640px) {
+      #vocab-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1rem;
+      }
+    }
+    @media (min-width: 768px) {
+      #vocab-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+    #vocab-grid > div {
+      background: #fff;
+      border: 2px solid #fde68a;
+      border-radius: 1rem;
+      padding: 0.75rem;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+      text-align: center;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 120px;
+      max-width: 100%;
+      overflow: hidden;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s, border-color 0.2s;
+    }
+    #vocab-grid > div:hover {
+      border-color: #facc15;
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 6px 14px rgba(245, 158, 11, 0.12);
+    }
+    /* Tibetan letter size in grid cards — reduced */
+    #vocab-grid .grid-char,
+    #vocab-grid > div > span.tibetan-font,
+    #vocab-grid > div span.tibetan-font {
+      font-size: 2.75rem !important; /* ~28px */
+      line-height: 1.25 !important;
+      font-weight: 800;
+      color: #7f1d1d;
+      margin-bottom: 0.5rem;
+    }
+    @media (min-width: 640px) {
+      #vocab-grid > div {
+        min-height: 140px;
+      }
+      #vocab-grid .grid-char,
+      #vocab-grid > div > span.tibetan-font,
+      #vocab-grid > div span.tibetan-font {
+        font-size: 2.75rem !important; /* ~44px */
+      }
+    }
+    #vocab-grid > div button {
+      width: 100%;
+      padding: 0.35rem 0.5rem;
+      background: #fef3c7;
+      color: #78350f;
+      border-radius: 0.75rem;
+      font-weight: 700;
+      font-size: 0.85rem;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.25rem;
+    }
+    #vocab-grid > div button:hover {
+      background: #fde68a;
+    }
+    #quiz-options-grid,
+    #dd-targets-grid,
+    #memory-grid {
+      display: grid !important;
+      gap: 0.75rem;
+      width: 100%;
+    }
+
+
+
+    /* Grid letter size — site-wide */
+    #grid-container .grid-char,
+    #vocab-grid .grid-char,
+    #view-grid .grid-char {
+      font-size: 2.25rem !important; /* ~36px */
+      line-height: 1.25 !important;
+    }
+    @media (min-width: 640px) {
+      #grid-container .grid-char,
+      #vocab-grid .grid-char,
+      #view-grid .grid-char {
+        font-size: 2.75rem !important; /* ~44px */
+      }
+    }
+    /* Sound / pen icons in the grid — match flashcard icon size */
+    #grid-container button,
+    #vocab-grid > div button {
+      font-size: 1.05rem !important;
+      line-height: 1 !important;
+    }
+
+</style>
 </head>
 <body class="bg-amber-50 min-h-screen text-slate-800 flex flex-col justify-between selection:bg-amber-200">
 
@@ -136,7 +247,7 @@
         <h2 id="txt-nav-header" class="font-bold text-yellow-300 uppercase tracking-wider px-2 py-1 tibetan-font tibetan-ui-scale" style="font-size: 0.85rem;">དཀར་ཆག</h2>
         <nav class="flex flex-col gap-1.5">
           <button id="nav-grid" onclick="switchTab('grid')" class="w-full px-4 py-3 rounded-2xl font-bold transition flex items-center gap-3 bg-yellow-400 text-red-950 shadow tibetan-font tibetan-ui-scale">
-            <span class="text-lg">🧩</span> <span id="txt-nav-grid">གསལ་བྱེད་སུམ་ཅུ།</span>
+            <span class="text-lg">🧩</span> <span id="txt-nav-grid">མིང་ཚིག</span>
           </button>
           <button id="nav-flashcards" onclick="switchTab('flashcards')" class="w-full px-4 py-3 rounded-2xl font-bold transition flex items-center gap-3 text-amber-100 hover:bg-white/10 tibetan-font tibetan-ui-scale">
             <span class="text-lg">🎴</span> <span id="txt-nav-flashcards">བྱང་བུ།</span>
@@ -523,7 +634,14 @@
             <div class="flex items-center gap-2">
               <span id="txt-size-lbl" class="font-bold text-slate-700 tibetan-font tibetan-ui-scale">ཆེ་ཆུང་།</span>
               <input id="pen-size" type="range" min="4" max="30" value="12" class="w-20 accent-amber-500 cursor-pointer">
-              <button onclick="clearCanvas()" class="ml-2 px-3.5 py-1.5 bg-red-100 text-red-800 hover:bg-red-200 rounded-xl font-bold transition flex items-center gap-1 tibetan-font tibetan-ui-scale" style="font-size: 0.9rem;">
+              
+            <div class="flex items-center gap-2 bg-white/80 border border-amber-200 rounded-xl px-2 py-1">
+              <span class="text-xs font-bold text-slate-600 tibetan-font">ཡིག་གཟུགས།</span>
+              <button type="button" onclick="changeGuideFontSize(-20)" class="w-8 h-8 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-lg leading-none">−</button>
+              <span id="guide-font-size-label" class="text-xs font-bold text-slate-700 w-12 text-center">180px</span>
+              <button type="button" onclick="changeGuideFontSize(20)" class="w-8 h-8 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-lg leading-none">+</button>
+            </div>
+<button onclick="clearCanvas()" class="ml-2 px-3.5 py-1.5 bg-red-100 text-red-800 hover:bg-red-200 rounded-xl font-bold transition flex items-center gap-1 tibetan-font tibetan-ui-scale" style="font-size: 0.9rem;">
                 🗑️ <span id="txt-clear">ཚང་མ་སུབ།</span>
               </button>
             </div>
@@ -554,18 +672,36 @@
         <h2 id="txt-modules-header" class="font-extrabold text-yellow-400 text-lg sm:text-xl tracking-wide pb-1 tibetan-font">ནང་དོན་གཞན་ཁག་ལ་གཟིགས།</h2>
         <nav class="flex flex-col gap-2.5 text-yellow-100 font-bold">
           
-          <a href="multiconsonant.html" class="flex items-start gap-2.5 hover:text-yellow-300 transition tibetan-font tibetan-ui-scale">
-            <span class="text-orange-500 text-xs mt-1">◆</span>
-            <span id="txt-mod-multi" class="leading-tight">གསལ་བྱེད་གཉིས་ལྡན་གྱི་མིང་ཚིག</span>
-          </a>
+          <!-- CONSONANTS MAIN SECTION WITH THREE SUBSECTIONS -->
+          <div class="space-y-1.5 pt-1 nav-group" data-nav-group="sec-consonants">
+            <a onclick="return toggleNavGroup(event, this)" href="index.html" class="nav-group-toggle flex items-center gap-2.5 hover:text-yellow-300 transition tibetan-font tibetan-ui-scale">
+              <span class="nav-chevron text-[10px] opacity-80">▶</span>
+              <span class="text-orange-500 text-xs">◆</span>
+              <span id="txt-mod-consonants">གསལ་བྱེད།</span>
+            </a>
+            <div class="pl-6 flex flex-col gap-1 text-yellow-200/90 text-sm nav-group-children hidden">
+              <a href="index.html" class="flex items-center gap-2 hover:text-white transition tibetan-font tibetan-ui-scale">
+                <span class="w-1.5 h-1.5 bg-yellow-200/80 rounded-sm"></span>
+                <span id="txt-submod-consonant-30">གསལ་བྱེད་སུམ་ཅུ།</span>
+              </a>
+              <a href="multiconsonant_a.html" class="flex items-center gap-2 hover:text-white transition tibetan-font tibetan-ui-scale">
+                <span class="w-1.5 h-1.5 bg-yellow-200/80 rounded-sm"></span>
+                <span id="txt-submod-multi-a">གསལ་བྱེད་གཉིས་ལྡན་གྱི་མིང་ཚིག ༼ཀ༽</span>
+              </a>
+              <a href="multiconsonant_b.html" class="flex items-center gap-2 hover:text-white transition tibetan-font tibetan-ui-scale">
+                <span class="w-1.5 h-1.5 bg-yellow-200/80 rounded-sm"></span>
+                <span id="txt-submod-multi-b">གསལ་བྱེད་གཉིས་ལྡན་གྱི་མིང་ཚིག ༼ཁ༽</span>
+              </a>
+            </div>
+          </div>
 
           <!-- FOUR VOWELS (དབྱངས་བཞི།) WITH SUBSECTIONS -->
-          <div class="space-y-1.5 pt-1">
-            <a href="vowel_reading_practice.html" class="flex items-center gap-2.5 hover:text-yellow-300 transition tibetan-font tibetan-ui-scale">
+          <div class="space-y-1.5 pt-1 nav-group" data-nav-group="sec-1">
+            <a onclick="return toggleNavGroup(event, this)" href="vowel_reading_practice.html" class="nav-group-toggle flex items-center gap-2.5 hover:text-yellow-300 transition tibetan-font tibetan-ui-scale"><span class="nav-chevron text-[10px] opacity-80">▶</span>
               <span class="text-blue-500 text-xs">◆</span>
               <span id="txt-mod-vowels-root">དབྱངས་བཞི།</span>
             </a>
-            <div class="pl-6 flex flex-col gap-1 text-yellow-200/90 text-sm">
+            <div class="pl-6 flex flex-col gap-1 text-yellow-200/90 text-sm nav-group-children hidden">
               <a href="vowel_reading_practice.html" class="flex items-center gap-2 hover:text-white transition tibetan-font tibetan-ui-scale">
                 <span class="w-1.5 h-1.5 bg-yellow-200/80 rounded-sm"></span>
                 <span id="txt-submod-vowel-1">དབྱངས་བཞིའི་ཀློག་སྟངས།</span>
@@ -574,20 +710,24 @@
                 <span class="w-1.5 h-1.5 bg-yellow-200/80 rounded-sm"></span>
                 <span id="txt-submod-vowel-2">གསལ་བྱེད་རྐྱང་པ་དབྱངས་ལྡན།</span>
               </a>
-              <a href="multi_consonant_with_vowel.html" class="flex items-center gap-2 hover:text-white transition tibetan-font tibetan-ui-scale">
+              <a href="multi_consonant_with_vowel_a.html" class="flex items-center gap-2 hover:text-white transition tibetan-font tibetan-ui-scale">
                 <span class="w-1.5 h-1.5 bg-yellow-200/80 rounded-sm"></span>
-                <span id="txt-submod-vowel-3">གསལ་བྱེད་གཉིས་འདུས་དབྱངས་ལྡན།</span>
+                <span id="txt-submod-vowel-3a">གསལ་བྱེད་གཉིས་འདུས་དབྱངས་ལྡན། ༼ཀ༽</span>
+              </a>
+              <a href="multi_consonant_with_vowel_b.html" class="flex items-center gap-2 hover:text-white transition tibetan-font tibetan-ui-scale">
+                <span class="w-1.5 h-1.5 bg-yellow-200/80 rounded-sm"></span>
+                <span id="txt-submod-vowel-3b">གསལ་བྱེད་གཉིས་འདུས་དབྱངས་ལྡན། ༼ཁ༽</span>
               </a>
             </div>
           </div>
 
           <!-- SUFFIXES (རྗེས་འཇུག) WITH 4 SUBSECTIONS -->
-          <div class="space-y-1.5 pt-1">
-            <a href="suffix_ten.html" class="flex items-center gap-2.5 hover:text-yellow-300 transition tibetan-font tibetan-ui-scale">
+          <div class="space-y-1.5 pt-1 nav-group" data-nav-group="sec-2">
+            <a onclick="return toggleNavGroup(event, this)" href="suffix_ten.html" class="nav-group-toggle flex items-center gap-2.5 hover:text-yellow-300 transition tibetan-font tibetan-ui-scale"><span class="nav-chevron text-[10px] opacity-80">▶</span>
               <span class="bg-blue-600 text-white text-[10px] w-4 h-4 rounded-sm flex items-center justify-center font-black">➔</span>
               <span id="txt-mod-suffix">རྗེས་འཇུག</span>
             </a>
-            <div class="pl-6 flex flex-col gap-1 text-yellow-200/90 text-sm">
+            <div class="pl-6 flex flex-col gap-1 text-yellow-200/90 text-sm nav-group-children hidden">
               <a href="suffix_ten.html" class="flex items-center gap-2 hover:text-white transition tibetan-font tibetan-ui-scale">
                 <span class="w-1.5 h-1.5 bg-yellow-200/80 rounded-sm"></span>
                 <span id="txt-submod-suffix-1">རྗེས་འཇུག་བཅུ།</span>
@@ -607,23 +747,133 @@
             </div>
           </div>
 
-          <a href="subsuffixes.html" class="flex items-center gap-2.5 hover:text-yellow-300 transition tibetan-font tibetan-ui-scale">
-            <span class="bg-blue-500 text-white text-[10px] w-4 h-4 rounded-sm flex items-center justify-center font-black">⮌</span>
-            <span id="txt-mod-subsuffix">ཡང་འཇུག</span>
-          </a>
+          <div class="space-y-1.5 pt-1 nav-group" data-nav-group="sec-3">
+            <a onclick="return toggleNavGroup(event, this)" href="two_second_suffix.html" class="nav-group-toggle flex items-center gap-2.5 hover:text-yellow-300 transition tibetan-font tibetan-ui-scale"><span class="nav-chevron text-[10px] opacity-80">▶</span>
+              <span class="bg-blue-500 text-white text-[10px] w-4 h-4 rounded-sm flex items-center justify-center font-black">⮌</span>
+              <span id="txt-mod-subsuffix">ཡང་འཇུག</span>
+            </a>
+            <div class="pl-6 flex flex-col gap-1 text-yellow-200/90 text-sm nav-group-children hidden">
+              <a href="two_second_suffix.html" class="flex items-center gap-2 hover:text-white transition tibetan-font tibetan-ui-scale">
+                <span class="w-1.5 h-1.5 bg-yellow-200/80 rounded-sm"></span>
+                <span id="txt-submod-subsuffix-1">ཡང་འཇུག་གཉིས།</span>
+              </a>
+              <a href="second_suffix_with_vowel.html" class="flex items-center gap-2 hover:text-white transition tibetan-font tibetan-ui-scale">
+                <span class="w-1.5 h-1.5 bg-yellow-200/80 rounded-sm"></span>
+                <span id="txt-submod-subsuffix-2">ཡང་འཇུག་དབྱངས་ལྡན།</span>
+              </a>
+            </div>
+          </div>
 
-          <a href="prefixes.html" class="flex items-center gap-2.5 hover:text-yellow-300 transition tibetan-font tibetan-ui-scale">
-            <span class="bg-blue-600 text-white text-[10px] w-4 h-4 rounded-sm flex items-center justify-center font-black">⬅</span>
-            <span id="txt-mod-prefix">སྔོན་འཇུག</span>
-          </a>
+          <div class="space-y-1.5 pt-1 nav-group" data-nav-group="sec-4">
+            <a onclick="return toggleNavGroup(event, this)" href="five_prefixes.html" class="nav-group-toggle flex items-center gap-2.5 hover:text-yellow-300 transition tibetan-font tibetan-ui-scale"><span class="nav-chevron text-[10px] opacity-80">▶</span>
+              <span class="bg-blue-500 text-white text-[10px] w-4 h-4 rounded-sm flex items-center justify-center font-black">▶</span>
+              <span id="txt-mod-prefix">སྔོན་འཇུག</span>
+            </a>
+            <div class="pl-6 flex flex-col gap-1 text-yellow-200/90 text-sm nav-group-children hidden">
+              <a href="five_prefixes.html" class="flex items-center gap-2 hover:text-white transition tibetan-font tibetan-ui-scale">
+                <span class="w-1.5 h-1.5 bg-yellow-200/80 rounded-sm"></span>
+                <span id="txt-submod-prefix-1">སྔོན་འཇུག་ལྔ།</span>
+              </a>
+              <a href="prefix_with_vowel.html" class="flex items-center gap-2 hover:text-white transition tibetan-font tibetan-ui-scale">
+                <span class="w-1.5 h-1.5 bg-yellow-200/80 rounded-sm"></span>
+                <span id="txt-submod-prefix-2">སྔོན་འཇུག་དབྱངས་ལྡན།</span>
+              </a>
+              <a href="horizontal_affixes.html" class="flex items-center gap-2 hover:text-white transition tibetan-font tibetan-ui-scale">
+                <span class="w-1.5 h-1.5 bg-yellow-200/80 rounded-sm"></span>
+                <span id="txt-submod-prefix-3">འཇུག་པ་གསུམ་ལྡན་གྱི་མིང་།</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- SUBSCRIPTS (འདོགས་ཅན་བཞི།) -->
+          <div class="space-y-1.5 pt-1 nav-group" data-nav-group="sec-6">
+            <a onclick="return toggleNavGroup(event, this)" href="subscript.html" class="nav-group-toggle flex items-center gap-2.5 hover:text-yellow-300 transition tibetan-font tibetan-ui-scale"><span class="nav-chevron text-[10px] opacity-80">▶</span>
+              <span class="text-pink-500 text-xs">▼</span>
+              <span id="txt-mod-subscript">འདོགས་ཅན་བཞི།</span>
+            </a>
+            <div class="pl-6 flex flex-col gap-1 text-yellow-200/90 text-sm nav-group-children hidden">
+              <div class="space-y-1">
+                <a href="seven_ya_tags.html" class="flex items-center gap-2 hover:text-white transition tibetan-font tibetan-ui-scale">
+                  <span class="w-1.5 h-1.5 bg-yellow-200/80 rounded-sm"></span>
+                  <span id="txt-submod-sub-ya">ཡ་བཏགས།</span>
+                </a>
+                <div class="pl-4 flex flex-col gap-1 text-yellow-200/80 text-sm">
+                  <a href="seven_ya_tags.html" class="flex items-center gap-2 hover:text-white transition tibetan-font tibetan-ui-scale">
+                    <span class="w-1 h-1 bg-yellow-200/70 rounded-sm"></span>
+                    <span id="txt-submod-ya-1">ཡ་བཏགས་བདུན།</span>
+                  </a>
+<a href="ya_tag_with_vowel.html" class="flex items-center gap-2 hover:text-white transition tibetan-font tibetan-ui-scale">
+                    <span class="w-1 h-1 bg-yellow-200/70 rounded-sm"></span>
+                    <span id="txt-submod-ya-3">ཡ་བཏགས་ཞབས་ཀྱུ།</span>
+                  </a>
+                </div>
+              </div>
+              <div class="space-y-1">
+                <a href="fourteen_ra_tags.html" class="flex items-center gap-2 hover:text-white transition tibetan-font tibetan-ui-scale">
+                  <span class="w-1.5 h-1.5 bg-yellow-200/80 rounded-sm"></span>
+                  <span id="txt-submod-sub-ra">ར་བཏགས།</span>
+                </a>
+                <div class="pl-4 flex flex-col gap-1 text-yellow-200/80 text-sm">
+                  <a href="fourteen_ra_tags.html" class="flex items-center gap-2 hover:text-white transition tibetan-font tibetan-ui-scale">
+                    <span class="w-1 h-1 bg-yellow-200/70 rounded-sm"></span>
+                    <span id="txt-submod-ra-1">ར་བཏགས་བཅུ་བཞི།</span>
+                  </a>
+                  <a href="ra_tag_vocabulary_a.html" class="flex items-center gap-2 hover:text-white transition tibetan-font tibetan-ui-scale">
+                    <span class="w-1 h-1 bg-yellow-200/70 rounded-sm"></span>
+                    <span id="txt-submod-ra-2">ར་བཏགས་མིང་ཚིག ༼ཀ༽</span>
+                  </a>
+                  <a href="ra_tag_vocabulary_b.html" class="flex items-center gap-2 hover:text-white transition tibetan-font tibetan-ui-scale">
+                    <span class="w-1 h-1 bg-yellow-200/70 rounded-sm"></span>
+                    <span id="txt-submod-ra-3">ར་བཏགས་མིང་ཚིག ༼ཁ༽</span>
+                  </a>
+                  <a href="ra_tag_vocabulary_c.html" class="flex items-center gap-2 hover:text-white transition tibetan-font tibetan-ui-scale">
+                    <span class="w-1 h-1 bg-yellow-200/70 rounded-sm"></span>
+                    <span id="txt-submod-ra-4">ར་བཏགས་མིང་ཚིག ༼ག༽</span>
+                  </a>
+                </div>
+              </div>
+              <div class="space-y-1">
+                <a href="six_la_tags.html" class="flex items-center gap-2 hover:text-white transition tibetan-font tibetan-ui-scale">
+                  <span class="w-1.5 h-1.5 bg-yellow-200/80 rounded-sm"></span>
+                  <span id="txt-submod-sub-la">ལ་བཏགས།</span>
+                </a>
+                <div class="pl-4 flex flex-col gap-1 text-yellow-200/80 text-sm">
+                  <a href="six_la_tags.html" class="flex items-center gap-2 hover:text-white transition tibetan-font tibetan-ui-scale">
+                    <span class="w-1 h-1 bg-yellow-200/70 rounded-sm"></span>
+                    <span id="txt-submod-la-1">ལ་བཏགས་དྲུག</span>
+                  </a>
+<a href="la_tag_with_vowel.html" class="flex items-center gap-2 hover:text-white transition tibetan-font tibetan-ui-scale">
+                    <span class="w-1 h-1 bg-yellow-200/70 rounded-sm"></span>
+                    <span id="txt-submod-la-3">ལ་བཏགས་ཞབས་ཀྱུ།</span>
+                  </a>
+                </div>
+              </div>
+              <div class="space-y-1">
+                <a href="twelve_wa_tags.html" class="flex items-center gap-2 hover:text-white transition tibetan-font tibetan-ui-scale">
+                  <span class="w-1.5 h-1.5 bg-yellow-200/80 rounded-sm"></span>
+                  <span id="txt-submod-sub-wa">ཝ་ཟུར།</span>
+                </a>
+                <div class="pl-4 flex flex-col gap-1 text-yellow-200/80 text-sm">
+                  <a href="twelve_wa_tags.html" class="flex items-center gap-2 hover:text-white transition tibetan-font tibetan-ui-scale">
+                    <span class="w-1 h-1 bg-yellow-200/70 rounded-sm"></span>
+                    <span id="txt-submod-wa-1">ཝ་ཟུར་བཅུ་གཉིས།</span>
+                  </a>
+                  <a href="wa_tag_vocabulary.html" class="flex items-center gap-2 hover:text-white transition tibetan-font tibetan-ui-scale">
+                    <span class="w-1 h-1 bg-yellow-200/70 rounded-sm"></span>
+                    <span id="txt-submod-wa-2">ཝ་ཟུར་མིང་ཚིག</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
 
           <!-- SUPERSCRIPTS (མགོ་ཅན་གསུམ།) -->
-          <div class="space-y-1.5 pt-1">
-            <a href="superscript.html" class="flex items-center gap-2.5 hover:text-yellow-300 transition tibetan-font tibetan-ui-scale">
+          <div class="space-y-1.5 pt-1 nav-group" data-nav-group="sec-5">
+            <a onclick="return toggleNavGroup(event, this)" href="superscript.html" class="nav-group-toggle flex items-center gap-2.5 hover:text-yellow-300 transition tibetan-font tibetan-ui-scale"><span class="nav-chevron text-[10px] opacity-80">▶</span>
               <span class="text-pink-500 text-xs">▲</span>
               <span id="txt-mod-superscript">མགོ་ཅན་གསུམ།</span>
             </a>
-            <div class="pl-6 flex flex-col gap-1 text-yellow-200/90 text-sm">
+            <div class="pl-6 flex flex-col gap-1 text-yellow-200/90 text-sm nav-group-children hidden">
               <a href="superscript.html?tab=ra" class="flex items-center gap-2 hover:text-white transition tibetan-font tibetan-ui-scale">
                 <span class="w-1.5 h-1.5 bg-yellow-200/80 rounded-sm"></span>
                 <span id="txt-submod-super-ra">ར་མགོ།</span>
@@ -635,32 +885,6 @@
               <a href="superscript.html?tab=sa" class="flex items-center gap-2 hover:text-white transition tibetan-font tibetan-ui-scale">
                 <span class="w-1.5 h-1.5 bg-yellow-200/80 rounded-sm"></span>
                 <span id="txt-submod-super-sa">ས་མགོ།</span>
-              </a>
-            </div>
-          </div>
-
-          <!-- SUBSCRIPTS (འདོགས་ཅན་བཞི།) -->
-          <div class="space-y-1.5 pt-1">
-            <a href="subscript.html" class="flex items-center gap-2.5 hover:text-yellow-300 transition tibetan-font tibetan-ui-scale">
-              <span class="text-pink-500 text-xs">▼</span>
-              <span id="txt-mod-subscript">འདོགས་ཅན་བཞི།</span>
-            </a>
-            <div class="pl-6 flex flex-col gap-1 text-yellow-200/90 text-sm">
-              <a href="subscript.html?tab=ya" class="flex items-center gap-2 hover:text-white transition tibetan-font tibetan-ui-scale">
-                <span class="w-1.5 h-1.5 bg-yellow-200/80 rounded-sm"></span>
-                <span id="txt-submod-sub-ya">ཡ་ཏགས།</span>
-              </a>
-              <a href="subscript.html?tab=ra" class="flex items-center gap-2 hover:text-white transition tibetan-font tibetan-ui-scale">
-                <span class="w-1.5 h-1.5 bg-yellow-200/80 rounded-sm"></span>
-                <span id="txt-submod-sub-ra">ར་ཏགས།</span>
-              </a>
-              <a href="subscript.html?tab=la" class="flex items-center gap-2 hover:text-white transition tibetan-font tibetan-ui-scale">
-                <span class="w-1.5 h-1.5 bg-yellow-200/80 rounded-sm"></span>
-                <span id="txt-submod-sub-la">ལ་ཏགས།</span>
-              </a>
-              <a href="subscript.html?tab=wa" class="flex items-center gap-2 hover:text-white transition tibetan-font tibetan-ui-scale">
-                <span class="w-1.5 h-1.5 bg-yellow-200/80 rounded-sm"></span>
-                <span id="txt-submod-sub-wa">ཝ་ཟུར།</span>
               </a>
             </div>
           </div>
@@ -716,27 +940,48 @@
         navSing: "Let's Sing",
         navDrawing: "Magic Pen",
         modulesHeader: "Navigation Modules",
-        modMulti: "Multiconsonant Vocab",
+        modConsonants: "Consonants",
+        submodConsonant30: "30 Consonants",
+        submodMultiA: "Multi Consonant Vocab (A)",
+        submodMultiB: "Multi Consonant Vocab (B)",
         modVowelsRoot: "Four Vowels",
         submodVowel1: "Vowel Reading Practice",
         submodVowel2: "Single Consonant with Vowel",
-        submodVowel3: "Multi Consonant with Vowel",
+        submodVowel3a: "Multi Consonant with Vowel ༼ཀ༽",
+        submodVowel3b: "Multi Consonant with Vowel ༼ཁ༽",
         modSuffix: "Suffixes (Rjes-jug)",
         submodSuffix1: "Ten Suffixes",
         submodSuffix2: "Suffix ག་ to བ་",
         submodSuffix3: "Suffix མ་ to ས",
         submodSuffix4: "Multi Consonant Suffix with Vowel",
         modSubsuffix: "Second Suffix (Yang-jug)",
+        submodSubsuffix1: "Two Second Suffixes",
+        submodSubsuffix2: "Second Suffix with Vowel",
         modPrefix: "Prefixes (Sngon-jug)",
+        submodPrefix1: "Five Prefixes",
+        submodPrefix2: "Prefix with Vowel",
+        submodPrefix3: "Horizontal Affixes",
         modSuper: "Three Superscripts",
         submodSuperRa: "Ra-mgo",
         submodSuperLa: "La-mgo",
         submodSuperSa: "Sa-mgo",
         modSubscript: "Four Subscripts",
         submodSubYa: "Ya-tags",
+        submodYa1: "Seven Ya-tags",
+        submodYa2: "Ya-tag Vocabulary",
+        submodYa3: "Ya-tag with Vowel",
         submodSubRa: "Ra-tags",
+        submodRa1: "Fourteen Ra-tags",
+        submodRa2: "Ra-tag Vocabulary ༼ཀ༽",
+        submodRa3: "Ra-tag Vocabulary ༼ཁ༽",
+        submodRa4: "Ra-tag Vocabulary ༼ག༽",
         submodSubLa: "La-tags",
+        submodLa1: "Six La-tags",
+        submodLa2: "La-tag Vocabulary",
+        submodLa3: "La-tag with Vowel",
         submodSubWa: "Wa-zur",
+        submodWa1: "Twelve Wa-tags",
+        submodWa2: "Wa-tag Vocabulary",
         mascotName: "Tashi the Wild Yak",
         mascotBadge: "Guide",
         mascotDefault: "Welcome! Explore all consonants with real audio recordings and selected textbook illustrations!",
@@ -811,27 +1056,48 @@
         navSing: "གླུ་དབྱངས་ལེན།",
         navDrawing: "ཡིག་གཟུགས་སྦྱོང་།",
         modulesHeader: "ནང་དོན་གཞན་ཁག་ལ་གཟིགས།",
-        modMulti: "གསལ་བྱེད་གཉིས་ལྡན་གྱི་མིང་ཚིག",
+        modConsonants: "གསལ་བྱེད།",
+        submodConsonant30: "གསལ་བྱེད་སུམ་ཅུ།",
+        submodMultiA: "གསལ་བྱེད་གཉིས་ལྡན་གྱི་མིང་ཚིག ༼ཀ༽",
+        submodMultiB: "གསལ་བྱེད་གཉིས་ལྡན་གྱི་མིང་ཚིག ༼ཁ༽",
         modVowelsRoot: "དབྱངས་བཞི།",
         submodVowel1: "དབྱངས་བཞིའི་ཀློག་སྟངས།",
         submodVowel2: "གསལ་བྱེད་རྐྱང་པ་དབྱངས་ལྡན།",
-        submodVowel3: "གསལ་བྱེད་གཉིས་འདུས་དབྱངས་ལྡན།",
+        submodVowel3a: "གསལ་བྱེད་གཉིས་འདུས་དབྱངས་ལྡན། ༼ཀ༽",
+        submodVowel3b: "གསལ་བྱེད་གཉིས་འདུས་དབྱངས་ལྡན། ༼ཁ༽",
         modSuffix: "རྗེས་འཇུག",
         submodSuffix1: "རྗེས་འཇུག་བཅུ།",
         submodSuffix2: "རྗེས་འཇུག་ག་ནས་བ་བར།",
         submodSuffix3: "རྗེས་འཇུག་མ་ནས་ས་བར།",
         submodSuffix4: "རྗེས་འཇུག་དང་དབྱངས་ལྡན་མིང་ཚིག",
         modSubsuffix: "ཡང་འཇུག",
+        submodSubsuffix1: "ཡང་འཇུག་གཉིས།",
+        submodSubsuffix2: "ཡང་འཇུག་དབྱངས་ལྡན།",
         modPrefix: "སྔོན་འཇུག",
+        submodPrefix1: "སྔོན་འཇུག་ལྔ།",
+        submodPrefix2: "སྔོན་འཇུག་དབྱངས་ལྡན།",
+        submodPrefix3: "འཇུག་པ་གསུམ་ལྡན་གྱི་མིང་།",
         modSuper: "མགོ་ཅན་གསུམ།",
         submodSuperRa: "ར་མགོ།",
         submodSuperLa: "ལ་མགོ།",
         submodSuperSa: "ས་མགོ།",
         modSubscript: "འདོགས་ཅན་བཞི།",
-        submodSubYa: "ཡ་ཏགས།",
-        submodSubRa: "ར་ཏགས།",
-        submodSubLa: "ལ་ཏགས།",
+        submodSubYa: "ཡ་བཏགས།",
+        submodYa1: "ཡ་བཏགས་བདུན།",
+        submodYa2: "ཡ་བཏགས་མིང་ཚིག",
+        submodYa3: "ཡ་བཏགས་ཞབས་ཀྱུ།",
+        submodSubRa: "ར་བཏགས།",
+        submodRa1: "ར་བཏགས་བཅུ་བཞི།",
+        submodRa2: "ར་བཏགས་མིང་ཚིག ༼ཀ༽",
+        submodRa3: "ར་བཏགས་མིང་ཚིག ༼ཁ༽",
+        submodRa4: "ར་བཏགས་མིང་ཚིག ༼ག༽",
+        submodSubLa: "ལ་བཏགས།",
+        submodLa1: "ལ་བཏགས་དྲུག",
+        submodLa2: "ལ་བཏགས་མིང་ཚིག",
+        submodLa3: "ལ་བཏགས་ཞབས་ཀྱུ།",
         submodSubWa: "ཝ་ཟུར།",
+        submodWa1: "ཝ་ཟུར་བཅུ་གཉིས།",
+        submodWa2: "ཝ་ཟུར་མིང་ཚིག",
         mascotName: "ང་བོད་པ་ཡིན། ང་བོད་ཡིག་ལ་དགའ།",
         mascotBadge: "",
         mascotDefault: "ཁྱེད་ཉིད་ཕེབས་པར་དགའ་བསུ་ཞུ། ང་ཚོས་མཉམ་དུ་བོད་ཡིག་སློབ་སྦྱོང་བྱེད།",
@@ -895,112 +1161,139 @@
       }
     };
 
+    
+    function setText(id, value) {
+      const el = document.getElementById(id);
+      if (el && value !== undefined && value !== null) el.innerText = value;
+    }
+
     function updateLanguageUI() {
       const t = TRANSLATIONS[currentLang];
       document.documentElement.lang = currentLang;
 
-      document.getElementById('txt-app-brand').innerText = t.bodYig;
-      document.getElementById('txt-app-title').innerText = t.appTitle;
-      document.getElementById('txt-app-subtitle').innerText = t.appSubtitle;
-      document.getElementById('txt-nav-header').innerText = t.navHeader;
-      document.getElementById('txt-nav-grid').innerText = t.navGrid;
-      document.getElementById('txt-nav-flashcards').innerText = t.navFlashcards;
-      document.getElementById('txt-nav-quiz').innerText = t.navQuiz;
-      document.getElementById('txt-nav-dragdrop').innerText = t.navDragdrop;
-      document.getElementById('txt-nav-searchtree').innerText = t.navSearchtree;
-      document.getElementById('txt-nav-sing').innerText = t.navSing;
-      document.getElementById('txt-nav-drawing').innerText = t.navDrawing;
-      document.getElementById('txt-mascot-name').innerText = t.mascotName;
-      document.getElementById('txt-mascot-badge').innerText = t.mascotBadge;
+      setText('txt-app-brand', t.bodYig)
+      setText('txt-app-title', t.appTitle)
+      setText('txt-app-subtitle', t.appSubtitle)
+      setText('txt-nav-header', t.navHeader)
+      setText('txt-nav-grid', t.navGrid)
+      setText('txt-nav-flashcards', t.navFlashcards)
+      setText('txt-nav-quiz', t.navQuiz)
+      setText('txt-nav-dragdrop', t.navDragdrop)
+      setText('txt-nav-searchtree', t.navSearchtree)
+      setText('txt-nav-sing', t.navSing)
+      setText('txt-nav-drawing', t.navDrawing)
+      setText('txt-mascot-name', t.mascotName)
+      setText('txt-mascot-badge', t.mascotBadge)
       
-      document.getElementById('txt-grid-layout-label').innerText = t.gridLayoutLabel;
-      document.getElementById('txt-grid-layout-val').innerText = t.gridLayoutVal;
-      document.getElementById('txt-grid-tag').innerText = t.gridTag;
+      setText('txt-grid-layout-label', t.gridLayoutLabel)
+      setText('txt-grid-layout-val', t.gridLayoutVal)
+      setText('txt-grid-tag', t.gridTag)
 
-      document.getElementById('txt-flash-title').innerText = t.flashTitle;
-      document.getElementById('txt-flash-desc').innerText = t.flashDesc;
-      document.getElementById('txt-flash-sound').innerText = t.flashSound;
-      document.getElementById('txt-flash-practice').innerText = t.flashPractice;
-      document.getElementById('txt-btn-prev').innerText = t.btnPrev;
-      document.getElementById('txt-btn-next').innerText = t.btnNext;
+      setText('txt-flash-title', t.flashTitle)
+      setText('txt-flash-desc', t.flashDesc)
+      setText('txt-flash-sound', t.flashSound)
+      setText('txt-flash-practice', t.flashPractice)
+      setText('txt-btn-prev', t.btnPrev)
+      setText('txt-btn-next', t.btnNext)
 
-      document.getElementById('txt-quiz-header').innerText = t.quizHeader;
-      document.getElementById('txt-quiz-score-lbl').innerText = t.quizScoreLbl;
-      document.getElementById('txt-quiz-instruction').innerText = t.quizInstruction;
-      document.getElementById('txt-quiz-chances-lbl').innerText = t.quizChancesLbl;
-      document.getElementById('txt-quiz-replay').innerText = t.quizReplay;
-      document.getElementById('txt-quiz-completed-title').innerText = t.quizCompletedTitle;
-      document.getElementById('txt-quiz-completed-desc').innerText = t.quizCompletedDesc;
-      document.getElementById('txt-quiz-final-lbl').innerText = t.quizFinalLbl;
-      document.getElementById('txt-quiz-play-again').innerText = t.quizPlayAgain;
+      setText('txt-quiz-header', t.quizHeader)
+      setText('txt-quiz-score-lbl', t.quizScoreLbl)
+      setText('txt-quiz-instruction', t.quizInstruction)
+      setText('txt-quiz-chances-lbl', t.quizChancesLbl)
+      setText('txt-quiz-replay', t.quizReplay)
+      setText('txt-quiz-completed-title', t.quizCompletedTitle)
+      setText('txt-quiz-completed-desc', t.quizCompletedDesc)
+      setText('txt-quiz-final-lbl', t.quizFinalLbl)
+      setText('txt-quiz-play-again', t.quizPlayAgain)
 
-      document.getElementById('txt-dd-header').innerText = t.ddHeader;
-      document.getElementById('txt-dd-score-lbl').innerText = t.ddScoreLbl;
-      document.getElementById('txt-dd-instruction').innerText = t.ddInstruction;
-      document.getElementById('txt-dd-chances-lbl').innerText = t.ddChancesLbl;
-      document.getElementById('txt-dd-drag-hint').innerText = t.ddDragHint;
-      document.getElementById('txt-dd-completed-title').innerText = t.ddCompletedTitle;
-      document.getElementById('txt-dd-completed-desc').innerText = t.ddCompletedDesc;
-      document.getElementById('txt-dd-final-lbl').innerText = t.ddFinalLbl;
-      document.getElementById('txt-dd-play-again').innerText = t.ddPlayAgain;
+      setText('txt-dd-header', t.ddHeader)
+      setText('txt-dd-score-lbl', t.ddScoreLbl)
+      setText('txt-dd-instruction', t.ddInstruction)
+      setText('txt-dd-chances-lbl', t.ddChancesLbl)
+      setText('txt-dd-drag-hint', t.ddDragHint)
+      setText('txt-dd-completed-title', t.ddCompletedTitle)
+      setText('txt-dd-completed-desc', t.ddCompletedDesc)
+      setText('txt-dd-final-lbl', t.ddFinalLbl)
+      setText('txt-dd-play-again', t.ddPlayAgain)
 
-      document.getElementById('txt-st-header').innerText = t.stHeader;
-      document.getElementById('txt-st-score-lbl').innerText = t.stScoreLbl;
-      document.getElementById('txt-st-instruction').innerText = t.stInstruction;
-      document.getElementById('txt-st-play-sound').innerText = t.stPlaySound;
-      document.getElementById('txt-st-chances-lbl').innerText = t.stChancesLbl;
-      document.getElementById('txt-st-tip').innerText = t.stTip;
-      document.getElementById('txt-st-completed-title').innerText = t.stCompletedTitle;
-      document.getElementById('txt-st-completed-desc').innerText = t.stCompletedDesc;
-      document.getElementById('txt-st-final-lbl').innerText = t.stFinalLbl;
-      document.getElementById('txt-st-play-again').innerText = t.stPlayAgain;
+      setText('txt-st-header', t.stHeader)
+      setText('txt-st-score-lbl', t.stScoreLbl)
+      setText('txt-st-instruction', t.stInstruction)
+      setText('txt-st-play-sound', t.stPlaySound)
+      setText('txt-st-chances-lbl', t.stChancesLbl)
+      setText('txt-st-tip', t.stTip)
+      setText('txt-st-completed-title', t.stCompletedTitle)
+      setText('txt-st-completed-desc', t.stCompletedDesc)
+      setText('txt-st-final-lbl', t.stFinalLbl)
+      setText('txt-st-play-again', t.stPlayAgain)
 
-      document.getElementById('txt-sing-title').innerText = t.singTitle;
-      document.getElementById('txt-sing-desc').innerText = t.singDesc;
+      setText('txt-sing-title', t.singTitle)
+      setText('txt-sing-desc', t.singDesc)
 
-      document.getElementById('txt-draw-header').innerText = t.drawHeader;
-      document.getElementById('txt-draw-subtitle').innerText = t.drawSubtitle;
-      document.getElementById('txt-draw-prev').innerText = t.drawPrev;
-      document.getElementById('txt-draw-next').innerText = t.drawNext;
-      document.getElementById('txt-tools-lbl').innerText = t.toolsLbl;
-      document.getElementById('txt-pen').innerText = t.pen;
-      document.getElementById('txt-marker').innerText = t.marker;
-      document.getElementById('txt-glow').innerText = t.glow;
-      document.getElementById('txt-eraser').innerText = t.eraser;
-      document.getElementById('txt-colors-lbl').innerText = t.colorsLbl;
-      document.getElementById('txt-size-lbl').innerText = t.sizeLbl;
-      document.getElementById('txt-clear').innerText = t.clear;
-      document.getElementById('txt-canvas-tip').innerText = t.canvasTip;
-      document.getElementById('txt-canvas-sound').innerText = t.canvasSound;
+      setText('txt-draw-header', t.drawHeader)
+      setText('txt-draw-subtitle', t.drawSubtitle)
+      setText('txt-draw-prev', t.drawPrev)
+      setText('txt-draw-next', t.drawNext)
+      setText('txt-tools-lbl', t.toolsLbl)
+      setText('txt-pen', t.pen)
+      setText('txt-marker', t.marker)
+      setText('txt-glow', t.glow)
+      setText('txt-eraser', t.eraser)
+      setText('txt-colors-lbl', t.colorsLbl)
+      setText('txt-size-lbl', t.sizeLbl)
+      setText('txt-clear', t.clear)
+      setText('txt-canvas-tip', t.canvasTip)
+      setText('txt-canvas-sound', t.canvasSound)
 
-      document.getElementById('txt-modal-sound').innerText = t.modalSound;
-      document.getElementById('modal-badge').innerText = t.modalBadge;
-      document.getElementById('txt-footer').innerText = t.footer;
+      setText('txt-modal-sound', t.modalSound)
+      setText('modal-badge', t.modalBadge)
+      setText('txt-footer', t.footer)
 
-      document.getElementById('txt-modules-header').innerText = t.modulesHeader;
-      document.getElementById('txt-mod-multi').innerText = t.modMulti;
-      document.getElementById('txt-mod-vowels-root').innerText = t.modVowelsRoot;
-      document.getElementById('txt-submod-vowel-1').innerText = t.submodVowel1;
-      document.getElementById('txt-submod-vowel-2').innerText = t.submodVowel2;
-      document.getElementById('txt-submod-vowel-3').innerText = t.submodVowel3;
-      document.getElementById('txt-mod-suffix').innerText = t.modSuffix;
-      if (document.getElementById('txt-submod-suffix-1')) document.getElementById('txt-submod-suffix-1').innerText = t.submodSuffix1;
-      if (document.getElementById('txt-submod-suffix-2')) document.getElementById('txt-submod-suffix-2').innerText = t.submodSuffix2;
-      if (document.getElementById('txt-submod-suffix-3')) document.getElementById('txt-submod-suffix-3').innerText = t.submodSuffix3;
-      if (document.getElementById('txt-submod-suffix-4')) document.getElementById('txt-submod-suffix-4').innerText = t.submodSuffix4;
-      document.getElementById('txt-mod-subsuffix').innerText = t.modSubsuffix;
-      document.getElementById('txt-mod-prefix').innerText = t.modPrefix;
-      if (document.getElementById('txt-mod-superscript')) document.getElementById('txt-mod-superscript').innerText = t.modSuper;
-      if (document.getElementById('txt-submod-super-ra')) document.getElementById('txt-submod-super-ra').innerText = t.submodSuperRa;
-      if (document.getElementById('txt-submod-super-la')) document.getElementById('txt-submod-super-la').innerText = t.submodSuperLa;
-      if (document.getElementById('txt-submod-super-sa')) document.getElementById('txt-submod-super-sa').innerText = t.submodSuperSa;
-      if (document.getElementById('txt-mod-subscript')) document.getElementById('txt-mod-subscript').innerText = t.modSubscript;
-      if (document.getElementById('txt-submod-sub-ya')) document.getElementById('txt-submod-sub-ya').innerText = t.submodSubYa;
-      if (document.getElementById('txt-submod-sub-ra')) document.getElementById('txt-submod-sub-ra').innerText = t.submodSubRa;
-      if (document.getElementById('txt-submod-sub-la')) document.getElementById('txt-submod-sub-la').innerText = t.submodSubLa;
-      if (document.getElementById('txt-submod-sub-wa')) document.getElementById('txt-submod-sub-wa').innerText = t.submodSubWa;
+      setText('txt-modules-header', t.modulesHeader)
+      setText('txt-mod-consonants', t.modConsonants)
+      setText('txt-submod-consonant-30', t.submodConsonant30)
+      setText('txt-submod-multi-a', t.submodMultiA)
+      setText('txt-submod-multi-b', t.submodMultiB)
+      setText('txt-mod-vowels-root', t.modVowelsRoot)
+      setText('txt-submod-vowel-1', t.submodVowel1)
+      setText('txt-submod-vowel-2', t.submodVowel2)
+      if (document.getElementById('txt-submod-vowel-3a')) setText('txt-submod-vowel-3a', t.submodVowel3a)
+      if (document.getElementById('txt-submod-vowel-3b')) setText('txt-submod-vowel-3b', t.submodVowel3b)
+      setText('txt-mod-suffix', t.modSuffix)
+      if (document.getElementById('txt-submod-suffix-1')) setText('txt-submod-suffix-1', t.submodSuffix1)
+      if (document.getElementById('txt-submod-suffix-2')) setText('txt-submod-suffix-2', t.submodSuffix2)
+      if (document.getElementById('txt-submod-suffix-3')) setText('txt-submod-suffix-3', t.submodSuffix3)
+      if (document.getElementById('txt-submod-suffix-4')) setText('txt-submod-suffix-4', t.submodSuffix4)
+      setText('txt-mod-subsuffix', t.modSubsuffix)
+      if (document.getElementById('txt-submod-subsuffix-1')) setText('txt-submod-subsuffix-1', t.submodSubsuffix1 || 'Two Second Suffixes')
+      if (document.getElementById('txt-submod-subsuffix-2')) setText('txt-submod-subsuffix-2', t.submodSubsuffix2 || 'Second Suffix with Vowel')
+      setText('txt-mod-prefix', t.modPrefix)
+      if (document.getElementById('txt-submod-prefix-1')) setText('txt-submod-prefix-1', t.submodPrefix1 || 'Five Prefixes')
+      if (document.getElementById('txt-submod-prefix-2')) setText('txt-submod-prefix-2', t.submodPrefix2 || 'Prefix with Vowel')
+      if (document.getElementById('txt-submod-prefix-3')) setText('txt-submod-prefix-3', t.submodPrefix3 || 'Horizontal Affixes')
+      if (document.getElementById('txt-mod-superscript')) setText('txt-mod-superscript', t.modSuper)
+      if (document.getElementById('txt-submod-super-ra')) setText('txt-submod-super-ra', t.submodSuperRa)
+      if (document.getElementById('txt-submod-super-la')) setText('txt-submod-super-la', t.submodSuperLa)
+      if (document.getElementById('txt-submod-super-sa')) setText('txt-submod-super-sa', t.submodSuperSa)
+      if (document.getElementById('txt-mod-subscript')) setText('txt-mod-subscript', t.modSubscript)
+      if (document.getElementById('txt-submod-sub-ya')) setText('txt-submod-sub-ya', t.submodSubYa)
+      if (document.getElementById('txt-submod-ya-1')) setText('txt-submod-ya-1', t.submodYa1 || 'Seven Ya-tags')
+      if (document.getElementById('txt-submod-ya-2')) setText('txt-submod-ya-2', t.submodYa2 || 'Ya-tag Vocabulary')
+      if (document.getElementById('txt-submod-ya-3')) setText('txt-submod-ya-3', t.submodYa3 || 'Ya-tag with Vowel')
+      if (document.getElementById('txt-submod-sub-ra')) setText('txt-submod-sub-ra', t.submodSubRa)
+      if (document.getElementById('txt-submod-ra-1')) setText('txt-submod-ra-1', t.submodRa1 || 'Fourteen Ra-tags')
+      if (document.getElementById('txt-submod-ra-2')) setText('txt-submod-ra-2', t.submodRa2 || 'Ra-tag Vocabulary ༼ཀ༽')
+      if (document.getElementById('txt-submod-ra-3')) setText('txt-submod-ra-3', t.submodRa3 || 'Ra-tag Vocabulary ༼ཁ༽')
+      if (document.getElementById('txt-submod-ra-4')) setText('txt-submod-ra-4', t.submodRa4 || 'Ra-tag Vocabulary ༼ག༽')
+      if (document.getElementById('txt-submod-sub-la')) setText('txt-submod-sub-la', t.submodSubLa)
+      if (document.getElementById('txt-submod-la-1')) setText('txt-submod-la-1', t.submodLa1 || 'Six La-tags')
+      if (document.getElementById('txt-submod-la-2')) setText('txt-submod-la-2', t.submodLa2 || 'La-tag Vocabulary')
+      if (document.getElementById('txt-submod-la-3')) setText('txt-submod-la-3', t.submodLa3 || 'La-tag with Vowel')
+      if (document.getElementById('txt-submod-sub-wa')) setText('txt-submod-sub-wa', t.submodSubWa)
+      if (document.getElementById('txt-submod-wa-1')) setText('txt-submod-wa-1', t.submodWa1 || 'Twelve Wa-tags')
+      if (document.getElementById('txt-submod-wa-2')) setText('txt-submod-wa-2', t.submodWa2 || 'Wa-tag Vocabulary')
 
-      document.getElementById('lang-btn-text').innerText = currentLang === 'en' ? 'བོད་ཡིག' : 'English';
+      setText('lang-btn-text', currentLang === 'en' ? 'བོད་ཡིག' : 'English')
       mascotSpeak(t.mascotDefault);
       renderGrid();
     }
@@ -1172,7 +1465,7 @@
 
     function addStars(num) {
       starCount += num;
-      document.getElementById('star-count').innerText = starCount;
+      setText('star-count', starCount)
     }
 
     function switchTab(tab) {
@@ -1217,6 +1510,7 @@
 
     function renderGrid() {
       const container = document.getElementById('grid-container');
+      if (!container) return;
       container.innerHTML = '';
       const rowList = ROW_NAMES[currentLang];
 
@@ -1243,7 +1537,7 @@
 
     function createLetterCard(item) {
       const card = document.createElement('div');
-      card.className = "bg-amber-50/60 border-2 border-amber-200 hover:border-yellow-400 rounded-2xl p-2 sm:p-3 shadow-sm card-bounce flex flex-col items-center justify-between gap-1.5 sm:gap-2 cursor-pointer relative min-h-[140px] sm:min-h-[180px]";
+      card.className = "bg-amber-50/60 border-2 border-amber-200 hover:border-yellow-400 rounded-2xl p-2 sm:p-3 shadow-sm card-bounce flex flex-col items-center justify-between gap-1.5 sm:gap-2 cursor-pointer relative min-h-[140px] sm:min-h-[150px]";
       
       card.onclick = () => {
         playSound(item.id);
@@ -1255,7 +1549,7 @@
 
       card.innerHTML = `
         <div class="flex-1 flex flex-col items-center justify-center w-full my-auto">
-          <span class="tibetan-font text-5xl sm:text-6xl font-bold text-red-900 select-none leading-none">${item.char}</span>
+          <span class="tibetan-font grid-char font-bold text-red-900 select-none leading-none">${item.char}</span>
           ${imgHtml}
         </div>
         <div class="flex items-center gap-1 w-full pt-1">
@@ -1272,8 +1566,8 @@
 
     function updateFlashcardView() {
       const item = TIBETAN_LETTERS[currentFlashIndex];
-      document.getElementById('flash-index-badge').innerText = `${currentFlashIndex + 1} / 30`;
-      document.getElementById('flash-character').innerText = item.char;
+      setText('flash-index-badge', `${currentFlashIndex + 1} / 30`)
+      setText('flash-character', item.char)
 
       const flashImg = document.getElementById('flash-image');
       if (item.imgUrl) {
@@ -1305,7 +1599,7 @@
       quizScore = 0;
       quizCurrentQuestion = 0;
       quizRemainingPool = [...TIBETAN_LETTERS].sort(() => Math.random() - 0.5);
-      document.getElementById('quiz-score').innerText = '0';
+      setText('quiz-score', '0')
       document.getElementById('quiz-active-card').classList.remove('hidden');
       document.getElementById('quiz-completed-card').classList.add('hidden');
       nextQuizQuestion();
@@ -1321,8 +1615,8 @@
       quizChancesLeft = 2;
       quizAnswered = false;
 
-      document.getElementById('quiz-progress-badge').innerText = `${currentLang === 'en' ? 'Question' : 'དྲི་བ།'} ${quizCurrentQuestion} / ${quizTotalQuestions}`;
-      document.getElementById('quiz-chances').innerText = quizChancesLeft;
+      setText('quiz-progress-badge', `${currentLang === 'en' ? 'Question' : 'དྲི་བ།'} ${quizCurrentQuestion} / ${quizTotalQuestions}`)
+      setText('quiz-chances', quizChancesLeft)
 
       quizTarget = quizRemainingPool.pop();
 
@@ -1374,7 +1668,7 @@
         const earnedStars = (quizChancesLeft === 2) ? 5 : 2;
         quizScore += 5;
         addStars(earnedStars);
-        document.getElementById('quiz-score').innerText = quizScore;
+        setText('quiz-score', quizScore)
 
         try { confetti({ particleCount: 40, spread: 50, origin: { y: 0.7 } }); } catch(e) {}
 
@@ -1383,7 +1677,7 @@
         }, 1100);
       } else {
         quizChancesLeft--;
-        document.getElementById('quiz-chances').innerText = quizChancesLeft;
+        setText('quiz-chances', quizChancesLeft)
         buttonElem.classList.add('bg-red-100', 'border-red-400');
 
         if (quizChancesLeft <= 0) {
@@ -1402,8 +1696,8 @@
       const totalPossible = quizTotalQuestions * 5;
       const accuracy = Math.round((quizScore / totalPossible) * 100);
 
-      document.getElementById('quiz-final-score').innerText = `${quizScore} / ${totalPossible}`;
-      document.getElementById('quiz-accuracy-text').innerText = `${currentLang === 'en' ? 'Accuracy' : 'དག་ཚད།'}: ${accuracy}%`;
+      setText('quiz-final-score', `${quizScore} / ${totalPossible}`)
+      setText('quiz-accuracy-text', `${currentLang === 'en' ? 'Accuracy' : 'དག་ཚད།'}: ${accuracy}%`)
 
       try { confetti({ particleCount: 120, spread: 80, origin: { y: 0.6 } }); } catch(e) {}
     }
@@ -1413,7 +1707,7 @@
       ddScore = 0;
       ddCurrentQuestion = 0;
       ddRemainingPool = [...IMAGE_LETTERS].sort(() => Math.random() - 0.5);
-      document.getElementById('dd-score').innerText = '0';
+      setText('dd-score', '0')
       document.getElementById('dd-active-card').classList.remove('hidden');
       document.getElementById('dd-completed-card').classList.add('hidden');
       nextDragDropQuestion();
@@ -1430,8 +1724,8 @@
       ddAnswered = false;
       ddSelectedMobile = false;
 
-      document.getElementById('dd-progress-badge').innerText = `${currentLang === 'en' ? 'Question' : 'དྲི་བ།'} ${ddCurrentQuestion} / ${ddTotalQuestions}`;
-      document.getElementById('dd-chances').innerText = ddChancesLeft;
+      setText('dd-progress-badge', `${currentLang === 'en' ? 'Question' : 'དྲི་བ།'} ${ddCurrentQuestion} / ${ddTotalQuestions}`)
+      setText('dd-chances', ddChancesLeft)
 
       ddTarget = ddRemainingPool.pop();
       document.getElementById('dd-target-img').src = ddTarget.imgUrl;
@@ -1521,7 +1815,7 @@
         
         ddScore += earnedPoints;
         addStars(earnedStars);
-        document.getElementById('dd-score').innerText = ddScore;
+        setText('dd-score', ddScore)
 
         try { confetti({ particleCount: 50, spread: 60, origin: { y: 0.7 } }); } catch(e) {}
 
@@ -1531,7 +1825,7 @@
 
       } else {
         ddChancesLeft--;
-        document.getElementById('dd-chances').innerText = ddChancesLeft;
+        setText('dd-chances', ddChancesLeft)
         dropBox.classList.add('bg-red-100', 'border-red-400');
 
         if (ddChancesLeft <= 0) {
@@ -1550,7 +1844,7 @@
     function finishDragDropQuiz() {
       document.getElementById('dd-active-card').classList.add('hidden');
       document.getElementById('dd-completed-card').classList.remove('hidden');
-      document.getElementById('dd-final-score').innerText = `${ddScore} / ${ddTotalQuestions * 10}`;
+      setText('dd-final-score', `${ddScore} / ${ddTotalQuestions * 10}`)
 
       try { confetti({ particleCount: 120, spread: 80, origin: { y: 0.6 } }); } catch(e) {}
     }
@@ -1559,7 +1853,7 @@
       stScore = 0;
       stCurrentQuestion = 0;
       stRemainingPool = [...TIBETAN_LETTERS].sort(() => Math.random() - 0.5);
-      document.getElementById('st-score').innerText = '0';
+      setText('st-score', '0')
       document.getElementById('st-active-card').classList.remove('hidden');
       document.getElementById('st-completed-card').classList.add('hidden');
       
@@ -1604,8 +1898,8 @@
       stChancesLeft = 2;
       stAnswered = false;
 
-      document.getElementById('st-progress-badge').innerText = `${currentLang === 'en' ? 'Question' : 'དྲི་བ།'} ${stCurrentQuestion} / ${stTotalQuestions}`;
-      document.getElementById('st-chances').innerText = stChancesLeft;
+      setText('st-progress-badge', `${currentLang === 'en' ? 'Question' : 'དྲི་བ།'} ${stCurrentQuestion} / ${stTotalQuestions}`)
+      setText('st-chances', stChancesLeft)
 
       stTarget = stRemainingPool.pop();
       playSearchTreeTargetAudio();
@@ -1629,7 +1923,7 @@
 
         stScore += earnedPoints;
         addStars(earnedStars);
-        document.getElementById('st-score').innerText = stScore;
+        setText('st-score', stScore)
 
         try { confetti({ particleCount: 50, spread: 60, origin: { y: 0.7 } }); } catch(e) {}
 
@@ -1639,7 +1933,7 @@
 
       } else {
         stChancesLeft--;
-        document.getElementById('st-chances').innerText = stChancesLeft;
+        setText('st-chances', stChancesLeft)
         groupElem.classList.add('apple-wrong');
 
         if (stChancesLeft <= 0) {
@@ -1659,7 +1953,7 @@
     function finishSearchTreeQuiz() {
       document.getElementById('st-active-card').classList.add('hidden');
       document.getElementById('st-completed-card').classList.remove('hidden');
-      document.getElementById('st-final-score').innerText = `${stScore} / ${stTotalQuestions * 10}`;
+      setText('st-final-score', `${stScore} / ${stTotalQuestions * 10}`)
 
       try { confetti({ particleCount: 120, spread: 80, origin: { y: 0.6 } }); } catch(e) {}
     }
@@ -1668,6 +1962,18 @@
     let isDrawing = false;
     let penColor = '#ef4444';
     let penTool = 'pen';
+
+    
+    let guideFontSizePx = 180;
+    function changeGuideFontSize(delta) {
+      guideFontSizePx = Math.max(60, Math.min(320, guideFontSizePx + delta));
+      const guide = document.getElementById('canvas-guide-text');
+      const label = document.getElementById('guide-font-size-label');
+      if (guide) {
+        guide.style.fontSize = guideFontSizePx + 'px';
+      }
+      if (label) label.innerText = guideFontSizePx + 'px';
+    }
 
     function setupCanvas() {
       canvas = document.getElementById('practice-canvas');
@@ -1723,8 +2029,8 @@
 
     function updateCanvasGuide() {
       const item = TIBETAN_LETTERS[currentDrawingIndex];
-      document.getElementById('drawing-char-display').innerText = item.char;
-      document.getElementById('canvas-guide-text').innerText = item.char;
+      setText('drawing-char-display', item.char)
+      setText('canvas-guide-text', item.char)
     }
 
     function cycleCanvasCharacter(dir) {
@@ -1811,7 +2117,7 @@
     function openModalForCharacter(index) {
       currentModalIndex = index;
       const item = TIBETAN_LETTERS[index];
-      document.getElementById('modal-char').innerText = item.char;
+      setText('modal-char', item.char)
 
       const modalImg = document.getElementById('modal-img');
       const modalBadge = document.getElementById('modal-badge');
@@ -1838,9 +2144,80 @@
       playSound(currentModalIndex);
     }
 
-    window.onload = function() {
-      updateLanguageUI();
-    };
-  </script>
+    function bootPage() {
+      try { updateLanguageUI(); } catch(e) { console.warn(e); }
+      try { if (typeof renderGrid === "function") renderGrid(); } catch(e) { console.warn(e); }
+      try { if (typeof initNavGroups === "function") initNavGroups(); } catch(e) {}
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', bootPage);
+    } else {
+      bootPage();
+    }
+  
+    /* ---- Expandable right-side navigation ---- */
+    function toggleNavGroup(e, btn) {
+      try {
+        const group = btn.closest('.nav-group');
+        if (!group) return true; // allow navigation
+        const kids = group.querySelector(':scope > .nav-group-children');
+        if (!kids) return true; // no children -> navigate
+        // Has children: toggle expand/collapse, do not navigate
+        e.preventDefault();
+        e.stopPropagation();
+        const willOpen = kids.classList.contains('hidden');
+        kids.classList.toggle('hidden', !willOpen);
+        const chevron = btn.querySelector('.nav-chevron');
+        if (chevron) chevron.textContent = willOpen ? '▼' : '▶';
+        try {
+          const id = group.getAttribute('data-nav-group');
+          if (id) sessionStorage.setItem('nav-open-' + id, willOpen ? '1' : '0');
+        } catch (err) {}
+        return false;
+      } catch (err) {
+        return true;
+      }
+    }
+    function initNavGroups() {
+      try {
+        const path = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+        document.querySelectorAll('.nav-group').forEach(group => {
+          const kids = group.querySelector(':scope > .nav-group-children');
+          if (!kids) return;
+          const links = kids.querySelectorAll('a[href]');
+          let current = false;
+          links.forEach(a => {
+            const href = (a.getAttribute('href') || '').split('?')[0].toLowerCase();
+            if (href && (path === href || (path === '' && href === 'index.html'))) current = true;
+          });
+          // also if parent href matches
+          const parentA = group.querySelector(':scope > a.nav-group-toggle, :scope > .nav-group-toggle');
+          if (parentA) {
+            const ph = (parentA.getAttribute('href') || '').split('?')[0].toLowerCase();
+            if (ph && path === ph) current = true;
+          }
+          let open = current;
+          const id = group.getAttribute('data-nav-group');
+          if (!current && id) {
+            try {
+              const saved = sessionStorage.getItem('nav-open-' + id);
+              if (saved === '1') open = true;
+            } catch (err) {}
+          }
+          kids.classList.toggle('hidden', !open);
+          const chevron = parentA && parentA.querySelector('.nav-chevron');
+          if (chevron) chevron.textContent = open ? '▼' : '▶';
+        });
+      } catch (err) {
+        console.warn('initNavGroups', err);
+      }
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initNavGroups);
+    } else {
+      initNavGroups();
+    }
+
+</script>
 </body>
 </html>
