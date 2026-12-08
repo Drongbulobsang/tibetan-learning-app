@@ -1227,14 +1227,33 @@
     }
 
     
+    const LA_TAG_AUDIO = {
+      "ཀླ": "audio/20_la_tags/kla.mp3",
+      "གླ": "audio/20_la_tags/gla.mp3",
+      "བླ": "audio/20_la_tags/bla.mp3",
+      "ཟླ": "audio/20_la_tags/zla.mp3",
+      "རླ": "audio/20_la_tags/rla.mp3",
+      "སླ": "audio/20_la_tags/sla.mp3"
+    };
+
     function playTextSound(char) {
-      // Placeholder: try to speak or play a generic tone; real audio can be added later
+      const url = LA_TAG_AUDIO[char];
+      if (url) {
+        const audio = new Audio(url);
+        audio.play().catch(() => {
+          if ('speechSynthesis' in window) {
+            const u = new SpeechSynthesisUtterance(char);
+            u.lang = 'bo';
+            speechSynthesis.speak(u);
+          }
+        });
+        return;
+      }
       if ('speechSynthesis' in window) {
         const u = new SpeechSynthesisUtterance(char);
         u.lang = 'bo';
         speechSynthesis.speak(u);
       }
-      console.log('Play sound for', char);
     }
 
     function renderGrid() {
