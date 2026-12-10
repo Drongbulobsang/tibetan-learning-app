@@ -247,7 +247,7 @@
         </div>
         <div class="flex-1 space-y-1">
           <p id="mascot-speech" class="text-slate-700 font-medium leading-snug tibetan-font tibetan-ui-scale">
-            3️⃣ གསལ་བྱེད་གཉིས་འདུས་དབྱངས་ལྡན། ༼ཀ༽
+            <strong>ང་བོད་པ་ཡིན། ང་བོད་ཡིག་ལ་དགའ།</strong> ཁྱེད་ཉིད་ཕེབས་པར་དགའ་བསུ་ཞུ། ང་ཚོས་མཉམ་དུ་བོད་ཡིག་སློབ་སྦྱོང་བྱེད།
           </p>
         </div>
       </div>
@@ -261,12 +261,9 @@
         <div class="bg-white p-4 sm:p-5 rounded-3xl border-2 border-amber-200 shadow-md space-y-2">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <h2 id="txt-page-title" class="text-2xl sm:text-3xl font-extrabold text-amber-900 tibetan-font tibetan-ui-scale flex items-center gap-2">
-              <span>3️⃣</span> གསལ་བྱེད་གཉིས་འདུས་དབྱངས་ལྡན། ༼ཀ༽
+              གསལ་བྱེད་གཉིས་འདུས་དབྱངས་ལྡན། ༼ཀ༽
             </h2>
           </div>
-          <p id="txt-page-subtitle" class="text-slate-600 tibetan-font tibetan-ui-scale">
-            དབྱངས་གསལ་གཉིས་འདུས་ཀྱི་མིང་ཚིག
-          </p>
         </div>
 
         <div id="vocab-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 sm:gap-4"></div>
@@ -525,11 +522,6 @@
         <h2 id="txt-modules-header" class="font-extrabold text-yellow-400 text-lg sm:text-xl tracking-wide pb-1 tibetan-font">ནང་དོན་གཞན་ཁག་ལ་གཟིགས།</h2>
         <nav class="flex flex-col gap-2.5 text-yellow-100 font-bold">
           
-          <a onclick="return toggleNavGroup(event, this)" href="index.html" class="nav-group-toggle flex items-center gap-2.5 hover:text-yellow-300 transition tibetan-font tibetan-ui-scale"><span class="nav-chevron text-[10px] opacity-80">▶</span>
-            <span class="text-yellow-400 text-xs">◆</span>
-            <span id="txt-mod-main" class="leading-tight">གསལ་བྱེད་སུམ་ཅུ།</span>
-          </a>
-
           <!-- CONSONANTS MAIN SECTION WITH THREE SUBSECTIONS -->
           <div class="space-y-1.5 pt-1 nav-group" data-nav-group="sec-consonants">
             <a onclick="return toggleNavGroup(event, this)" href="index.html" class="nav-group-toggle flex items-center gap-2.5 hover:text-yellow-300 transition tibetan-font tibetan-ui-scale">
@@ -732,22 +724,130 @@
               <span id="txt-mod-superscript">མགོ་ཅན་གསུམ།</span>
             </a>
             <div class="pl-6 flex flex-col gap-1 text-yellow-200/90 text-sm nav-group-children hidden">
-              <a href="superscript.html?tab=ra" class="flex items-center gap-2 hover:text-white transition tibetan-font tibetan-ui-scale">
+              <div class="space-y-1">
+                <a href="twelve_ra_mgos.html" class="flex items-center gap-2 hover:text-white transition tibetan-font tibetan-ui-scale">
+                  <span class="w-1.5 h-1.5 bg-yellow-200/80 rounded-sm"></span>
+                  <span id="txt-submod-super-ra">ར་མགོ།</span>
+                </a>
+                <div class="pl-4 flex flex-col gap-1 text-yellow-200/80 text-sm">
+                  <a href="twelve_ra_mgos.html" class="flex items-center gap-2 hover:text-white transition tibetan-font tibetan-ui-scale">
+                    <span class="w-1 h-1 bg-yellow-200/70 rounded-sm"></span>
+                    <span id="txt-submod-ra-mgo-1">ར་མགོ་བཅུ་གཉིས།</span>
+                  </a>
+                  <a href="ra_mgo_vocabulary_a.html" class="flex items-center gap-2 hover:text-white transition tibetan-font tibetan-ui-scale">
+                    <span class="w-1 h-1 bg-yellow-200/70 rounded-sm"></span>
+                    <span id="txt-submod-ra-mgo-2">ར་མགོ་མིང་ཚིག ༼ཀ༽</span>
+                  </a>
+                  <a href="ra_mgo_vocabulary_b.html" class="flex items-center gap-2 hover:text-white transition tibetan-font tibetan-ui-scale">
+                    <span class="w-1 h-1 bg-yellow-200/70 rounded-sm"></span>
+                    <span id="txt-submod-ra-mgo-3">ར་མགོ་མིང་ཚིག ༼ཁ༽</span>
+                  </a>
+                </div>
+              </div>
+              <div class="space-y-1">
+                <a href="ten_la_mgos.html" class="flex items-center gap-2 hover:text-white transition tibetan-font tibetan-ui-scale">
+                  <span class="w-1.5 h-1.5 bg-yellow-200/80 rounded-sm"></span>
+                  <span id="txt-submod-super-la">ལ་མགོ།</span>
+                </a>
+                <div class="pl-4 flex flex-col gap-1 text-yellow-200/80 text-sm">
+                  <a href="ten_la_mgos.html" class="flex items-center gap-2 hover:text-white transition tibetan-font tibetan-ui-scale">
+                    <span class="w-1 h-1 bg-yellow-200/70 rounded-sm"></span>
+                    <span id="txt-submod-la-mgo-1">ལ་མགོ་བཅུ།</span>
+                  </a>
+                  <a href="la_mgo_vocabulary_a.html" class="flex items-center gap-2 hover:text-white transition tibetan-font tibetan-ui-scale">
+                    <span class="w-1 h-1 bg-yellow-200/70 rounded-sm"></span>
+                    <span id="txt-submod-la-mgo-2">ལ་མགོ་མིང་ཚིག ༼ཀ༽</span>
+                  </a>
+                  <a href="la_mgo_vocabulary_b.html" class="flex items-center gap-2 hover:text-white transition tibetan-font tibetan-ui-scale">
+                    <span class="w-1 h-1 bg-yellow-200/70 rounded-sm"></span>
+                    <span id="txt-submod-la-mgo-3">ལ་མགོ་མིང་ཚིག ༼ཁ༽</span>
+                  </a>
+                </div>
+              </div>
+              <div class="space-y-1">
+                <a href="eleven_sa_mgos.html" class="flex items-center gap-2 hover:text-white transition tibetan-font tibetan-ui-scale">
+                  <span class="w-1.5 h-1.5 bg-yellow-200/80 rounded-sm"></span>
+                  <span id="txt-submod-super-sa">ས་མགོ།</span>
+                </a>
+                <div class="pl-4 flex flex-col gap-1 text-yellow-200/80 text-sm">
+                  <a href="eleven_sa_mgos.html" class="flex items-center gap-2 hover:text-white transition tibetan-font tibetan-ui-scale">
+                    <span class="w-1 h-1 bg-yellow-200/70 rounded-sm"></span>
+                    <span id="txt-submod-sa-mgo-1">ས་མགོ་བཅུ་གཅིག</span>
+                  </a>
+                  <a href="sa_mgo_vocabulary_a.html" class="flex items-center gap-2 hover:text-white transition tibetan-font tibetan-ui-scale">
+                    <span class="w-1 h-1 bg-yellow-200/70 rounded-sm"></span>
+                    <span id="txt-submod-sa-mgo-2">ས་མགོ་མིང་ཚིག ༼ཀ༽</span>
+                  </a>
+                  <a href="sa_mgo_vocabulary_b.html" class="flex items-center gap-2 hover:text-white transition tibetan-font tibetan-ui-scale">
+                    <span class="w-1 h-1 bg-yellow-200/70 rounded-sm"></span>
+                    <span id="txt-submod-sa-mgo-3">ས་མགོ་མིང་ཚིག ༼ཁ༽</span>
+                  </a>
+                  <a href="sa_mgo_stacked.html" class="flex items-center gap-2 hover:text-white transition tibetan-font tibetan-ui-scale">
+                    <span class="w-1 h-1 bg-yellow-200/70 rounded-sm"></span>
+                    <span id="txt-submod-sa-mgo-4">བརྩེགས་འདོགས།</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        
+          <!-- EVERYDAY VOCABULARY (རྒྱུན་སྤྱོད་མིང་ཚིག) -->
+          <div class="space-y-1.5 pt-1 nav-group" data-nav-group="sec-everyday">
+            <a onclick="return toggleNavGroup(event, this)" href="parts_of_body.html" class="nav-group-toggle flex items-center gap-2.5 hover:text-yellow-300 transition tibetan-font tibetan-ui-scale">
+              <span class="nav-chevron text-[10px] opacity-80">▶</span>
+              <span class="text-green-400 text-xs">●</span>
+              <span id="txt-mod-everyday">རྒྱུན་སྤྱོད་མིང་ཚིག</span>
+            </a>
+            <div class="pl-6 flex flex-col gap-1 text-yellow-200/90 text-sm nav-group-children hidden">
+              <a href="parts_of_body.html" class="flex items-center gap-2 hover:text-white transition tibetan-font tibetan-ui-scale">
                 <span class="w-1.5 h-1.5 bg-yellow-200/80 rounded-sm"></span>
-                <span id="txt-submod-super-ra">ར་མགོ།</span>
+                <span id="txt-submod-everyday-1">གཟུགས་པོའི་ཆ་ཤས།</span>
               </a>
-              <a href="superscript.html?tab=la" class="flex items-center gap-2 hover:text-white transition tibetan-font tibetan-ui-scale">
+              <a href="jewelry.html" class="flex items-center gap-2 hover:text-white transition tibetan-font tibetan-ui-scale">
                 <span class="w-1.5 h-1.5 bg-yellow-200/80 rounded-sm"></span>
-                <span id="txt-submod-super-la">ལ་མགོ།</span>
+                <span id="txt-submod-everyday-2">རྒྱན་ཆ།</span>
               </a>
-              <a href="superscript.html?tab=sa" class="flex items-center gap-2 hover:text-white transition tibetan-font tibetan-ui-scale">
+              <a href="stationery.html" class="flex items-center gap-2 hover:text-white transition tibetan-font tibetan-ui-scale">
                 <span class="w-1.5 h-1.5 bg-yellow-200/80 rounded-sm"></span>
-                <span id="txt-submod-super-sa">ས་མགོ།</span>
+                <span id="txt-submod-everyday-3">སློབ་ཆས།</span>
+              </a>
+              <a href="fruits.html" class="flex items-center gap-2 hover:text-white transition tibetan-font tibetan-ui-scale">
+                <span class="w-1.5 h-1.5 bg-yellow-200/80 rounded-sm"></span>
+                <span id="txt-submod-everyday-4">ཤིང་ཏོག</span>
+              </a>
+              <a href="offering_items.html" class="flex items-center gap-2 hover:text-white transition tibetan-font tibetan-ui-scale">
+                <span class="w-1.5 h-1.5 bg-yellow-200/80 rounded-sm"></span>
+                <span id="txt-submod-everyday-5">མཆོད་ཆས།</span>
+              </a>
+              <a href="kitchen_wares.html" class="flex items-center gap-2 hover:text-white transition tibetan-font tibetan-ui-scale">
+                <span class="w-1.5 h-1.5 bg-yellow-200/80 rounded-sm"></span>
+                <span id="txt-submod-everyday-6">ཐབ་ཆས།</span>
+              </a>
+              <a href="domestic_animals.html" class="flex items-center gap-2 hover:text-white transition tibetan-font tibetan-ui-scale">
+                <span class="w-1.5 h-1.5 bg-yellow-200/80 rounded-sm"></span>
+                <span id="txt-submod-everyday-7">སྒོ་ཕྱུགས་སེམས་ཅན།</span>
+              </a>
+              <a href="wild_animals.html" class="flex items-center gap-2 hover:text-white transition tibetan-font tibetan-ui-scale">
+                <span class="w-1.5 h-1.5 bg-yellow-200/80 rounded-sm"></span>
+                <span id="txt-submod-everyday-8">རི་དྭགས་དང་གཅན་གཟན།</span>
+              </a>
+              <a href="insects.html" class="flex items-center gap-2 hover:text-white transition tibetan-font tibetan-ui-scale">
+                <span class="w-1.5 h-1.5 bg-yellow-200/80 rounded-sm"></span>
+                <span id="txt-submod-everyday-9">འབུ་སྲིན།</span>
+              </a>
+              <a href="vegetables.html" class="flex items-center gap-2 hover:text-white transition tibetan-font tibetan-ui-scale">
+                <span class="w-1.5 h-1.5 bg-yellow-200/80 rounded-sm"></span>
+                <span id="txt-submod-everyday-10">ཚལ་རིགས།</span>
+              </a>
+              <a href="clothes.html" class="flex items-center gap-2 hover:text-white transition tibetan-font tibetan-ui-scale">
+                <span class="w-1.5 h-1.5 bg-yellow-200/80 rounded-sm"></span>
+                <span id="txt-submod-everyday-11">དུག་སློག</span>
               </a>
             </div>
           </div>
 
-        </nav>
+          </nav>
       </div>
     </aside>
 
@@ -765,7 +865,7 @@
         bodYig: "Drongbu Tsang",
         appTitle: "Tibetan Learning Tool",
         appSubtitle: "Multi Consonant with Vowel ༼ཀ༽",
-        mascotDefaultSpeech: "3️⃣ Practice multi-consonant vowel vocabulary items!",
+        mascotDefaultSpeech: "Practice multi-consonant vowel vocabulary items!",
         navHeader: "Navigation Menu",
         navGrid: "Vocabulary",
         navFlashcards: "Flashcards",
@@ -774,7 +874,7 @@
         navBuilder: "Word Builder",
         navMemory: "Memory Match",
         navDrawing: "Magic Pen",
-        pageTitle: "3️⃣ Multi Consonant with Vowel ༼ཀ༽",
+        pageTitle: "Multi Consonant with Vowel ༼ཀ༽",
         pageSubtitle: "Practice reading 15 multi-consonant words paired with vowels ",
         flashTitle: "Flashcards Explorer",
         flashDesc: "Tap the card to listen!",
@@ -849,8 +949,18 @@
         submodPrefix3: "Horizontal Affixes",
         modSuperscript: "Three Superscripts",
         submodSuperRa: "Ra-mgo",
+        submodRaMgo1: "Twelve Ra-mgos",
+        submodRaMgo2: "Ra-mgo Vocabulary (a)",
+        submodRaMgo3: "Ra-mgo Vocabulary (b)",
         submodSuperLa: "La-mgo",
+        submodLaMgo1: "Ten La-mgos",
+        submodLaMgo2: "La-mgo Vocabulary (a)",
+        submodLaMgo3: "La-mgo Vocabulary (b)",
         submodSuperSa: "Sa-mgo",
+        submodSaMgo1: "Eleven Sa-mgos",
+        submodSaMgo2: "Sa-mgo Vocabulary (a)",
+        submodSaMgo3: "Sa-mgo Vocabulary (b)",
+        submodSaMgo4: "Stacked & subjoined",
         modSubscript: "Four Subscripts",
         submodWa1: "Twelve Wa-tags",
         submodWa2: "Wa-tag Vocabulary",
@@ -873,7 +983,7 @@
         bodYig: "འབྲོང་བུ་ཚང་།",
         appTitle: "བོད་ཀྱི་སྐད་དང་ཡི་གེ་སྦྱོང་དེབ།",
         appSubtitle: "གསལ་བྱེད་གཉིས་འདུས་དབྱངས་ལྡན། ༼ཀ༽",
-        mascotDefaultSpeech: "3️⃣ ང་ཚོས་མཉམ་དུ་དབྱངས་གསལ་སྦྱོར་ཚུལ་ལ་སློབ་སྦྱོང་བྱེད།",
+        mascotDefaultSpeech: "ང་བོད་པ་ཡིན། ང་བོད་ཡིག་ལ་དགའ། ཁྱེད་ཉིད་ཕེབས་པར་དགའ་བསུ་ཞུ། ང་ཚོས་མཉམ་དུ་བོད་ཡིག་སློབ་སྦྱོང་བྱེད།",
         navHeader: "དཀར་ཆག",
         navGrid: "མིང་ཚིག",
         navFlashcards: "བྱང་བུ།",
@@ -882,7 +992,7 @@
         navBuilder: "འགྲིག་པ་དེ་འདེམས།",
         navMemory: "དྲན་ཤེས་སྦྱོང་བརྡར།",
         navDrawing: "ཡིག་གཟུགས་སྦྱོང་།",
-        pageTitle: "3️⃣ གསལ་བྱེད་གཉིས་འདུས་དབྱངས་ལྡན། ༼ཀ༽",
+        pageTitle: "གསལ་བྱེད་གཉིས་འདུས་དབྱངས་ལྡན། ༼ཀ༽",
         pageSubtitle: "དབྱངས་གསལ་གཉིས་འདུས་ཀྱི་མིང་ཚིག ༼ཀ༽",
         flashTitle: "བྱང་བུ།",
         flashDesc: "ཡི་གེའི་སྟེང་བསྣུན་ནས་སྒྲ་ལ་ཉོན།",
@@ -957,8 +1067,18 @@
         submodPrefix3: "འཇུག་པ་གསུམ་ལྡན་གྱི་མིང་།",
         modSuperscript: "མགོ་ཅན་གསུམ།",
         submodSuperRa: "ར་མགོ།",
+        submodRaMgo1: "ར་མགོ་བཅུ་གཉིས།",
+        submodRaMgo2: "ར་མགོ་མིང་ཚིག ༼ཀ༽",
+        submodRaMgo3: "ར་མགོ་མིང་ཚིག ༼ཁ༽",
         submodSuperLa: "ལ་མགོ།",
+        submodLaMgo1: "ལ་མགོ་བཅུ།",
+        submodLaMgo2: "ལ་མགོ་མིང་ཚིག ༼ཀ༽",
+        submodLaMgo3: "ལ་མགོ་མིང་ཚིག ༼ཁ༽",
         submodSuperSa: "ས་མགོ།",
+        submodSaMgo1: "ས་མགོ་བཅུ་གཅིག",
+        submodSaMgo2: "ས་མགོ་མིང་ཚིག ༼ཀ༽",
+        submodSaMgo3: "ས་མགོ་མིང་ཚིག ༼ཁ༽",
+        submodSaMgo4: "བརྩེགས་འདོགས།",
         modSubscript: "འདོགས་ཅན་བཞི།",
         submodWa1: "ཝ་ཟུར་བཅུ་གཉིས།",
         submodWa2: "ཝ་ཟུར་མིང་ཚིག",
@@ -1181,8 +1301,30 @@
       if (document.getElementById('txt-submod-prefix-3')) setText('txt-submod-prefix-3', t.submodPrefix3 || 'Horizontal Affixes')
       setText('txt-mod-superscript', t.modSuperscript)
       setText('txt-submod-super-ra', t.submodSuperRa)
+      if (document.getElementById('txt-submod-ra-mgo-1')) setText('txt-submod-ra-mgo-1', t.submodRaMgo1 || 'Twelve Ra-mgos')
+      if (document.getElementById('txt-submod-ra-mgo-2')) setText('txt-submod-ra-mgo-2', t.submodRaMgo2 || 'Ra-mgo Vocabulary (a)')
+      if (document.getElementById('txt-submod-ra-mgo-3')) setText('txt-submod-ra-mgo-3', t.submodRaMgo3 || 'Ra-mgo Vocabulary (b)')
       setText('txt-submod-super-la', t.submodSuperLa)
+      if (document.getElementById('txt-submod-la-mgo-1')) setText('txt-submod-la-mgo-1', t.submodLaMgo1)
+      if (document.getElementById('txt-submod-la-mgo-2')) setText('txt-submod-la-mgo-2', t.submodLaMgo2)
+      if (document.getElementById('txt-submod-la-mgo-3')) setText('txt-submod-la-mgo-3', t.submodLaMgo3)
       setText('txt-submod-super-sa', t.submodSuperSa)
+      if (document.getElementById('txt-submod-sa-mgo-1')) setText('txt-submod-sa-mgo-1', t.submodSaMgo1)
+      if (document.getElementById('txt-submod-sa-mgo-2')) setText('txt-submod-sa-mgo-2', t.submodSaMgo2)
+      if (document.getElementById('txt-submod-sa-mgo-3')) setText('txt-submod-sa-mgo-3', t.submodSaMgo3)
+      if (document.getElementById('txt-submod-sa-mgo-4')) setText('txt-submod-sa-mgo-4', t.submodSaMgo4)
+      if (document.getElementById('txt-mod-everyday')) setText('txt-mod-everyday', t.modEveryday)
+      if (document.getElementById('txt-submod-everyday-1')) setText('txt-submod-everyday-1', t.submodEveryday1)
+      if (document.getElementById('txt-submod-everyday-2')) setText('txt-submod-everyday-2', t.submodEveryday2)
+      if (document.getElementById('txt-submod-everyday-3')) setText('txt-submod-everyday-3', t.submodEveryday3)
+      if (document.getElementById('txt-submod-everyday-4')) setText('txt-submod-everyday-4', t.submodEveryday4)
+      if (document.getElementById('txt-submod-everyday-5')) setText('txt-submod-everyday-5', t.submodEveryday5)
+      if (document.getElementById('txt-submod-everyday-6')) setText('txt-submod-everyday-6', t.submodEveryday6)
+      if (document.getElementById('txt-submod-everyday-7')) setText('txt-submod-everyday-7', t.submodEveryday7)
+      if (document.getElementById('txt-submod-everyday-8')) setText('txt-submod-everyday-8', t.submodEveryday8)
+      if (document.getElementById('txt-submod-everyday-9')) setText('txt-submod-everyday-9', t.submodEveryday9)
+      if (document.getElementById('txt-submod-everyday-10')) setText('txt-submod-everyday-10', t.submodEveryday10)
+      if (document.getElementById('txt-submod-everyday-11')) setText('txt-submod-everyday-11', t.submodEveryday11)
       setText('txt-mod-subscript', t.modSubscript)
       setText('txt-submod-sub-ya', t.submodSubYa)
       if (document.getElementById('txt-submod-ya-1')) setText('txt-submod-ya-1', t.submodYa1 || 'Seven Ya-tags')
