@@ -2410,22 +2410,24 @@
     sessionStorage.setItem('dev_notice_closed', '1');
   };
   // Visitor counter (once per session)
+  // Visitor counter (countapi.xyz - global count)
   var el = document.getElementById('visitor-count');
   if (el) {
-    if (sessionStorage.getItem('visit_counted')) {
-      var cached = sessionStorage.getItem('visit_count_val');
-      if (cached) el.textContent = cached;
+    var cached = sessionStorage.getItem('visit_count_val');
+    if (cached) {
+      el.textContent = cached;
     } else {
-      fetch('https://api.countapi.xyz/hit/drongbu-tsang/visits')
+      fetch('https://api.countapi.xyz/hit/drongbu-tsang-tibetan/visits')
         .then(function(r) { return r.json(); })
         .then(function(d) {
           if (d && d.value != null) {
             el.textContent = d.value;
             sessionStorage.setItem('visit_count_val', d.value);
-            sessionStorage.setItem('visit_counted', '1');
           }
         })
-        .catch(function() { el.textContent = '–'; });
+        .catch(function() {
+          el.textContent = '–';
+        });
     }
   }
 })();

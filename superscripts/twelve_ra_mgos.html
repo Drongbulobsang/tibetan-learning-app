@@ -6,7 +6,129 @@
   <title>ར་མགོ་བཅུ་གཉིས། - འབྲོང་བུ་ཚང་།</title>
   
   <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.tailwindcss.com">
+    // Spelling Game
+    let spellScore = 0, spellCurrentQ = 0, spellTotalQ = 10, spellPool = [], spellTarget = null, spellUserSlots = [];
+    function getSpellItems() { return (typeof MULTI_ITEMS !== 'undefined') ? MULTI_ITEMS : (typeof SINGLE_ITEMS !== 'undefined') ? SINGLE_ITEMS : []; }
+    function restartSpellingGame() {
+      spellScore = 0; spellCurrentQ = 0;
+      spellPool = [...getSpellItems()].sort(() => Math.random() - 0.5).slice(0, spellTotalQ);
+      document.getElementById('spell-score').textContent = '0';
+      document.getElementById('spell-active-card').classList.remove('hidden');
+      document.getElementById('spell-completed-card').classList.add('hidden');
+      nextSpellingQuestion();
+    }
+    function nextSpellingQuestion() {
+      if (spellCurrentQ >= spellPool.length || spellPool.length === 0) {
+        document.getElementById('spell-active-card').classList.add('hidden');
+        document.getElementById('spell-completed-card').classList.remove('hidden');
+        document.getElementById('spell-final-score').textContent = spellScore + ' / ' + (spellCurrentQ * 10);
+        return;
+      }
+      spellTarget = spellPool[spellCurrentQ++];
+      const t = TRANSLATIONS[currentLang] || TRANSLATIONS.en; document.getElementById('spell-progress-badge').textContent = (t.spellQuestion || 'Question') + ' ' + spellCurrentQ + ' / ' + spellPool.length;
+      document.getElementById('spell-target-img').src = spellTarget.img || spellTarget.imgUrl || '';
+      spellUserSlots = [];
+      
+      renderSpellingSlots();
+      renderSpellingBank();
+      // Auto-play audio for the new question
+      setTimeout(() => { if (typeof playSpellingAudio === 'function') playSpellingAudio(); }, 400);
+    }
+    function playSpellingAudio() { if (spellTarget && typeof playItemSound === 'function') playItemSound(spellTarget); }
+    
+    // Split Tibetan into letter units (root + vowel/superscript/subscript stay together)
+    function splitTibetanUnits(str) {
+      if (!str) return [];
+      // Normalize: ensure tsheg between syllables and shad at end
+      let normalized = str.trim();
+      // Add shad at end if missing
+      if (!normalized.endsWith('།') && !normalized.endsWith('༎')) {
+        normalized += '།';
+      }
+      const units = [];
+      let current = '';
+      for (let i = 0; i < normalized.length; i++) {
+        const code = normalized.charCodeAt(i);
+        const isCombining = (code >= 0x0F71 && code <= 0x0F7E) || 
+                           (code >= 0x0F90 && code <= 0x0FBC) ||
+                           (code >= 0x0F3E && code <= 0x0F3F);
+        if (code === 0x0F0B || code === 0x0F0D) {
+          if (current) { units.push(current); current = ''; }
+          units.push(normalized[i]);
+        } else if (isCombining && current) {
+          current += normalized[i];
+        } else {
+          if (current) units.push(current);
+          current = normalized[i];
+        }
+      }
+      if (current) units.push(current);
+      return units;
+    }
+
+    
+    function splitTibetanUnits(str) {
+      if (!str) return [];
+      let normalized = str.trim();
+      if (!normalized.endsWith('།') && !normalized.endsWith('༎')) {
+        normalized += '།';
+      }
+      const units = [];
+      let current = '';
+      for (let i = 0; i < normalized.length; i++) {
+        const code = normalized.charCodeAt(i);
+        const isCombining = (code >= 0x0F71 && code <= 0x0F7E) || 
+                           (code >= 0x0F90 && code <= 0x0FBC) ||
+                           (code >= 0x0F3E && code <= 0x0F3F);
+        if (code === 0x0F0B || code === 0x0F0D) {
+          if (current) { units.push(current); current = ''; }
+          units.push(normalized[i]);
+        } else if (isCombining && current) {
+          current += normalized[i];
+        } else {
+          if (current) units.push(current);
+          current = normalized[i];
+        }
+      }
+      if (current) units.push(current);
+      return units;
+    }
+
+    function renderSpellingSlots() {
+      const c = document.getElementById('spell-slots'); c.innerHTML = '';
+      const chars = splitTibetanUnits(spellTarget.char || '');
+      chars.forEach((_, i) => {
+        const s = document.createElement('div');
+        s.className = 'w-16 h-16 bg-white border-2 border-dashed border-amber-400 rounded-xl flex items-center justify-center tibetan-font text-3xl font-bold text-red-900';
+        if (spellUserSlots[i]) { s.innerText = spellUserSlots[i]; s.className = 'w-16 h-16 bg-amber-100 border-2 border-amber-500 rounded-xl flex items-center justify-center tibetan-font text-3xl font-bold text-red-900 cursor-pointer'; s.onclick = () => removeLetterFromSlot(i); }
+        c.appendChild(s);
+      });
+    }
+    function renderSpellingBank() {
+      const c = document.getElementById('spell-bank'); c.innerHTML = '';
+      const allChars = splitTibetanUnits(spellTarget.char || ''); const used = spellUserSlots.filter(s => s); const chars = allChars.filter(c => { const idx = used.indexOf(c); if (idx >= 0) { used.splice(idx, 1); return false; } return true; }).sort(() => Math.random() - 0.5);
+      chars.forEach(ch => {
+        const b = document.createElement('button');
+        b.className = 'w-16 h-16 bg-amber-200 hover:bg-amber-300 border-2 border-amber-400 rounded-xl tibetan-font text-3xl font-bold text-amber-900';
+        b.innerText = ch; b.onclick = () => addLetterToSlot(ch); c.appendChild(b);
+      });
+    }
+    function addLetterToSlot(ch) {
+      const correct = splitTibetanUnits(spellTarget.char || '');
+      if (spellUserSlots.length < correct.length) {
+        spellUserSlots.push(ch); renderSpellingSlots(); renderSpellingBank();
+        if (spellUserSlots.length === correct.length) {
+          if (spellUserSlots.join('') === splitTibetanUnits(spellTarget.char).join('')) {
+            spellScore += 10; document.getElementById('spell-score').textContent = spellScore;
+            setTimeout(() => nextSpellingQuestion(), 800);
+          } else { setTimeout(() => { spellUserSlots = []; renderSpellingSlots(); renderSpellingBank(); }, 500); }
+        }
+      }
+    }
+    function removeLetterFromSlot(i) { spellUserSlots.splice(i, 1); renderSpellingSlots(); renderSpellingBank(); }
+
+</script>
   
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,7 +136,99 @@
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Jomolhari&display=swap" rel="stylesheet">
   
   <!-- Canvas Confetti -->
-  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js">
+    // Spelling Game
+    let spellScore = 0, spellCurrentQ = 0, spellTotalQ = 10, spellPool = [], spellTarget = null, spellUserSlots = [];
+    function getSpellItems() { return (typeof MULTI_ITEMS !== 'undefined') ? MULTI_ITEMS : (typeof SINGLE_ITEMS !== 'undefined') ? SINGLE_ITEMS : []; }
+    function restartSpellingGame() {
+      spellScore = 0; spellCurrentQ = 0;
+      spellPool = [...getSpellItems()].sort(() => Math.random() - 0.5).slice(0, spellTotalQ);
+      document.getElementById('spell-score').textContent = '0';
+      document.getElementById('spell-active-card').classList.remove('hidden');
+      document.getElementById('spell-completed-card').classList.add('hidden');
+      nextSpellingQuestion();
+    }
+    function nextSpellingQuestion() {
+      if (spellCurrentQ >= spellPool.length || spellPool.length === 0) {
+        document.getElementById('spell-active-card').classList.add('hidden');
+        document.getElementById('spell-completed-card').classList.remove('hidden');
+        document.getElementById('spell-final-score').textContent = spellScore + ' / ' + (spellCurrentQ * 10);
+        return;
+      }
+      spellTarget = spellPool[spellCurrentQ++];
+      const t = TRANSLATIONS[currentLang] || TRANSLATIONS.en; document.getElementById('spell-progress-badge').textContent = (t.spellQuestion || 'Question') + ' ' + spellCurrentQ + ' / ' + spellPool.length;
+      document.getElementById('spell-target-img').src = spellTarget.img || spellTarget.imgUrl || '';
+      spellUserSlots = [];
+      
+      renderSpellingSlots();
+      renderSpellingBank();
+      // Auto-play audio for the new question
+      setTimeout(() => { if (typeof playSpellingAudio === 'function') playSpellingAudio(); }, 400);
+    }
+    function playSpellingAudio() { if (spellTarget && typeof playItemSound === 'function') playItemSound(spellTarget); }
+    
+    // Split Tibetan into letter units
+    function splitTibetanUnits(str) {
+      if (!str) return [];
+      let normalized = str.trim();
+      if (!normalized.endsWith('།') && !normalized.endsWith('༎')) {
+        normalized += '།';
+      }
+      const units = [];
+      let current = '';
+      for (let i = 0; i < normalized.length; i++) {
+        const code = normalized.charCodeAt(i);
+        const isCombining = (code >= 0x0F71 && code <= 0x0F7E) || 
+                           (code >= 0x0F90 && code <= 0x0FBC) ||
+                           (code >= 0x0F3E && code <= 0x0F3F);
+        if (code === 0x0F0B || code === 0x0F0D) {
+          if (current) { units.push(current); current = ''; }
+          units.push(normalized[i]);
+        } else if (isCombining && current) {
+          current += normalized[i];
+        } else {
+          if (current) units.push(current);
+          current = normalized[i];
+        }
+      }
+      if (current) units.push(current);
+      return units;
+    }
+
+    function renderSpellingSlots() {
+      const c = document.getElementById('spell-slots'); c.innerHTML = '';
+      const chars = splitTibetanUnits(spellTarget.char || '');
+      chars.forEach((_, i) => {
+        const s = document.createElement('div');
+        s.className = 'w-16 h-16 bg-white border-2 border-dashed border-amber-400 rounded-xl flex items-center justify-center tibetan-font text-3xl font-bold text-red-900';
+        if (spellUserSlots[i]) { s.innerText = spellUserSlots[i]; s.className = 'w-16 h-16 bg-amber-100 border-2 border-amber-500 rounded-xl flex items-center justify-center tibetan-font text-3xl font-bold text-red-900 cursor-pointer'; s.onclick = () => removeLetterFromSlot(i); }
+        c.appendChild(s);
+      });
+    }
+    function renderSpellingBank() {
+      const c = document.getElementById('spell-bank'); c.innerHTML = '';
+      const allChars = splitTibetanUnits(spellTarget.char || ''); const used = spellUserSlots.filter(s => s); const chars = allChars.filter(c => { const idx = used.indexOf(c); if (idx >= 0) { used.splice(idx, 1); return false; } return true; }).sort(() => Math.random() - 0.5);
+      chars.forEach(ch => {
+        const b = document.createElement('button');
+        b.className = 'w-16 h-16 bg-amber-200 hover:bg-amber-300 border-2 border-amber-400 rounded-xl tibetan-font text-3xl font-bold text-amber-900';
+        b.innerText = ch; b.onclick = () => addLetterToSlot(ch); c.appendChild(b);
+      });
+    }
+    function addLetterToSlot(ch) {
+      const correct = splitTibetanUnits(spellTarget.char || '');
+      if (spellUserSlots.length < correct.length) {
+        spellUserSlots.push(ch); renderSpellingSlots(); renderSpellingBank();
+        if (spellUserSlots.length === correct.length) {
+          if (spellUserSlots.join('') === splitTibetanUnits(spellTarget.char).join('')) {
+            spellScore += 10; document.getElementById('spell-score').textContent = spellScore;
+            setTimeout(() => nextSpellingQuestion(), 800);
+          } else { setTimeout(() => { spellUserSlots = []; renderSpellingSlots(); renderSpellingBank(); }, 500); }
+        }
+      }
+    }
+    function removeLetterFromSlot(i) { spellUserSlots.splice(i, 1); renderSpellingSlots(); renderSpellingBank(); }
+
+</script>
 
   <style>
     body {
@@ -240,8 +454,8 @@
           <button id="nav-dragdrop" onclick="switchTab('dragdrop')"  style="display:none" class="w-full px-4 py-3 rounded-2xl font-bold transition flex items-center gap-3 text-amber-100 hover:bg-white/10 tibetan-font tibetan-ui-scale" style="display:none">
             <span class="text-lg">🖼️</span> <span id="txt-nav-dragdrop">དྲི་རྩད་ཁག་གཉིས་པ།</span>
           </button>
-          <button id="nav-builder" onclick="switchTab('builder')" class="w-full px-4 py-3 rounded-2xl font-bold transition flex items-center gap-3 text-amber-100 hover:bg-white/10 tibetan-font tibetan-ui-scale">
-            <span class="text-lg">🧱</span> <span id="txt-nav-builder">འགྲིག་པ་དེ་འདེམས།</span>
+          <button id="nav-spelling" onclick="switchTab('spelling')" class="w-full px-4 py-3 rounded-2xl font-bold transition flex items-center gap-3 text-amber-100 hover:bg-white/10 tibetan-font tibetan-ui-scale">
+            <span class="text-lg">✍️</span> <span id="txt-nav-spelling">འགྲིག་པ་དེ་འདེམས།</span>
           </button>
           <button id="nav-memory" onclick="switchTab('memory')"  style="display:none" class="w-full px-4 py-3 rounded-2xl font-bold transition flex items-center gap-3 text-amber-100 hover:bg-white/10 tibetan-font tibetan-ui-scale" style="display:none">
             <span class="text-lg">🃏</span> <span id="txt-nav-memory">དྲན་ཤེས་སྦྱོང་བརྡར།</span>
@@ -419,24 +633,36 @@
       </section>
 
       <!-- VIEW 5: TILE BUILDER -->
-      <section id="view-builder" class="hidden space-y-6 max-w-2xl mx-auto">
-        <div class="bg-white border-2 border-amber-200 rounded-3xl p-6 shadow-md text-center space-y-5">
+      <section id="view-spelling" class="hidden flex flex-col items-center justify-center py-2 space-y-6 max-w-2xl mx-auto">
+        <div id="spell-active-card" class="w-full bg-white border-2 border-amber-200 rounded-3xl p-6 shadow-md text-center space-y-5">
           <div class="flex justify-between items-center border-b pb-3">
-            <h2 id="txt-builder-title" class="font-bold text-slate-800 text-xl tibetan-font tibetan-ui-scale flex items-center gap-2">
-              🧱 འགྲིག་པ་དེ་འདེམས།
-            </h2>
-            <span class="bg-amber-100 text-amber-900 font-bold px-3 py-1 rounded-full tibetan-font">
-              <span id="txt-score-lbl">Score:</span> <span id="builder-score">0</span>
-            </span>
+            <div class="flex items-center gap-2">
+              <span class="text-2xl">✍️</span>
+              <span id="txt-spell-header" class="font-bold text-slate-800 text-xl tibetan-font tibetan-ui-scale">Spelling Game</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="spell-progress-badge" class="bg-amber-100 text-amber-900 font-bold px-3 py-1 rounded-full border border-amber-200">Question 1 / 10</span>
+              <div class="bg-yellow-100 text-yellow-900 font-bold px-3 py-1 rounded-full border border-yellow-300">
+                <span id="txt-spell-score-lbl">Score</span> <span id="spell-score" class="font-extrabold text-red-900">0</span>
+              </div>
+            </div>
           </div>
-          <p id="txt-builder-desc" class="text-slate-600 tibetan-font tibetan-ui-scale">སྒྲ་ལ་ཉན་ནས་ཡི་གེ་འདེམས།</p>
-
-          <button onclick="playBuilderTargetAudio()" class="w-20 h-20 bg-gradient-to-tr from-amber-500 to-yellow-400 text-white rounded-full shadow-lg mx-auto flex items-center justify-center text-3xl card-bounce ring-4 ring-amber-100">
-            🔊
-          </button>
-
-          <div id="builder-target-slots" class="flex justify-center gap-2 min-h-[60px] p-3 bg-amber-50 rounded-2xl border-2 border-dashed border-amber-300"></div>
-          <div id="builder-tiles-pool" class="flex flex-wrap justify-center gap-2 pt-2"></div>
+          <p id="txt-spell-desc" class="text-slate-600">Look at the image and spell the word correctly.</p>
+          <div class="flex flex-col items-center justify-center">
+            <img id="spell-target-img" src="" alt="Illustration" class="h-32 object-contain mb-3 rounded-lg border border-amber-200">
+            <button onclick="playSpellingAudio()" class="px-3 py-1.5 bg-amber-100 hover:bg-amber-200 text-amber-900 rounded-xl font-bold mb-3 flex items-center gap-1">🔊 <span id="txt-spell-listen">Listen</span></button>
+            <div id="spell-slots" class="flex gap-2 justify-center min-h-[60px] items-center bg-amber-50 p-3 rounded-2xl border border-amber-200 w-full max-w-md"></div>
+          </div>
+          <div id="spell-bank" class="flex flex-wrap gap-2 justify-center pt-2"></div>
+        </div>
+        <div id="spell-completed-card" class="hidden w-full bg-white border-4 border-yellow-400 rounded-3px p-8 shadow-xl text-center space-y-6">
+          <div class="text-6xl animate-bounce">🏆</div>
+          <h2 id="txt-spell-completed-title" class="text-3xl font-extrabold text-amber-900">Spelling Complete!</h2>
+          <div class="bg-amber-50 p-4 rounded-2xl border border-amber-200 max-w-xs mx-auto">
+            <div id="txt-spell-final-lbl" class="font-bold text-amber-800">Final Score</div>
+            <div id="spell-final-score" class="text-4xl font-black text-red-900">0 / 100</div>
+          </div>
+          <button onclick="restartSpellingGame()" class="px-8 py-3.5 bg-gradient-to-r from-amber-500 to-yellow-400 text-white rounded-2xl font-bold shadow-lg">🔄 <span id="txt-spell-play-again">Play Again</span></button>
         </div>
       </section>
 
@@ -874,7 +1100,16 @@
         navFlashcards: "Flashcards",
         navQuiz: "Ear Quiz",
         navDragdrop: "Drag & Drop Quiz",
-        navBuilder: "Word Builder",
+        navSpelling: "Spelling Game",
+        spellHeader: "Spelling Game",
+        spellDesc: "Look at the image and spell the word correctly.",
+        spellScoreLbl: "Score",
+        spellListen: "Listen",
+        spellPlayAgain: "Play Again",
+        spellCompletedTitle: "Spelling Complete!",
+        spellFinalLbl: "Final Score",
+        spellQuestion: "Question",
+
         navMemory: "Memory Match",
         navDrawing: "Magic Pen",
         pageTitle: "Fourteen Ra-tags",
@@ -1004,7 +1239,16 @@
         navFlashcards: "བྱང་བུ།",
         navQuiz: "དྲི་རྩད་ཁག་དང་པོ།",
         navDragdrop: "མཐུན་སྦྱོར་བྱོས།",
-        navBuilder: "འགྲིག་པ་དེ་འདེམས།",
+        navSpelling: "དག་ཆ་སྦྱོང་བརྡར།",
+        spellHeader: "དག་ཆ་སྦྱོང་བརྡར།",
+        spellDesc: "པར་ལ་བལྟས་ནས་ཚིག་ཡང་དག་པར་འབྲི་རོགས།",
+        spellScoreLbl: "སྐུགས།",
+        spellListen: "ཉན།",
+        spellPlayAgain: "ཡང་བསྐྱར་སྦྱོངས།",
+        spellCompletedTitle: "དག་ཆ་སྦྱོང་བརྡར་མཐར་ཕྱིན།",
+        spellFinalLbl: "མཐའ་མའི་སྐུགས།",
+        spellQuestion: "དྲི་བ།",
+
         navMemory: "དྲན་ཤེས་སྦྱོང་བརྡར།",
         navDrawing: "ཡིག་གཟུགས་སྦྱོང་།",
         pageTitle: "ར་མགོ་བཅུ་གཉིས།",
@@ -1180,11 +1424,19 @@
       if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
       if (audioCtx.state === 'suspended') audioCtx.resume();
     }
+    let currentAudio = null;
     function playItemSound(item) {
       initAudio();
+      if (currentAudio) {
+        currentAudio.pause();
+        currentAudio.currentTime = 0;
+        currentAudio = null;
+      }
       if (item.audio) {
         const a = new Audio(item.audio);
+        currentAudio = a;
         a.play().catch(() => playSynthFallback(item.char));
+        a.onended = () => { if (currentAudio === a) currentAudio = null; };
       } else {
         playSynthFallback(item.char);
       }
@@ -1241,7 +1493,15 @@
       setText('txt-nav-flashcards', t.navFlashcards)
       setText('txt-nav-quiz', t.navQuiz)
       if (document.getElementById('txt-nav-dragdrop')) setText('txt-nav-dragdrop', t.navDragdrop)
-      if (document.getElementById('txt-nav-builder')) setText('txt-nav-builder', t.navBuilder)
+      if (document.getElementById('txt-nav-spelling')) setText('txt-nav-spelling', t.navSpelling)
+      if (document.getElementById('txt-spell-header')) setText('txt-spell-header', t.spellHeader || t.navSpelling);
+      if (document.getElementById('txt-spell-desc')) setText('txt-spell-desc', t.spellDesc);
+      if (document.getElementById('txt-spell-score-lbl')) setText('txt-spell-score-lbl', t.spellScoreLbl);
+      if (document.getElementById('txt-spell-listen')) setText('txt-spell-listen', t.spellListen);
+      if (document.getElementById('txt-spell-play-again')) setText('txt-spell-play-again', t.spellPlayAgain);
+      if (document.getElementById('txt-spell-completed-title')) setText('txt-spell-completed-title', t.spellCompletedTitle);
+      if (document.getElementById('txt-spell-final-lbl')) setText('txt-spell-final-lbl', t.spellFinalLbl);
+
       if (document.getElementById('txt-nav-memory')) setText('txt-nav-memory', t.navMemory)
       if (document.getElementById('txt-nav-drawing')) setText('txt-nav-drawing', t.navDrawing)
 
@@ -1406,7 +1666,7 @@
 
 
     function switchTab(tab) {
-      ['grid', 'flashcards', 'quiz', 'dragdrop', 'builder', 'memory', 'drawing'].forEach(v => {
+      ['grid', 'flashcards', 'quiz', 'dragdrop', 'spelling', 'memory', 'drawing'].forEach(v => {
         const el = document.getElementById(`view-${v}`);
         if (el) el.classList.add('hidden');
         const btn = document.getElementById(`nav-${v}`);
@@ -1422,7 +1682,7 @@
       if (tab === 'flashcards') updateFlashcard();
       if (tab === 'quiz') restartQuiz();
       if (tab === 'dragdrop') restartDragDropQuiz();
-      if (tab === 'builder') startBuilderRound();
+      if (tab === 'spelling') restartSpellingGame();
       if (tab === 'memory') restartMemoryGame();
       if (tab === 'drawing') setupCanvas();
     }
@@ -2034,6 +2294,98 @@
       initNavGroups();
     }
 
+
+    // Spelling Game
+    let spellScore = 0, spellCurrentQ = 0, spellTotalQ = 10, spellPool = [], spellTarget = null, spellUserSlots = [];
+    function getSpellItems() { return (typeof MULTI_ITEMS !== 'undefined') ? MULTI_ITEMS : (typeof SINGLE_ITEMS !== 'undefined') ? SINGLE_ITEMS : []; }
+    function restartSpellingGame() {
+      spellScore = 0; spellCurrentQ = 0;
+      spellPool = [...getSpellItems()].sort(() => Math.random() - 0.5).slice(0, spellTotalQ);
+      document.getElementById('spell-score').textContent = '0';
+      document.getElementById('spell-active-card').classList.remove('hidden');
+      document.getElementById('spell-completed-card').classList.add('hidden');
+      nextSpellingQuestion();
+    }
+    function nextSpellingQuestion() {
+      if (spellCurrentQ >= spellPool.length || spellPool.length === 0) {
+        document.getElementById('spell-active-card').classList.add('hidden');
+        document.getElementById('spell-completed-card').classList.remove('hidden');
+        document.getElementById('spell-final-score').textContent = spellScore + ' / ' + (spellCurrentQ * 10);
+        return;
+      }
+      spellTarget = spellPool[spellCurrentQ++];
+      const t = TRANSLATIONS[currentLang] || TRANSLATIONS.en; document.getElementById('spell-progress-badge').textContent = (t.spellQuestion || 'Question') + ' ' + spellCurrentQ + ' / ' + spellPool.length;
+      document.getElementById('spell-target-img').src = spellTarget.img || spellTarget.imgUrl || '';
+      spellUserSlots = [];
+      
+      renderSpellingSlots();
+      renderSpellingBank();
+      // Auto-play audio for the new question
+      setTimeout(() => { if (typeof playSpellingAudio === 'function') playSpellingAudio(); }, 400);
+    }
+    function playSpellingAudio() { if (spellTarget && typeof playItemSound === 'function') playItemSound(spellTarget); }
+    
+    // Split Tibetan into letter units
+    function splitTibetanUnits(str) {
+      if (!str) return [];
+      let normalized = str.trim();
+      if (!normalized.endsWith('།') && !normalized.endsWith('༎')) {
+        normalized += '།';
+      }
+      const units = [];
+      let current = '';
+      for (let i = 0; i < normalized.length; i++) {
+        const code = normalized.charCodeAt(i);
+        const isCombining = (code >= 0x0F71 && code <= 0x0F7E) || 
+                           (code >= 0x0F90 && code <= 0x0FBC) ||
+                           (code >= 0x0F3E && code <= 0x0F3F);
+        if (code === 0x0F0B || code === 0x0F0D) {
+          if (current) { units.push(current); current = ''; }
+          units.push(normalized[i]);
+        } else if (isCombining && current) {
+          current += normalized[i];
+        } else {
+          if (current) units.push(current);
+          current = normalized[i];
+        }
+      }
+      if (current) units.push(current);
+      return units;
+    }
+
+    function renderSpellingSlots() {
+      const c = document.getElementById('spell-slots'); c.innerHTML = '';
+      const chars = splitTibetanUnits(spellTarget.char || '');
+      chars.forEach((_, i) => {
+        const s = document.createElement('div');
+        s.className = 'w-16 h-16 bg-white border-2 border-dashed border-amber-400 rounded-xl flex items-center justify-center tibetan-font text-3xl font-bold text-red-900';
+        if (spellUserSlots[i]) { s.innerText = spellUserSlots[i]; s.className = 'w-16 h-16 bg-amber-100 border-2 border-amber-500 rounded-xl flex items-center justify-center tibetan-font text-3xl font-bold text-red-900 cursor-pointer'; s.onclick = () => removeLetterFromSlot(i); }
+        c.appendChild(s);
+      });
+    }
+    function renderSpellingBank() {
+      const c = document.getElementById('spell-bank'); c.innerHTML = '';
+      const allChars = splitTibetanUnits(spellTarget.char || ''); const used = spellUserSlots.filter(s => s); const chars = allChars.filter(c => { const idx = used.indexOf(c); if (idx >= 0) { used.splice(idx, 1); return false; } return true; }).sort(() => Math.random() - 0.5);
+      chars.forEach(ch => {
+        const b = document.createElement('button');
+        b.className = 'w-16 h-16 bg-amber-200 hover:bg-amber-300 border-2 border-amber-400 rounded-xl tibetan-font text-3xl font-bold text-amber-900';
+        b.innerText = ch; b.onclick = () => addLetterToSlot(ch); c.appendChild(b);
+      });
+    }
+    function addLetterToSlot(ch) {
+      const correct = splitTibetanUnits(spellTarget.char || '');
+      if (spellUserSlots.length < correct.length) {
+        spellUserSlots.push(ch); renderSpellingSlots(); renderSpellingBank();
+        if (spellUserSlots.length === correct.length) {
+          if (spellUserSlots.join('') === splitTibetanUnits(spellTarget.char).join('')) {
+            spellScore += 10; document.getElementById('spell-score').textContent = spellScore;
+            setTimeout(() => nextSpellingQuestion(), 800);
+          } else { setTimeout(() => { spellUserSlots = []; renderSpellingSlots(); renderSpellingBank(); }, 500); }
+        }
+      }
+    }
+    function removeLetterFromSlot(i) { spellUserSlots.splice(i, 1); renderSpellingSlots(); renderSpellingBank(); }
+
 </script>
 
 <script>
@@ -2049,25 +2401,119 @@
     sessionStorage.setItem('dev_notice_closed', '1');
   };
   // Visitor counter (once per session)
+  // Visitor counter (countapi.xyz - global count)
   var el = document.getElementById('visitor-count');
   if (el) {
-    if (sessionStorage.getItem('visit_counted')) {
-      var cached = sessionStorage.getItem('visit_count_val');
-      if (cached) el.textContent = cached;
+    var cached = sessionStorage.getItem('visit_count_val');
+    if (cached) {
+      el.textContent = cached;
     } else {
-      fetch('https://api.countapi.xyz/hit/drongbu-tsang/visits')
+      fetch('https://api.countapi.xyz/hit/drongbu-tsang-tibetan/visits')
         .then(function(r) { return r.json(); })
         .then(function(d) {
           if (d && d.value != null) {
             el.textContent = d.value;
             sessionStorage.setItem('visit_count_val', d.value);
-            sessionStorage.setItem('visit_counted', '1');
           }
         })
-        .catch(function() { el.textContent = '–'; });
+        .catch(function() {
+          el.textContent = '–';
+        });
     }
   }
 })();
+
+    // Spelling Game
+    let spellScore = 0, spellCurrentQ = 0, spellTotalQ = 10, spellPool = [], spellTarget = null, spellUserSlots = [];
+    function getSpellItems() { return (typeof MULTI_ITEMS !== 'undefined') ? MULTI_ITEMS : (typeof SINGLE_ITEMS !== 'undefined') ? SINGLE_ITEMS : []; }
+    function restartSpellingGame() {
+      spellScore = 0; spellCurrentQ = 0;
+      spellPool = [...getSpellItems()].sort(() => Math.random() - 0.5).slice(0, spellTotalQ);
+      document.getElementById('spell-score').textContent = '0';
+      document.getElementById('spell-active-card').classList.remove('hidden');
+      document.getElementById('spell-completed-card').classList.add('hidden');
+      nextSpellingQuestion();
+    }
+    function nextSpellingQuestion() {
+      if (spellCurrentQ >= spellPool.length || spellPool.length === 0) {
+        document.getElementById('spell-active-card').classList.add('hidden');
+        document.getElementById('spell-completed-card').classList.remove('hidden');
+        document.getElementById('spell-final-score').textContent = spellScore + ' / ' + (spellCurrentQ * 10);
+        return;
+      }
+      spellTarget = spellPool[spellCurrentQ++];
+      const t = TRANSLATIONS[currentLang] || TRANSLATIONS.en; document.getElementById('spell-progress-badge').textContent = (t.spellQuestion || 'Question') + ' ' + spellCurrentQ + ' / ' + spellPool.length;
+      document.getElementById('spell-target-img').src = spellTarget.img || spellTarget.imgUrl || '';
+      spellUserSlots = [];
+      
+      renderSpellingSlots();
+      renderSpellingBank();
+      // Auto-play audio for the new question
+      setTimeout(() => { if (typeof playSpellingAudio === 'function') playSpellingAudio(); }, 400);
+    }
+    function playSpellingAudio() { if (spellTarget && typeof playItemSound === 'function') playItemSound(spellTarget); }
+    
+    // Split Tibetan into letter units
+    function splitTibetanUnits(str) {
+      if (!str) return [];
+      let normalized = str.trim();
+      if (!normalized.endsWith('།') && !normalized.endsWith('༎')) {
+        normalized += '།';
+      }
+      const units = [];
+      let current = '';
+      for (let i = 0; i < normalized.length; i++) {
+        const code = normalized.charCodeAt(i);
+        const isCombining = (code >= 0x0F71 && code <= 0x0F7E) || 
+                           (code >= 0x0F90 && code <= 0x0FBC) ||
+                           (code >= 0x0F3E && code <= 0x0F3F);
+        if (code === 0x0F0B || code === 0x0F0D) {
+          if (current) { units.push(current); current = ''; }
+          units.push(normalized[i]);
+        } else if (isCombining && current) {
+          current += normalized[i];
+        } else {
+          if (current) units.push(current);
+          current = normalized[i];
+        }
+      }
+      if (current) units.push(current);
+      return units;
+    }
+
+    function renderSpellingSlots() {
+      const c = document.getElementById('spell-slots'); c.innerHTML = '';
+      const chars = splitTibetanUnits(spellTarget.char || '');
+      chars.forEach((_, i) => {
+        const s = document.createElement('div');
+        s.className = 'w-16 h-16 bg-white border-2 border-dashed border-amber-400 rounded-xl flex items-center justify-center tibetan-font text-3xl font-bold text-red-900';
+        if (spellUserSlots[i]) { s.innerText = spellUserSlots[i]; s.className = 'w-16 h-16 bg-amber-100 border-2 border-amber-500 rounded-xl flex items-center justify-center tibetan-font text-3xl font-bold text-red-900 cursor-pointer'; s.onclick = () => removeLetterFromSlot(i); }
+        c.appendChild(s);
+      });
+    }
+    function renderSpellingBank() {
+      const c = document.getElementById('spell-bank'); c.innerHTML = '';
+      const allChars = splitTibetanUnits(spellTarget.char || ''); const used = spellUserSlots.filter(s => s); const chars = allChars.filter(c => { const idx = used.indexOf(c); if (idx >= 0) { used.splice(idx, 1); return false; } return true; }).sort(() => Math.random() - 0.5);
+      chars.forEach(ch => {
+        const b = document.createElement('button');
+        b.className = 'w-16 h-16 bg-amber-200 hover:bg-amber-300 border-2 border-amber-400 rounded-xl tibetan-font text-3xl font-bold text-amber-900';
+        b.innerText = ch; b.onclick = () => addLetterToSlot(ch); c.appendChild(b);
+      });
+    }
+    function addLetterToSlot(ch) {
+      const correct = splitTibetanUnits(spellTarget.char || '');
+      if (spellUserSlots.length < correct.length) {
+        spellUserSlots.push(ch); renderSpellingSlots(); renderSpellingBank();
+        if (spellUserSlots.length === correct.length) {
+          if (spellUserSlots.join('') === splitTibetanUnits(spellTarget.char).join('')) {
+            spellScore += 10; document.getElementById('spell-score').textContent = spellScore;
+            setTimeout(() => nextSpellingQuestion(), 800);
+          } else { setTimeout(() => { spellUserSlots = []; renderSpellingSlots(); renderSpellingBank(); }, 500); }
+        }
+      }
+    }
+    function removeLetterFromSlot(i) { spellUserSlots.splice(i, 1); renderSpellingSlots(); renderSpellingBank(); }
+
 </script>
 
 </body>

@@ -1951,17 +1951,76 @@
       if (spellTarget) playSound(spellTarget.id);
     }
 
+    
+    // Split Tibetan into letter units (root + vowel/superscript/subscript stay together)
+    function splitTibetanUnits(str) {
+      if (!str) return [];
+      // Normalize: ensure tsheg between syllables and shad at end
+      let normalized = str.trim();
+      // Add shad at end if missing
+      if (!normalized.endsWith('།') && !normalized.endsWith('༎')) {
+        normalized += '།';
+      }
+      const units = [];
+      let current = '';
+      for (let i = 0; i < normalized.length; i++) {
+        const code = normalized.charCodeAt(i);
+        const isCombining = (code >= 0x0F71 && code <= 0x0F7E) || 
+                           (code >= 0x0F90 && code <= 0x0FBC) ||
+                           (code >= 0x0F3E && code <= 0x0F3F);
+        if (code === 0x0F0B || code === 0x0F0D) {
+          if (current) { units.push(current); current = ''; }
+          units.push(normalized[i]);
+        } else if (isCombining && current) {
+          current += normalized[i];
+        } else {
+          if (current) units.push(current);
+          current = normalized[i];
+        }
+      }
+      if (current) units.push(current);
+      return units;
+    }
+
+    
+    function splitTibetanUnits(str) {
+      if (!str) return [];
+      let normalized = str.trim();
+      if (!normalized.endsWith('།') && !normalized.endsWith('༎')) {
+        normalized += '།';
+      }
+      const units = [];
+      let current = '';
+      for (let i = 0; i < normalized.length; i++) {
+        const code = normalized.charCodeAt(i);
+        const isCombining = (code >= 0x0F71 && code <= 0x0F7E) || 
+                           (code >= 0x0F90 && code <= 0x0FBC) ||
+                           (code >= 0x0F3E && code <= 0x0F3F);
+        if (code === 0x0F0B || code === 0x0F0D) {
+          if (current) { units.push(current); current = ''; }
+          units.push(normalized[i]);
+        } else if (isCombining && current) {
+          current += normalized[i];
+        } else {
+          if (current) units.push(current);
+          current = normalized[i];
+        }
+      }
+      if (current) units.push(current);
+      return units;
+    }
+
     function renderSpellingSlots() {
       const slotsContainer = document.getElementById('spell-slots');
       slotsContainer.innerHTML = '';
-      const chars = spellTarget.char.split('');
+      const chars = splitTibetanUnits(spellTarget.char);
 
       chars.forEach((_, idx) => {
         const slot = document.createElement('div');
-        slot.className = "w-12 h-12 bg-white border-2 border-dashed border-amber-400 rounded-xl flex items-center justify-center tibetan-font text-2xl font-bold text-red-900";
+        slot.className = "w-16 h-16 bg-white border-2 border-dashed border-amber-400 rounded-xl flex items-center justify-center tibetan-font text-3xl font-bold text-red-900";
         if (spellUserSlots[idx]) {
           slot.innerText = spellUserSlots[idx];
-          slot.className = "w-12 h-12 bg-amber-100 border-2 border-amber-500 rounded-xl flex items-center justify-center tibetan-font text-2xl font-bold text-red-900 cursor-pointer";
+          slot.className = "w-16 h-16 bg-amber-100 border-2 border-amber-500 rounded-xl flex items-center justify-center tibetan-font text-3xl font-bold text-red-900 cursor-pointer";
           slot.onclick = () => removeLetterFromSlot(idx);
         }
         slotsContainer.appendChild(slot);
@@ -1971,7 +2030,7 @@
     function renderSpellingBank() {
       const bankContainer = document.getElementById('spell-bank');
       bankContainer.innerHTML = '';
-      const correctChars = spellTarget.char.split('');
+      const correctChars = splitTibetanUnits(spellTarget.char);
       const shuffled = [...correctChars].sort(() => Math.random() - 0.5);
 
       shuffled.forEach((char) => {
@@ -1986,14 +2045,14 @@
     }
 
     function addLetterToSlot(char) {
-      const correctChars = spellTarget.char.split('');
+      const correctChars = splitTibetanUnits(spellTarget.char);
       if (spellUserSlots.length < correctChars.length) {
         spellUserSlots.push(char);
         renderSpellingSlots();
         renderSpellingBank();
 
         if (spellUserSlots.length === correctChars.length) {
-          if (spellUserSlots.join('') === spellTarget.char) {
+          if (spellUserSlots.join('') === splitTibetanUnits(spellTarget.char).join('')) {
             spellScore += 10;
             addStars(3);
             setText('spell-score', spellScore)
@@ -2012,8 +2071,11 @@
 
     function removeLetterFromSlot(index) {
       spellUserSlots.splice(index, 1);
+      
       renderSpellingSlots();
       renderSpellingBank();
+      // Auto-play audio for the new question
+      setTimeout(() => { if (typeof playSpellingAudio === 'function') playSpellingAudio(); }, 400);
     }
 
     function restartMemoryGame() {
@@ -2366,22 +2428,24 @@
     sessionStorage.setItem('dev_notice_closed', '1');
   };
   // Visitor counter (once per session)
+  // Visitor counter (countapi.xyz - global count)
   var el = document.getElementById('visitor-count');
   if (el) {
-    if (sessionStorage.getItem('visit_counted')) {
-      var cached = sessionStorage.getItem('visit_count_val');
-      if (cached) el.textContent = cached;
+    var cached = sessionStorage.getItem('visit_count_val');
+    if (cached) {
+      el.textContent = cached;
     } else {
-      fetch('https://api.countapi.xyz/hit/drongbu-tsang/visits')
+      fetch('https://api.countapi.xyz/hit/drongbu-tsang-tibetan/visits')
         .then(function(r) { return r.json(); })
         .then(function(d) {
           if (d && d.value != null) {
             el.textContent = d.value;
             sessionStorage.setItem('visit_count_val', d.value);
-            sessionStorage.setItem('visit_counted', '1');
           }
         })
-        .catch(function() { el.textContent = '–'; });
+        .catch(function() {
+          el.textContent = '–';
+        });
     }
   }
 })();
